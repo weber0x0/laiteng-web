@@ -60,8 +60,5 @@ export async function POST(request: NextRequest) {
 }
 
 // Configure Next.js to allow larger request bodies
-export const config = {
-    api: {
-        bodyParser: false,
-    },
-};
+// App Router Route Handlers handle body parsing automatically via request methods
+// export const config = { api: { bodyParser: false } } is not needed or supported

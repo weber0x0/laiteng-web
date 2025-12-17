@@ -54,7 +54,7 @@ const NewProductPage = () => {
             });
 
             // Set description
-            setDescription(newDescription);
+            setDescription(newDescription || '');
 
             // Set form fields with a slight delay to ensure UI updates smoothly
             setTimeout(() => {

@@ -6,51 +6,51 @@
 const isDevelopment = process.env.NODE_ENV === 'development';
 
 export const logger = {
-    debug: (...args: any[]) => {
+    debug: (...args: unknown[]) => {
         if (isDevelopment) {
             console.log('[DEBUG]', ...args);
         }
     },
 
-    info: (...args: any[]) => {
+    info: (...args: unknown[]) => {
         if (isDevelopment) {
             console.info('[INFO]', ...args);
         }
     },
 
-    warn: (...args: any[]) => {
+    warn: (...args: unknown[]) => {
         console.warn('[WARN]', ...args);
     },
 
-    error: (...args: any[]) => {
+    error: (...args: unknown[]) => {
         console.error('[ERROR]', ...args);
     },
 
     // AI-specific logger with emoji prefix
     ai: {
-        debug: (...args: any[]) => {
+        debug: (...args: unknown[]) => {
             if (isDevelopment) {
                 console.log('🔵 [AI Debug]', ...args);
             }
         },
-        success: (...args: any[]) => {
+        success: (...args: unknown[]) => {
             if (isDevelopment) {
                 console.log('✅ [AI]', ...args);
             }
         },
-        error: (...args: any[]) => {
+        error: (...args: unknown[]) => {
             console.error('❌ [AI]', ...args);
         },
     },
 
     // Form-specific logger
     form: {
-        debug: (...args: any[]) => {
+        debug: (...args: unknown[]) => {
             if (isDevelopment) {
                 console.log('🔵 [Form]', ...args);
             }
         },
-        test: (...args: any[]) => {
+        test: (...args: unknown[]) => {
             if (isDevelopment) {
                 console.log('🧪 [TEST]', ...args);
             }

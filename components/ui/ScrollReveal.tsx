@@ -24,8 +24,9 @@ export default function ScrollReveal({
     useEffect(() => {
         // Fallback for older browsers or no-js (though this is a client component)
         if (!('IntersectionObserver' in window)) {
-            setIsVisible(true);
-            return;
+            // Use setTimeout to avoid synchronous state update in effect warning
+            const timer = setTimeout(() => setIsVisible(true), 0);
+            return () => clearTimeout(timer);
         }
 
         const observer = new IntersectionObserver(

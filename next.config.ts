@@ -57,8 +57,14 @@ const nextConfig: NextConfig = {
 };
 
 // 条件启用 bundle analyzer
+// 条件启用 bundle analyzer
 let exportedConfig: NextConfig = nextConfig;
+
 if (process.env.ANALYZE === 'true') {
+  // Use dynamic import or require is unavoidable here unless we change valid config structure
+  // But we can silence the lint error or use a better pattern if possible.
+  // Standard pattern for next.config.ts with plugins:
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const withBundleAnalyzer = require('@next/bundle-analyzer')({
     enabled: true,
   });

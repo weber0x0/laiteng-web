@@ -3,8 +3,18 @@ import { App } from 'antd';
 import { generateProductContent } from '@/app/actions/ai';
 import { logger } from '@/lib/logger';
 
+interface AIResultData {
+    formData: {
+        shortDescription?: string;
+        features?: string[];
+        certifications?: string[];
+        specifications?: unknown[];
+    };
+    description?: string;
+}
+
 interface UseAIGeneratorProps {
-    onSuccess: (data: any) => void;
+    onSuccess: (data: AIResultData) => void;
 }
 
 export function useAIGenerator({ onSuccess }: UseAIGeneratorProps) {
@@ -45,9 +55,10 @@ export function useAIGenerator({ onSuccess }: UseAIGeneratorProps) {
                 logger.ai.error('Failed:', result.error);
                 message.error({ content: result.error || 'AI 生成失败', key: 'ai' });
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             logger.ai.error('Exception:', error);
-            message.error({ content: error.message || 'AI 生成失败', key: 'ai' });
+            const errorMessage = error instanceof Error ? error.message : 'AI 生成失败';
+            message.error({ content: errorMessage, key: 'ai' });
         } finally {
             setLoading(false);
         }
