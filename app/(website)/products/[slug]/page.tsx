@@ -21,6 +21,10 @@ interface ProductDetail extends Omit<Product, 'categories'> {
     categories: { title: string; slug: string }[];
 }
 
+// Enable ISR (Incremental Static Regeneration)
+export const revalidate = 3600; // Revalidate every 1 hour
+export const dynamicParams = true; // Allow dynamic product pages
+
 // 1. Generate Static Params for SSG/ISR (Performance)
 export async function generateStaticParams() {
     const products = await client.fetch<{ slug: string }[]>(productPathsQuery);
