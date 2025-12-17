@@ -1,0 +1,143 @@
+/* Button.module.css - M3 Refactor */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0.3px;
+
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border: 2px solid transparent;
+    gap: 8px;
+}
+
+/* Sizes */
+.sm {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.md {
+    height: 44px;
+    padding: 0 24px;
+    font-size: 14px;
+}
+
+.lg {
+    height: 52px;
+    padding: 0 32px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+/* Variants */
+
+/* Primary: Filled */
+.primary {
+    background-color: var(--md-sys-color-primary);
+    color: #FFFFFF;
+    border-color: var(--md-sys-color-primary);
+    box-shadow: 0 2px 8px rgba(0, 45, 98, 0.2);
+}
+
+.primary:hover {
+    background-color: #005BC2;
+    border-color: #005BC2;
+    box-shadow: 0 4px 12px rgba(0, 45, 98, 0.3);
+    transform: translateY(-1px);
+}
+
+.primary:active {
+    background-color: #003B7D;
+    border-color: #003B7D;
+    transform: translateY(0);
+}
+
+/* Secondary: White/Surface (for use on colored backgrounds) */
+.secondary {
+    background-color: #FFFFFF;
+    color: var(--md-sys-color-primary);
+    border-color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.secondary:hover {
+    background-color: #F8FAFC;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.secondary:active {
+    background-color: #F1F5F9;
+    transform: translateY(0);
+}
+
+/* Outline - For light backgrounds */
+.outline {
+    background-color: transparent;
+    border-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-primary);
+}
+
+.outline:hover {
+    background-color: rgba(0, 75, 160, 0.08);
+    border-color: var(--md-sys-color-primary);
+}
+
+.outline:active {
+    background-color: rgba(0, 75, 160, 0.15);
+}
+
+/* Ghost / Text */
+.ghost {
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    border-color: transparent;
+}
+
+.ghost:hover {
+    background-color: rgba(0, 75, 160, 0.08);
+}
+
+/* Outline Dark - For dark backgrounds (e.g., Hero) */
+.outlineDark {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #FFFFFF;
+}
+
+.outlineDark:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #FFFFFF;
+}
+
+/* Outline Light - Alias/Same as Outline Dark (White outline) */
+.outlineLight {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.8);
+    color: #FFFFFF;
+}
+
+.outlineLight:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #FFFFFF;
+}
+
+/* States */
+.btn:disabled,
+.btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}

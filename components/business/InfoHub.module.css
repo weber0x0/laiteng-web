@@ -1,0 +1,156 @@
+/* InfoHub.module.css - M3 Refactor */
+.section {
+    background-color: var(--md-sys-color-surface-variant);
+    /* Slightly tinted background to separate from Evidence */
+    /* Or clear specific hex */
+    background-color: #F8FAFC;
+    padding: 96px 0;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.columnTitle {
+    font-family: var(--font-heading);
+    margin-bottom: 32px;
+    font-size: var(--md-sys-typescale-headline-small);
+    color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+}
+
+/* FAQ Styles */
+.faqItem {
+    background: #FFFFFF;
+    margin-bottom: 16px;
+    border-radius: var(--md-sys-shape-corner-md);
+    /* No border, just shadow for elevation */
+    box-shadow: var(--md-sys-elevation-1);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.faqItem:hover {
+    box-shadow: var(--md-sys-elevation-2);
+}
+
+.faqQuestion {
+    padding: 24px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    color: var(--md-sys-color-on-surface);
+    font-size: 16px;
+}
+
+.faqQuestion::-webkit-details-marker {
+    display: none;
+}
+
+.faqQuestion:hover {
+    background-color: var(--md-sys-color-primary-container);
+    /* Subtle blue tint */
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.faqAnswer {
+    padding: 0 24px 24px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-large);
+    line-height: 1.6;
+}
+
+/* News Styles */
+.newsItem {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    align-items: flex-start;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.newsItem:last-child {
+    border-bottom: none;
+}
+
+.newsDate {
+    background: #FFFFFF;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    padding: 12px;
+    text-align: center;
+    min-width: 72px;
+    border-radius: var(--md-sys-shape-corner-md);
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.newsDate b {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--md-sys-color-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.newsDate span {
+    font-size: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+    text-transform: uppercase;
+    display: block;
+    font-weight: 600;
+}
+
+.newsContent h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+    transition: color 0.2s ease;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.newsContent h4:hover {
+    color: var(--md-sys-color-primary);
+}
+
+.newsContent p {
+    font-size: 14px;
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1.6;
+}
+
+.viewAllLink {
+    color: var(--md-sys-color-primary);
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.2s ease;
+    text-decoration: none;
+}
+
+.viewAllLink:hover {
+    gap: 12px;
+    /* Slight movement animation */
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+}

@@ -1,0 +1,434 @@
+/* Clinical Data Page Styles */
+
+.container {
+    min-height: 100vh;
+    background: var(--md-sys-color-surface);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #001D36 0%, #003B73 50%, #002D62 100%);
+    padding: 100px 32px 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+.heroContent {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+}
+
+.heroTitle {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.heroSubtitle {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.heroCta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Metrics Section */
+.metricsSection {
+    padding: 80px 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.sectionHeader {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.sectionHeader h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 12px;
+}
+
+.sectionHeader p {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 1.125rem;
+}
+
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 1024px) {
+    .metricsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .metricsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.metricCard {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+        box-shadow var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.metricCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.metricIcon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.metricValue {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--md-sys-color-primary);
+    margin-bottom: 8px;
+}
+
+.metricLabel {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 8px;
+}
+
+.metricDesc {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Comparison Section */
+.comparisonSection {
+    background: #fff;
+    padding: 80px 32px;
+}
+
+.comparisonContent {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+@media (max-width: 900px) {
+    .comparisonContent {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}
+
+.comparisonText h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 16px;
+}
+
+.comparisonText>p {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.comparisonList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.comparisonList li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--md-sys-color-on-surface);
+}
+
+.comparisonList li svg {
+    color: #10B981;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.comparisonChart {
+    background: var(--md-sys-color-surface);
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.chartTitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.chartBars {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chartBar {
+    display: grid;
+    grid-template-columns: 140px 1fr 50px;
+    gap: 16px;
+    align-items: center;
+}
+
+.barLabel {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+}
+
+.barTrack {
+    height: 24px;
+    background: var(--md-sys-color-outline-variant);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: 12px;
+    transition: width 1s ease-out;
+}
+
+.barValue {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    text-align: right;
+}
+
+.chartNote {
+    font-size: 0.75rem;
+    color: var(--md-sys-color-on-surface-variant);
+    text-align: center;
+    margin-top: 16px;
+    font-style: italic;
+}
+
+/* Publications Section */
+.publicationsSection {
+    padding: 80px 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.publicationsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 900px) {
+    .publicationsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.publicationCard {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid var(--md-sys-color-primary);
+}
+
+.pubHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    color: var(--md-sys-color-primary);
+}
+
+.pubYear {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pubTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.pubJournal {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 16px;
+    font-style: italic;
+}
+
+.pubFinding {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface);
+    line-height: 1.6;
+    background: var(--md-sys-color-surface);
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* Certifications Section */
+.certsSection {
+    background: linear-gradient(180deg, #fff 0%, var(--md-sys-color-surface) 100%);
+    padding: 80px 32px;
+}
+
+.certsGrid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 800px) {
+    .certsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.certCard {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 2px solid transparent;
+    transition: border-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.certCard:hover {
+    border-color: var(--md-sys-color-primary);
+}
+
+.certCard svg {
+    color: #F59E0B;
+    margin-bottom: 16px;
+}
+
+.certName {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 8px;
+}
+
+.certDesc {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* CTA Section */
+.ctaSection {
+    background: linear-gradient(135deg, #002D62 0%, #001D36 100%);
+    padding: 80px 32px;
+}
+
+.ctaContent {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    color: #fff;
+}
+
+.ctaContent svg {
+    opacity: 0.8;
+    margin-bottom: 24px;
+}
+
+.ctaContent h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.ctaContent>p {
+    font-size: 1.125rem;
+    opacity: 0.85;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.ctaButtons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}

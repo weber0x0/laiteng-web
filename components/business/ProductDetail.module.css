@@ -1,0 +1,223 @@
+/* ProductDetail.module.css (M3 Refactor) */
+
+/* --- Layout --- */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 64px var(--container-padding);
+}
+
+.breadcrumb {
+    font-size: 14px;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.breadcrumb a {
+    color: var(--md-sys-color-on-surface-variant);
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: var(--md-sys-color-primary);
+}
+
+.topSection {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    margin-bottom: 96px;
+    align-items: start;
+}
+
+/* --- Gallery --- */
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.mainImageWrapper {
+    background: #FFFFFF;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-lg);
+    /* Aspect ratio for the container */
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    /* Elevation for premium feel */
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.mainImage {
+    /* next/image handles size with fill */
+    object-fit: contain;
+    /* Ensure whole product is visible */
+    padding: 32px;
+    /* Breathing room */
+}
+
+/* --- Product Info --- */
+.info {
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: var(--md-sys-typescale-headline-large);
+    font-weight: 800;
+    color: var(--md-sys-color-on-surface);
+    /* Dark Grey */
+    margin-bottom: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.meta {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--font-body);
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.badges {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: var(--md-sys-shape-corner-sm);
+}
+
+.description {
+    font-size: var(--md-sys-typescale-body-large);
+    line-height: 1.7;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 40px;
+}
+
+.actions {
+    display: flex;
+    gap: 16px;
+    margin-top: auto;
+}
+
+/* --- Tabs Section --- */
+.tabsContainer {
+    margin-top: 64px;
+}
+
+/* Styles for imported ProductTabs component children if needed, 
+   but ProductTabs probably has its own CSS? 
+   Currently ProductTabs likely uses these classes, need to check its implementation.
+   Assuming usages: */
+
+.tabList {
+    display: flex;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    margin-bottom: 40px;
+}
+
+.tabBtn {
+    padding: 16px 32px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-heading);
+}
+
+.tabBtn:hover {
+    color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-surface-variant);
+}
+
+.tabBtnActive {
+    color: var(--md-sys-color-primary);
+    border-bottom-color: var(--md-sys-color-primary);
+}
+
+.tabContent {
+    color: var(--md-sys-color-on-surface);
+    line-height: 1.8;
+    font-size: 16px;
+    max-width: 800px;
+    /* Readable line length */
+}
+
+.specTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+}
+
+.specTable th,
+.specTable td {
+    padding: 16px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    text-align: left;
+}
+
+.specTable th {
+    width: 30%;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+    background: var(--md-sys-color-surface-variant);
+}
+
+.specTable td {
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (max-width: 900px) {
+    .topSection {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}
+
+/* Responsive Table Container */
+.tableContainer {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Smooth scrolling on iOS */
+    margin-top: 24px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-md);
+}
+
+.tableContainer .specTable {
+    margin-top: 0;
+    /* Remove margin from table itself as container handles it */
+    min-width: 600px;
+    /* Force scroll on small screens if content is compressed */
+}
+
+/* Ensure last row doesn't have border bottom if inside bordered container */
+.specTable tr:last-child th,
+.specTable tr:last-child td {
+    border-bottom: none;
+}

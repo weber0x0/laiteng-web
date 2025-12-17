@@ -1,0 +1,102 @@
+/* Footer.module.css - M3 Refactor */
+
+.footer {
+    background-color: var(--md-sys-color-on-surface);
+    /* Dark background */
+    color: var(--md-sys-color-surface-variant);
+    /* Light gray text */
+    padding: 64px 0 32px;
+    font-size: var(--md-sys-typescale-body-large);
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 64px;
+}
+
+/* Brand Column */
+.logo {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--md-sys-color-surface);
+    /* White logo text */
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: inline-block;
+}
+
+.tagline {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.8;
+    max-width: 300px;
+}
+
+/* Links Columns */
+.columnTitle {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: var(--md-sys-color-surface);
+    margin-bottom: 24px;
+}
+
+.linkList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.link {
+    color: var(--md-sys-color-surface-variant);
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.link:hover {
+    color: var(--md-sys-color-primary-container);
+    /* Highlight on hover */
+    text-decoration: underline;
+}
+
+/* Bottom Bar */
+.bottomBar {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+.bottomLinks {
+    display: flex;
+    gap: 24px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .bottomBar {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+}

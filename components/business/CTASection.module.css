@@ -1,0 +1,49 @@
+.section {
+    background: linear-gradient(135deg, #001D36 0%, #003B73 100%);
+    color: #FFFFFF;
+    padding: 96px 0;
+    text-align: center;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: var(--md-sys-typescale-headline-large);
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #FFFFFF;
+}
+
+.desc {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+/* Custom white button style override for this section */
+.whiteBtn {
+    background: #FFFFFF !important;
+    color: var(--md-sys-color-primary) !important;
+    border-color: #FFFFFF !important;
+    font-weight: 600;
+    padding: 16px 40px;
+    border-radius: var(--md-sys-shape-corner-xl);
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.whiteBtn:hover {
+    background: #F0F4F8 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}

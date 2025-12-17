@@ -1,0 +1,55 @@
+import Skeleton from "@/components/ui/Skeleton";
+
+export default function Loading() {
+    return (
+        <div style={{ paddingTop: 0, minHeight: '100vh', background: 'var(--md-sys-color-surface)' }}>
+            {/* Hero Skeleton - Matching Hero.module.css styles approximately */}
+            <div style={{
+                height: '640px',
+                background: 'linear-gradient(135deg, #001D36 0%, #003B73 100%)',
+                position: 'relative',
+                display: 'flex',
+                alignItems: 'center'
+            }}>
+                <div style={{ maxWidth: '1280px', width: '100%', margin: '0 auto', padding: '0 32px' }}>
+                    <div style={{ maxWidth: '800px', paddingLeft: '32px', borderLeft: '4px solid rgba(255,255,255,0.1)' }}>
+                        <Skeleton width="240px" height="24px" className="mb-6" style={{ marginBottom: 24, opacity: 0.5, background: '#fff' }} />
+                        <Skeleton width="80%" height="80px" className="mb-6" style={{ marginBottom: 24, opacity: 0.8, background: '#fff' }} />
+                        <Skeleton width="60%" height="60px" className="mb-8" style={{ marginBottom: 32, opacity: 0.6, background: '#fff' }} />
+                        <Skeleton width="200px" height="56px" radius="99px" style={{ background: '#fff' }} />
+                    </div>
+                </div>
+            </div>
+
+            {/* Mission Selector Skeleton */}
+            <div style={{
+                display: 'flex',
+                gap: '32px',
+                justifyContent: 'center',
+                maxWidth: '1280px',
+                margin: '-60px auto 0',
+                padding: '0 32px',
+                position: 'relative',
+                zIndex: 10
+            }}>
+                <div style={{ flex: 1, height: '260px', background: '#fff', borderRadius: '16px', padding: 32 }} >
+                    <Skeleton width="40px" height="40px" style={{ marginBottom: 24 }} />
+                    <Skeleton width="60%" height="32px" style={{ marginBottom: 12 }} />
+                    <Skeleton width="90%" height="20px" />
+                </div>
+                <div style={{ flex: 1, height: '260px', background: '#fff', borderRadius: '16px', padding: 32 }} >
+                    <Skeleton width="40px" height="40px" style={{ marginBottom: 24 }} />
+                    <Skeleton width="60%" height="32px" style={{ marginBottom: 12 }} />
+                    <Skeleton width="90%" height="20px" />
+                </div>
+                <div style={{ flex: 1, height: '260px', background: '#fff', borderRadius: '16px', padding: 32 }} >
+                    <Skeleton width="40px" height="40px" style={{ marginBottom: 24 }} />
+                    <Skeleton width="60%" height="32px" style={{ marginBottom: 12 }} />
+                    <Skeleton width="90%" height="20px" />
+                </div>
+            </div>
+
+            <div style={{ height: '200px' }}></div>
+        </div>
+    );
+}

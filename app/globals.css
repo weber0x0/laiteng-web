@@ -1,27 +1,175 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* ========================================================================
+     MATERIAL DESIGN 3 DESIGN TOKENS (V3.0)
+     Based on HCT color space rationale.
+     ======================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* --- 1. Tonal Palettes (Reference) --- */
+  /* Primary Hue: 215 (Medical Blue), Secondary Hue: 210, Tertiary Hue: 355 (Emergency Red) */
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+  /* --- 2. Color Roles (Deep Ocean & Slate Theme) --- */
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Primary: Deep, authoritative Blue (Trust) */
+  --md-sys-color-primary: #002D62;
+  /* Oxford Blue */
+  --md-sys-color-on-primary: #FFFFFF;
+  /* Pure White Text */
+  --md-sys-color-primary-container: #E6F0FF;
+  /* Very pale blue for active states */
+  --md-sys-color-on-primary-container: #001B3D;
+  /* Dark blue text */
+
+  /* Secondary: Neutral/Tech Cool Greys */
+  --md-sys-color-secondary: #475569;
+  /* Slate 600 */
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #F1F5F9;
+  --md-sys-color-on-secondary-container: #0F172A;
+
+  /* Tertiary: Medical Alert Red (Refined) */
+  --md-sys-color-tertiary: #B91C1C;
+  /* Deep Red */
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #FEF2F2;
+  --md-sys-color-on-tertiary-container: #450A0A;
+
+  /* Surface & Backgrounds */
+  --md-sys-color-surface: #F4F6F8;
+  /* Cool Light Grey Background - Reduces eye strain */
+  --md-sys-color-on-surface: #1E293B;
+  /* Slate 800 - Softer than pure black */
+  --md-sys-color-surface-variant: #CBD5E1;
+  /* Slate 300 - Subtle borders */
+  --md-sys-color-on-surface-variant: #64748B;
+  /* Slate 500 - Secondary text */
+
+  --md-sys-color-outline: #94A3B8;
+  /* Slate 400 */
+  --md-sys-color-outline-variant: #E2E8F0;
+  /* Slate 200 */
+
+  /* --- 3. Typography System (Typescale) --- */
+  /* Using standard Size / Line-height pairs */
+  --md-sys-typescale-display-large: 57px;
+  --md-sys-typescale-display-large-line-height: 64px;
+
+  --md-sys-typescale-headline-large: 32px;
+  --md-sys-typescale-headline-large-line-height: 40px;
+
+  --md-sys-typescale-headline-medium: 28px;
+  --md-sys-typescale-headline-medium-line-height: 36px;
+
+  --md-sys-typescale-body-large: 16px;
+  --md-sys-typescale-body-large-line-height: 24px;
+
+  --md-sys-typescale-label-large: 14px;
+  /* Buttons */
+  --md-sys-typescale-label-large-line-height: 20px;
+
+  /* --- 4. Elevation (Shadows) --- */
+  /* M3 uses opacity layers, but we simulate with extensive shadows */
+  --md-sys-elevation-0: none;
+  --md-sys-elevation-1: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-2: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px 0px rgba(0, 0, 0, 0.3);
+
+  /* --- 5. Shape (Radius) --- */
+  --md-sys-shape-corner-xs: 4px;
+  --md-sys-shape-corner-sm: 8px;
+  --md-sys-shape-corner-md: 12px;
+  --md-sys-shape-corner-lg: 16px;
+  --md-sys-shape-corner-xl: 28px;
+  /* Buttons fully rounded often use 9999px or height/2 */
+
+  /* --- 6. Motion Duration (Animation Timing) --- */
+  --md-sys-motion-duration-short: 150ms;
+  --md-sys-motion-duration-medium: 250ms;
+  --md-sys-motion-duration-long: 350ms;
+  --md-sys-motion-duration-extra-long: 500ms;
+
+  /* Motion Easing */
+  --md-sys-motion-easing-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --md-sys-motion-easing-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --md-sys-motion-easing-accelerate: cubic-bezier(0.4, 0.0, 1, 1);
+
+  /* --- 7. State Layer Opacity (Interaction States) --- */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.12;
+  --md-sys-state-pressed-opacity: 0.16;
+  --md-sys-state-dragged-opacity: 0.16;
+
+  /* Primary Hover Color (for buttons) */
+  --md-sys-color-primary-hover: #003B7D;
+  --md-sys-color-primary-active: #001D3D;
+
+  /* --- 6. Legacy / Compatibility Mapping (Bridge V2 to V3) --- */
+  --medical-blue: var(--md-sys-color-primary);
+  /* #002D62 */
+  --tech-blue: #007ACC;
+  /* Keep original brightness for icons/links */
+  --action-red: var(--md-sys-color-tertiary);
+
+  --bg-gray: #F2F6FA;
+  /* Legacy light gray */
+  --bg-white: #FFFFFF;
+  /* CRITICAL FIX: Must be Pure White for Cards */
+  --color-white: #FFFFFF;
+  /* CRITICAL FIX: Must be Pure White for Text */
+
+  --bg-dark: #0F172A;
+  /* Legacy Dark Background */
+
+  --text-primary: #1E293B;
+  /* Hardcode Dark Slate for reliability */
+  --text-secondary: #475569;
+  /* Hardcode Slate 600 */
+  --text-muted: #94A3B8;
+  --text-on-dark: #FFFFFF;
+  /* Force White */
+
+  --border-color: #E2E8F0;
+  /* Slate 200 */
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: var(--md-sys-elevation-2);
+  --shadow-lg: var(--md-sys-elevation-3);
+
+  --radius-sm: var(--md-sys-shape-corner-xs);
+  --radius-md: var(--md-sys-shape-corner-sm);
+  --radius-lg: var(--md-sys-shape-corner-md);
+
+  --container-width: 1280px;
+  --container-padding: 32px;
+
+  /* --- 7. Standardized Color Tokens (For Components) --- */
+  --color-primary: var(--md-sys-color-primary);
+  /* #002D62 */
+  --color-primary-hover: var(--md-sys-color-primary-hover);
+  /* #003B7D */
+  --color-accent: var(--md-sys-color-tertiary);
+  /* #b91c1c */
+  --color-accent-light: var(--md-sys-color-tertiary-container);
+  /* #FEF2F2 */
+  --color-link: #007ACC;
+  /* Tech blue for links */
+  --color-success: #10b981;
+  /* Green */
+  --color-warning: #f59e0b;
+  /* Amber */
+  --color-error: var(--md-sys-color-tertiary);
+  /* Red */
+  --color-text-primary: var(--text-primary);
+  /* #1E293B */
+  --color-text-secondary: var(--text-secondary);
+  /* #475569 */
+  --color-text-muted: var(--text-muted);
+  /* #94A3B8 */
+  --color-bg-light: var(--md-sys-color-surface);
+  /* #F4F6F8 */
+  --color-bg-dark: var(--bg-dark);
+  /* #0F172A */
+  --color-border: var(--border-color);
+  /* #E2E8F0 */
 }
 
 * {
@@ -30,13 +178,178 @@ body {
   margin: 0;
 }
 
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-body), system-ui, sans-serif;
+  /* Fallback added */
+  color: var(--text-primary);
+  /* Use legacy safe variable */
+  background-color: var(--md-sys-color-surface);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+  color: var(--md-sys-color-on-surface);
+  /* Changed from Primary to On-Surface (Dark Grey) for modern look */
+  letter-spacing: -0.02em;
+}
+
 a {
   color: inherit;
   text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.2, 0.0, 0, 1.0);
+  /* Standard Easing */
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--md-sys-color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--md-sys-color-outline-variant);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--md-sys-color-outline);
+}
+
+/* Accessibility Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  padding: 8px;
+  z-index: 9999;
+  transition: top 0.2s;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* --- Animation System (Phase 2) --- */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
   }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Base Animation Classes */
+.animate-fade-up {
+  opacity: 0;
+  /* Hidden initially */
+  animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-scale-in {
+  opacity: 0;
+  animation: scaleIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Stagger Delays */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+/* Utilities */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(to right,
+      var(--md-sys-color-surface-variant) 4%,
+      var(--md-sys-color-surface) 25%,
+      var(--md-sys-color-surface-variant) 36%);
+  background-size: 1000px 100%;
+}
+
+.view-ready {
+  opacity: 1 !important;
+  /* Fallback if JS fails */
 }

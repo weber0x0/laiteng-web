@@ -1,7 +1,63 @@
 import type { NextConfig } from "next";
 
+// 基础配置
 const nextConfig: NextConfig = {
-  /* config options here */
+  transpilePackages: [
+    'antd',
+    '@ant-design/icons',
+    '@ant-design/cssinjs',
+    'rc-util',
+    'rc-pagination',
+    'rc-picker',
+    'rc-notification',
+    'rc-tooltip',
+    'rc-tree',
+    'rc-table'
+  ],
+  // 代码分割优化
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'antd', 'dayjs', '@ant-design/icons'],
+  },
+  // 启用 React 严格模式
+  reactStrictMode: true,
+  // 生产环境压缩
+  compress: true,
+  images: {
+    // 开发环境禁用图片优化以绕过VPN/代理DNS解析问题
+    // 在生产环境部署时可以移除此选项
+    unoptimized: process.env.NODE_ENV === 'development',
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'cdn.sanity.io',
+        pathname: '/images/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
+      },
+    ],
+  },
+  // 禁用 source maps 在生产环境以减小 bundle 大小
+  productionBrowserSourceMaps: false,
 };
 
-export default nextConfig;
+// 条件启用 bundle analyzer
+let exportedConfig: NextConfig = nextConfig;
+if (process.env.ANALYZE === 'true') {
+  const withBundleAnalyzer = require('@next/bundle-analyzer')({
+    enabled: true,
+  });
+  exportedConfig = withBundleAnalyzer(nextConfig);
+}
+
+export default exportedConfig;

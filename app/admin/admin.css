@@ -1,0 +1,41 @@
+.admin-logo {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 16px;
+}
+
+.admin-logo a {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.admin-logo a:hover {
+    color: #1890ff;
+}
+
+.admin-sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Ant Design customization */
+.ant-layout-sider {
+    background: #001529;
+}
+
+.ant-menu-dark {
+    background: #001529;
+}
+
+.ant-layout-header {
+    box-shadow: 0 1px 4px rgba(0, 21, 41, .08);
+}

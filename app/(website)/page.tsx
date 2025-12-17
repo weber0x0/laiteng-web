@@ -1,0 +1,144 @@
+import Hero from "@/components/business/Hero";
+import TrustBar from "@/components/business/TrustBar";
+import LogoWall from "@/components/business/LogoWall";
+import MissionSelector from "@/components/business/MissionSelector";
+import ClinicalEvidence from "@/components/business/ClinicalEvidence";
+import WhyChooseUs from "@/components/business/WhyChooseUs";
+import TechnologyPlatforms from "@/components/business/TechnologyPlatforms";
+import FeaturedProducts from "@/components/business/FeaturedProducts";
+import QualityAssurance from "@/components/business/QualityAssurance";
+import Testimonials from "@/components/business/Testimonials";
+import InfoHub from "@/components/business/InfoHub";
+import CTASection from "@/components/business/CTASection";
+import { Metadata } from "next";
+import { generateOrganizationSchema } from "@/lib/seo/schema";
+import { getSiteSettings } from "@/app/actions/siteSettings";
+import { client } from "@/sanity/lib/client";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { data: settings } = await getSiteSettings();
+  return {
+    // Use absolute to prevent template from being applied on homepage
+    title: {
+      absolute: settings?.title || "涞腾医疗 Laiteng Medical - 战术医疗与急救解决方案专家"
+    },
+    description: settings?.description,
+  };
+}
+
+export default async function Home() {
+  const schema = generateOrganizationSchema();
+
+  // Default data to ensure graceful degradation
+  const defaultHomepageData = {
+    hero: {
+      title: "Advanced Hemostatic Solutions<br />You Can Trust",
+      subtitle: "From tourniquets to airway management, our TCCC-compliant products are trusted by military forces and emergency responders across 50+ countries.",
+      ctaText: "Browse Products",
+      ctaLink: "/products",
+      backgroundImage: null
+    },
+    missions: undefined, // Component has built-in defaults
+    clinicalEvidence: {
+      title: "Clinically Proven Efficacy",
+      stats: [
+        { value: "60%", label: "Reduction in preventable deaths" },
+        { value: "<60s", label: "Average hemostasis time" },
+        { value: "100K+", label: "Units deployed globally" }
+      ]
+    },
+    infoHub: {
+      faqs: [],
+      newsHighlights: []
+    }
+  };
+
+  // Fetch Homepage Data with fallback
+  let homepageData = defaultHomepageData;
+  try {
+    const fetchedData = await client.fetch(
+      `*[_type == "homepage"][0]{
+        hero,
+        missions,
+        clinicalEvidence,
+        infoHub {
+          faqs,
+          newsHighlights
+        }
+      }`,
+      {},
+      { next: { revalidate: 30 } }
+    );
+
+    // Merge fetched data with defaults (fetched takes precedence)
+    if (fetchedData) {
+      homepageData = {
+        hero: { ...defaultHomepageData.hero, ...fetchedData.hero },
+        missions: fetchedData.missions || defaultHomepageData.missions,
+        clinicalEvidence: { ...defaultHomepageData.clinicalEvidence, ...fetchedData.clinicalEvidence },
+        infoHub: { ...defaultHomepageData.infoHub, ...fetchedData.infoHub }
+      };
+    }
+  } catch (error) {
+    console.error("Error fetching homepage data, using defaults:", error);
+  }
+
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+
+      {/* 1. Hero */}
+      <Hero
+        title={homepageData?.hero?.title}
+        subtitle={homepageData?.hero?.subtitle}
+        ctaText={homepageData?.hero?.ctaText}
+        ctaLink={homepageData?.hero?.ctaLink}
+        backgroundImage={homepageData?.hero?.backgroundImage}
+      />
+
+      {/* 1.5 Trust Bar - Immediate Authority */}
+      <TrustBar />
+
+      {/* 2. Logo Wall - Trust Indicators */}
+      <LogoWall />
+
+      {/* 3. Use Cases / Mission Selector */}
+      <MissionSelector missions={homepageData?.missions} />
+
+      {/* 4. Proven Efficacy / Clinical Evidence */}
+      <ClinicalEvidence
+        title={homepageData?.clinicalEvidence?.title}
+        stats={homepageData?.clinicalEvidence?.stats}
+      />
+
+      {/* 5. Why Choose Laiteng */}
+      <WhyChooseUs />
+
+      {/* 6. Technology Platforms */}
+      <TechnologyPlatforms />
+
+      {/* 7. Featured Products */}
+      <FeaturedProducts />
+
+      {/* 8. Quality Assurance */}
+      <QualityAssurance />
+
+      {/* 9. Testimonials */}
+      <Testimonials />
+
+      {/* 10. FAQ */}
+      <InfoHub
+        faqs={homepageData?.infoHub?.faqs}
+        news={homepageData?.infoHub?.newsHighlights}
+      />
+
+      {/* 11. Final CTA */}
+      <CTASection />
+    </>
+  );
+}
+

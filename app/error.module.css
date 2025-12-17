@@ -1,0 +1,107 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--font-body);
+}
+
+.iconWrapper {
+    margin-bottom: 24px;
+    color: var(--md-sys-color-tertiary);
+    animation: pulse 2s infinite;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--md-sys-color-on-surface);
+}
+
+.message {
+    margin-bottom: 32px;
+    color: var(--md-sys-color-on-surface-variant);
+    max-width: 480px;
+    line-height: 1.6;
+}
+
+.actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btnPrimary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.btnPrimary:hover {
+    background-color: #1e40af;
+    /* Slightly lighter blue or use a var */
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btnSecondary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btnSecondary:hover {
+    background-color: var(--md-sys-color-surface-variant);
+}
+
+.digest {
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--md-sys-color-outline);
+    font-family: monospace;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

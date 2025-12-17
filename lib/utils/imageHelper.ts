@@ -1,0 +1,167 @@
+/**
+ * Image Helper Utilities for Sanity
+ * 
+ * Provides consistent image URL generation with proper fallback handling
+ * following Sanity's official image-url library patterns.
+ */
+
+import { urlFor } from '@/sanity/lib/image';
+
+export interface SanityImageAsset {
+    _type?: string;
+    asset?: {
+        _ref?: string;
+        _type?: string;
+        _id?: string;
+        url?: string;
+    };
+    hotspot?: {
+        x: number;
+        y: number;
+        height: number;
+        width: number;
+    };
+    crop?: {
+        top: number;
+        bottom: number;
+        left: number;
+        right: number;
+    };
+}
+
+/**
+ * Check if an image source is valid and has the necessary asset reference
+ */
+export function isValidImageSource(source: any): source is SanityImageAsset {
+    if (!source) return false;
+
+    // Check for asset reference (_ref) or expanded asset (_id)
+    if (source.asset?._ref || source.asset?._id) {
+        return true;
+    }
+
+    // Check for direct asset URL
+    if (source.asset?.url) {
+        return true;
+    }
+
+    // Check if source itself is a reference string
+    if (typeof source === 'string' && source.startsWith('image-')) {
+        return true;
+    }
+
+    return false;
+}
+
+/**
+ * Generate a product image URL - returns raw URL for Next.js Image to handle resizing
+ * 
+ * @param mainImage - The product's main image
+ * @param images - Array of additional product images
+ * @returns Image URL string or undefined if no valid image
+ */
+export function getProductImageUrl(
+    mainImage?: SanityImageAsset | null,
+    images?: SanityImageAsset[] | null
+): string | undefined {
+    try {
+        // Try mainImage first - return raw URL without transformation params
+        // Next.js Image will handle resizing via its own optimization
+        if (isValidImageSource(mainImage)) {
+            return urlFor(mainImage).url();
+        }
+
+        // Fall back to first image in gallery
+        if (images && images.length > 0 && isValidImageSource(images[0])) {
+            return urlFor(images[0]).url();
+        }
+
+        return undefined;
+    } catch (error) {
+        console.error('[ImageHelper] Error generating image URL:', error);
+        return undefined;
+    }
+}
+
+/**
+ * Generate a blog featured image URL - returns raw URL for Next.js Image
+ * 
+ * @param featuredImage - The blog post's featured image
+ * @returns Image URL string or undefined
+ */
+export function getBlogImageUrl(
+    featuredImage?: SanityImageAsset | null
+): string | undefined {
+    try {
+        if (isValidImageSource(featuredImage)) {
+            return urlFor(featuredImage).url();
+        }
+        return undefined;
+    } catch (error) {
+        console.error('[ImageHelper] Error generating blog image URL:', error);
+        return undefined;
+    }
+}
+
+/**
+ * Generate an image URL - returns raw URL for Next.js Image compatibility
+ * Only applies Sanity transformations when explicitly needed (e.g., for og:image)
+ * 
+ * @param source - Sanity image source
+ * @param options - Optional configuration for non-Next.js usage
+ * @returns Image URL string or undefined
+ */
+export function getImageUrl(
+    source: SanityImageAsset | null | undefined,
+    options: {
+        applyTransforms?: boolean;  // Set to true to apply width/height/etc
+        width?: number;
+        height?: number;
+        quality?: number;
+        fit?: 'clip' | 'crop' | 'fill' | 'fillmax' | 'max' | 'scale' | 'min';
+        format?: 'jpg' | 'png' | 'webp';
+    } = {}
+): string | undefined {
+    try {
+        if (!isValidImageSource(source)) {
+            return undefined;
+        }
+
+        // By default, return raw URL for Next.js Image component
+        if (!options.applyTransforms) {
+            return urlFor(source).url();
+        }
+
+        // Apply transformations only when explicitly requested (e.g., for og:image)
+        const { width, height, quality, fit, format } = options;
+        let builder = urlFor(source);
+
+        if (width) builder = builder.width(width);
+        if (height) builder = builder.height(height);
+        if (quality) builder = builder.quality(quality);
+        if (fit) builder = builder.fit(fit);
+        if (format) builder = builder.format(format);
+
+        return builder.url();
+    } catch (error) {
+        console.error('[ImageHelper] Error generating image URL:', error);
+        return undefined;
+    }
+}
+
+/**
+ * Generate a placeholder image URL
+ * 
+ * @param text - Text to display in placeholder
+ * @param width - Width (default: 600)
+ * @param height - Height (default: 450)
+ * @returns Placeholder image URL
+ */
+export function getPlaceholderUrl(
+    text: string = 'No Image',
+    width: number = 600,
+    height: number = 450
+): string {
+    const encodedText = encodeURIComponent(text);
+    return `https://placehold.co/${width}x${height}/eef2f6/1b365d?text=${encodedText}`;
+}

@@ -1,0 +1,121 @@
+/* MissionSelector.module.css - M3 Refactor */
+.missionSelector {
+    padding: 96px 0;
+    background-color: var(--md-sys-color-surface-variant);
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.grid {
+    display: flex;
+    gap: 32px;
+    /* M3 Space 32px */
+    justify-content: center;
+}
+
+/* Support for ScrollReveal Wrapper */
+.grid>div {
+    flex: 1;
+    display: flex;
+    /* So card fills height */
+}
+
+/* Individual Card (M3 Elevated Card) */
+.card {
+    width: 100%;
+    /* Fill wrapper */
+    background: var(--md-sys-color-surface);
+    /* Light Blue/Gray tint or just White? PRD says Surface */
+    background: #FFFFFF;
+    /* Force White for cards on top of Surface */
+
+    padding: 32px;
+    border-radius: var(--md-sys-shape-corner-md);
+    box-shadow: var(--md-sys-elevation-2);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 260px;
+
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+
+    /* Border top for accent */
+    border-top: 4px solid transparent;
+}
+
+/* Hover State - Lift and Accent */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--md-sys-elevation-3);
+    border-top-color: var(--md-sys-color-primary);
+    /* Accent line */
+}
+
+/* Icon */
+.icon {
+    margin-bottom: 24px;
+    color: var(--md-sys-color-primary);
+    transition: color 0.2s;
+}
+
+.card:hover .icon {
+    transform: scale(1.1);
+    transform-origin: left center;
+}
+
+/* Typography */
+.title {
+    font-family: var(--font-heading);
+    font-size: var(--md-sys-typescale-headline-small);
+    /* 24px */
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 12px;
+}
+
+.desc {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-large);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* Link / CTA */
+.link {
+    font-weight: 600;
+    font-size: var(--md-sys-typescale-label-large);
+    color: var(--md-sys-color-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: auto;
+    /* Push to bottom */
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .grid {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .card {
+        min-height: auto;
+        gap: 16px;
+    }
+
+    .missionSelector {
+        padding: 64px 0;
+    }
+}

@@ -1,0 +1,116 @@
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 40px var(--container-padding);
+    display: flex;
+    gap: 40px;
+    min-height: 80vh;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    display: none;
+    /* Hidden on mobile by default */
+}
+
+.filterSection {
+    margin-bottom: 30px;
+    background: var(--bg-white);
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.filterTitle {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--medical-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.filterList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filterItem {
+    font-size: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+    display: block;
+}
+
+.filterItem:hover {
+    background-color: #f0f0f0;
+    color: var(--medical-blue);
+    font-weight: 500;
+}
+
+.filterItem.active {
+    background-color: var(--medical-blue);
+    color: var(--text-on-dark);
+    font-weight: 600;
+}
+
+.main {
+    flex: 1;
+}
+
+.header {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.headerLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--medical-blue);
+}
+
+.count {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 80px 0;
+    color: var(--text-muted);
+    font-size: 16px;
+    background: var(--bg-gray);
+    border-radius: var(--radius-sm);
+}
+
+@media (min-width: 900px) {
+    .sidebar {
+        display: block;
+    }
+}

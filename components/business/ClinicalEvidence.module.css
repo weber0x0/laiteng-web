@@ -1,0 +1,202 @@
+/* ClinicalEvidence.module.css - M3 Refactor */
+.section {
+    background-color: #FFFFFF;
+    /* White visual break */
+    padding: 96px 0;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+.headerTitle {
+    font-family: var(--font-heading);
+    font-size: var(--md-sys-typescale-headline-large);
+    color: var(--md-sys-color-on-surface);
+    /* Dark Grey heading */
+    margin-bottom: 16px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.headerDesc {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 18px;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.textSide {
+    display: flex;
+    flex-direction: column;
+}
+
+.subTitle {
+    font-family: var(--font-heading);
+    font-size: var(--md-sys-typescale-headline-medium);
+    line-height: 1.3;
+    margin-bottom: 24px;
+    color: var(--md-sys-color-primary);
+    /* Use Primary for sub-highlight or Dark? Let's use Dark for clean look */
+    color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+}
+
+.description {
+    margin-bottom: 32px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-large);
+    line-height: 1.6;
+}
+
+.dataPoint {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    align-items: flex-start;
+}
+
+.dpNum {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--md-sys-color-primary);
+    /* Primary Blue for key data */
+    line-height: 1;
+    min-width: 100px;
+}
+
+.dpDesc h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+}
+
+.dpDesc p {
+    font-size: 14px;
+    color: var(--md-sys-color-on-surface-variant);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Chart Styles */
+.chartCard {
+    background: var(--md-sys-color-surface);
+    /* Contrast against white section */
+    padding: 40px;
+    border-radius: var(--md-sys-shape-corner-xl);
+    /* No shadow, just clean flat surface or subtle border */
+    border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.chartTitle {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 32px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.chartPlaceholder {
+    height: 320px;
+    /* Remove grey bg, use transparent */
+    background: transparent;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.barCol {
+    text-align: center;
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+}
+
+.bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    transition: height 1s ease-out;
+    margin: 0 auto;
+}
+
+.barStandard {
+    background: var(--md-sys-color-outline);
+    /* Grey */
+    height: 80%;
+    /* Relative */
+}
+
+.barCompetitor {
+    background: var(--md-sys-color-secondary);
+    /* Slate */
+    height: 55%;
+}
+
+.barLaiteng {
+    background: var(--md-sys-color-tertiary);
+    /* Red - highlighting speed */
+    height: 15%;
+}
+
+.barLabel {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.barValue {
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--md-sys-color-on-surface);
+}
+
+.highlight {
+    color: var(--md-sys-color-tertiary);
+    /* Red text match */
+}
+
+.source {
+    font-size: 11px;
+    color: var(--md-sys-color-outline);
+    margin-top: 24px;
+    text-align: center;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .chartCard {
+        padding: 24px;
+    }
+}

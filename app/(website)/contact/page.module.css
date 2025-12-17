@@ -1,0 +1,370 @@
+/* Contact Page - Aligned Design System */
+
+.container {
+    padding: var(--container-padding);
+    background: var(--md-sys-color-surface);
+    display: flex;
+    justify-content: center;
+    min-height: calc(100vh - 80px);
+    /* Adjust for header if needed */
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--md-sys-elevation-3);
+    /* Removed fixed height */
+}
+
+/* ===========================================
+   LEFT SIDE - Visual / Brand (Dark Theme)
+   =========================================== */
+.visualSide {
+    background: var(--md-sys-color-primary);
+    position: relative;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--color-white);
+    overflow: hidden;
+}
+
+/* Subtle Gradient Pattern */
+.bgPattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+    z-index: 0;
+}
+
+.visualContent {
+    position: relative;
+    z-index: 10;
+}
+
+.brandBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: var(--md-sys-typescale-label-large);
+    font-weight: 500;
+    color: var(--color-white);
+    margin-bottom: 32px;
+    backdrop-filter: blur(4px);
+}
+
+.headline {
+    font-size: var(--md-sys-typescale-headline-large);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+    font-family: var(--font-heading);
+    color: var(--color-white);
+}
+
+.subtext {
+    font-size: var(--md-sys-typescale-body-large);
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    margin-bottom: 48px;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 32px;
+}
+
+.statValue {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: 4px;
+}
+
+.statLabel {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Testimonial Card */
+.testimonialCard {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    position: relative;
+}
+
+.quoteIcon {
+    font-size: 48px;
+    color: rgba(255, 255, 255, 0.1);
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    line-height: 1;
+    font-family: serif;
+}
+
+.testimonialText {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+    font-style: italic;
+}
+
+.testimonialAuthor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatarPlaceholder {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--color-white);
+    font-size: 16px;
+}
+
+.testimonialAuthor strong {
+    display: block;
+    font-size: 14px;
+    color: var(--color-white);
+}
+
+.testimonialAuthor span {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.contactDetails {
+    margin-top: 48px;
+    display: flex;
+    gap: 24px;
+}
+
+.contactLink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.contactLink:hover {
+    color: var(--color-white);
+}
+
+/* ===========================================
+   RIGHT SIDE - Form (Light Theme)
+   =========================================== */
+.formSide {
+    background: var(--color-white);
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.formContent {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.formTitle {
+    font-size: var(--md-sys-typescale-headline-medium);
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 32px;
+    font-family: var(--font-heading);
+}
+
+/* Type Grid (Buttons) */
+.typeGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.typeBtn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--md-sys-color-surface);
+    /* Light grey bg */
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    font-family: var(--font-body);
+}
+
+.typeBtn:hover {
+    background: var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-on-surface);
+}
+
+.typeBtn.active {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border-color: var(--md-sys-color-primary);
+    box-shadow: var(--md-sys-elevation-2);
+    transform: translateY(-2px);
+}
+
+/* Form Inputs */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.inputGroup label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+}
+
+.input,
+.textarea {
+    padding: 16px;
+    background: var(--md-sys-color-surface);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    color: var(--md-sys-color-on-surface);
+    transition: all 0.2s;
+    font-family: inherit;
+    width: 100%;
+}
+
+.input:focus,
+.textarea:focus {
+    outline: none;
+    background: var(--color-white);
+    border-color: var(--md-sys-color-primary);
+    box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: var(--md-sys-color-outline);
+}
+
+.textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.infoBox {
+    background: var(--md-sys-color-primary-container);
+    border: 1px solid var(--md-sys-color-primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: var(--md-sys-color-on-primary-container);
+    font-size: 14px;
+}
+
+.checkIcon {
+    flex-shrink: 0;
+}
+
+.submitBtn {
+    margin-top: 16px;
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border: none;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+    font-family: var(--font-body);
+}
+
+.submitBtn:hover {
+    background-color: #1e3a8a;
+    /* Slightly darker */
+    transform: translateY(-2px);
+    box-shadow: var(--md-sys-elevation-2);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .wrapper {
+        border-radius: 0;
+        height: auto;
+        grid-template-columns: 1fr;
+        box-shadow: none;
+    }
+
+    .visualSide {
+        padding: 40px 24px;
+        order: 1;
+    }
+
+    .formSide {
+        padding: 40px 24px;
+        order: 2;
+    }
+}

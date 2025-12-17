@@ -1,0 +1,311 @@
+/* Header.module.css - M3 Refactor */
+
+/* Top Bar: Using Inverse Surface or Primary Tone 10 */
+.topBar {
+    background-color: var(--md-sys-color-on-surface);
+    /* Dark background */
+    color: var(--md-sys-color-surface-variant);
+    font-size: var(--md-sys-typescale-label-large);
+    padding: 8px 0;
+    width: 100%;
+}
+
+.topBarContainer {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 24px;
+}
+
+.topBarItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+/* Header/Nav styles */
+.headerSticky {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--md-sys-color-surface);
+    /* M3 Surface */
+    /* Add subtle transition for elevation/shadow */
+    transition: box-shadow 0.3s ease;
+    width: 100%;
+    border-bottom: 1px solid var(--md-sys-color-surface-variant);
+    /* Subtle separator */
+}
+
+/* If stickiness needs shadow, can be handled by JS adding a class or just default subtle shadow */
+.headerSticky {
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.navInner {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    height: 72px;
+    /* M3 Standard for App Bars is often 64 or 72 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: var(--md-sys-typescale-headline-medium);
+    /* 24-28px */
+    font-weight: 800;
+    color: var(--md-sys-color-primary);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.02em;
+}
+
+.navLinks {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.navItem {
+    position: relative;
+    height: 72px;
+    display: flex;
+    align-items: center;
+}
+
+.navLink {
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+    font-size: var(--md-sys-typescale-body-large);
+    transition: color 0.2s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.navLink:hover {
+    color: var(--md-sys-color-primary);
+}
+
+.navLinkActive {
+    color: var(--md-sys-color-primary);
+    font-weight: 700;
+}
+
+/* Active Indicator (Underline for M3 Tabs style) */
+.navLinkActive::after {
+    content: '';
+    position: absolute;
+    bottom: -24px;
+    /* Adjusted logic, handled by navItem height now? */
+    /* Let's simplify active state for dropdowns or keep it simple */
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--md-sys-color-primary);
+    border-radius: 3px 3px 0 0;
+    display: none;
+    /* Disable underline for now, color is enough */
+}
+
+.chevron {
+    transition: transform 0.2s ease;
+}
+
+.navItem:hover .chevron {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--md-sys-color-surface);
+    min-width: 220px;
+    padding: 8px 0;
+    border-radius: 12px;
+    box-shadow: var(--md-sys-elevation-3);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    z-index: 1100;
+}
+
+.megaDropdown {
+    min-width: 480px;
+    display: flex;
+    padding: 16px;
+    gap: 16px;
+}
+
+.dropdownSection {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dropdownDivider {
+    width: 1px;
+    background-color: var(--md-sys-color-outline-variant);
+    margin: 0 8px;
+}
+
+.dropdownHeader {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--md-sys-color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    padding-left: 12px;
+}
+
+.navItem:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdownItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+    font-size: 15px;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.dropdownItem span {
+    font-size: 18px;
+}
+
+.dropdownItem:hover {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+/* Mobile styles */
+.mobileMenuBtn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--md-sys-color-on-surface);
+    padding: 8px;
+    z-index: 10001;
+    position: relative;
+}
+
+@media (max-width: 1023px) {
+    .navLinks {
+        display: none;
+    }
+
+    .mobileMenuBtn {
+        display: block;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+}
+
+/* Mobile Menu Overlay */
+.mobileMenuOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.mobileNav {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 280px;
+    max-width: 80vw;
+    height: 100%;
+    background-color: var(--md-sys-color-surface);
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+    padding: 80px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: slideIn 0.25s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.mobileNavLink {
+    display: block;
+    padding: 16px 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface);
+    border-bottom: 1px solid var(--md-sys-color-surface-variant);
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.mobileNavLink:hover {
+    color: var(--md-sys-color-primary);
+    padding-left: 8px;
+}
+
+.mobileNavLink:last-of-type {
+    border-bottom: none;
+}
+
+.subLink {
+    text-decoration: none;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 16px;
+    padding: 8px 0;
+    display: block;
+    transition: color 0.2s;
+}
+
+.subLink:hover {
+    color: var(--md-sys-color-primary);
+}

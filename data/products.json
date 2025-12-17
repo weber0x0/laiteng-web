@@ -1,0 +1,105 @@
+[
+  {
+    "id": "hem-001",
+    "name": "旋压式止血带 (Tactical Tourniquet)",
+    "category": "Hemorrhage Control",
+    "subCategory": "Tourniquets",
+    "sku": "TQ-001-BLK",
+    "nsn": "6515-01-521-7976",
+    "description": "经过实战验证的单手操作止血带，可有效阻断四肢动脉血流。",
+    "features": ["单手操作", "加固绞棒", "时间记录标签"],
+    "specs": {
+      "Length": "95cm",
+      "Weight": "85g",
+      "Color": "Black"
+    },
+    "images": ["/images/products/tq-black.jpg"],
+    "certifications": ["CE", "FDA", "TCCC"],
+    "isFeatured": true
+  },
+  {
+    "id": "hem-002",
+    "name": "高岭土止血纱布 (Kaolin Hemostatic Gauze)",
+    "category": "Hemorrhage Control",
+    "subCategory": "Hemostatic Dressings",
+    "sku": "HG-002-Z",
+    "nsn": "6510-01-562-3325",
+    "description": "浸渍高岭土的无纺布纱布，接触血液后迅速引发凝血级联反应。",
+    "features": ["快速止血", "不产热", "易于清除"],
+    "specs": {
+      "Size": "7.5cm x 3.7m",
+      "Type": "Z-Fold"
+    },
+    "images": ["/images/products/gauze.jpg"],
+    "certifications": ["CE", "FDA", "TCCC"],
+    "isFeatured": true
+  },
+  {
+    "id": "res-001",
+    "name": "四孔胸封贴 (Vented Chest Seal)",
+    "category": "Respiratory Support",
+    "subCategory": "Chest Seals",
+    "sku": "CS-03",
+    "nsn": "6510-01-676-2461",
+    "description": "用于治疗开放性气胸的通气胸封贴，防止张力性气胸。",
+    "features": ["强力粘合", "四通道排气", "透明背衬"],
+    "specs": {
+      "Size": "6in x 6in",
+      "Pack": "2 per pack"
+    },
+    "images": ["/images/products/chest-seal.jpg"],
+    "certifications": ["CE", "FDA", "TCCC"],
+    "isFeatured": true
+  },
+  {
+    "id": "air-001",
+    "name": "鼻咽通气道 (Nasopharyngeal Airway)",
+    "category": "Airway Management",
+    "subCategory": "Airway Adjuncts",
+    "sku": "NPA-28F",
+    "nsn": "6515-01-529-1187",
+    "description": "柔软材质，带可调节法兰，用于维持气道通畅。",
+    "features": ["无乳胶", "圆润尖端", "含润滑剂"],
+    "specs": {
+      "Size": "28Fr",
+      "Material": "Silicone"
+    },
+    "images": ["/images/products/npa.jpg"],
+    "certifications": ["CE", "FDA"],
+    "isFeatured": false
+  },
+  {
+    "id": "kit-001",
+    "name": "单兵急救包 (IFAK - Individual First Aid Kit)",
+    "category": "Kits & Sets",
+    "subCategory": "Individual Kits",
+    "sku": "IFAK-STD-01",
+    "nsn": "6545-01-584-1582",
+    "description": "标准配置的单兵急救包，包含止血带、止血纱布、胸封贴等核心组件。",
+    "features": ["MOLLE兼容", "快速取用", "防水耐磨"],
+    "specs": {
+      "Dimensions": "18x12x8cm",
+      "Weight": "450g",
+      "Color": "Coyote Brown"
+    },
+    "images": ["/images/products/ifak.jpg"],
+    "certifications": ["CE"],
+    "isFeatured": true
+  },
+  {
+    "id": "sim-001",
+    "name": "高级创伤模拟人 (Advanced Trauma Manikin)",
+    "category": "Training & Simulation Equipment",
+    "subCategory": "Manikins",
+    "sku": "TR-MAN-01",
+    "description": "全功能战术战伤救治模拟人，支持大出血、气道管理、气胸穿刺等训练。",
+    "features": ["呼吸模拟", "喷射性出血", "语音反馈"],
+    "specs": {
+      "Weight": "75kg",
+      "Power": "Battery/AC"
+    },
+    "images": ["/images/products/manikin.jpg"],
+    "certifications": [],
+    "isFeatured": true
+  }
+]

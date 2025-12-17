@@ -1,0 +1,147 @@
+/* TechnologyPlatforms.module.css - M3 Refactor */
+.section {
+    padding: 96px 0;
+    background-color: #FFFFFF;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+.headerTitle {
+    font-family: var(--font-heading);
+    font-size: var(--md-sys-typescale-headline-large);
+    color: var(--md-sys-color-on-surface);
+    margin-bottom: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.headerDesc {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 18px;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.card {
+    background: #FFFFFF;
+    border-radius: var(--md-sys-shape-corner-lg);
+    padding: 40px 32px;
+    position: relative;
+    /* Subtle border instead of heavy shadow for calm look */
+    border: 1px solid var(--md-sys-color-outline-variant);
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: var(--md-sys-elevation-2);
+    border-color: var(--md-sys-color-primary-container);
+    transform: translateY(-2px);
+}
+
+/* Highlighted Card (Zeolite) */
+.cardHighlighted {
+    border-color: var(--md-sys-color-primary);
+    box-shadow: var(--md-sys-elevation-2);
+    /* Subtle emphasis background */
+    background: linear-gradient(to bottom, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+.badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    padding: 4px 12px;
+    border-radius: 100px;
+    /* Capsule */
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badgeHighlighted {
+    background: var(--md-sys-color-tertiary);
+    color: var(--md-sys-color-on-tertiary);
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: var(--md-sys-typescale-headline-medium);
+    margin-bottom: 16px;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+}
+
+.desc {
+    font-size: var(--md-sys-typescale-body-large);
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.listItem {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+}
+
+.icon {
+    color: var(--md-sys-color-primary);
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.cardLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    color: var(--md-sys-color-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.cardLink:hover {
+    gap: 10px;
+    color: var(--md-sys-color-tertiary);
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 32px;
+    }
+}

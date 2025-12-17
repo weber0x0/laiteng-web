@@ -1,0 +1,254 @@
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.hero {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 120px 0;
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.heroTitle {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: var(--spacing-lg);
+    font-family: var(--font-heading);
+}
+
+.heroSubtitle {
+    font-size: 20px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.section {
+    padding: var(--spacing-2xl) 0;
+}
+
+.sectionTitle {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+}
+
+.sectionTitleLeft {
+    composes: sectionTitle;
+    text-align: left;
+}
+
+.sectionSubtitle {
+    text-align: center;
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+}
+
+.introGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: center;
+}
+
+.introText {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--color-text-main);
+}
+
+.introText p {
+    margin-bottom: var(--spacing-md);
+}
+
+.introImage {
+    background-color: #eee;
+    height: 400px;
+    border-radius: var(--radius-md);
+    background-size: cover;
+    background-position: center;
+}
+
+.missionSection {
+    background-color: var(--color-bg-light);
+    text-align: center;
+}
+
+.missionGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+}
+
+.missionCard {
+    background-color: var(--color-white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.missionIcon {
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-md);
+}
+
+.missionTitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.missionDesc {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+.certSection {
+    text-align: center;
+}
+
+.certGrid {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-2xl);
+    flex-wrap: wrap;
+    margin-top: var(--spacing-xl);
+}
+
+.certItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.certBadge {
+    width: 120px;
+    height: 120px;
+    border: 2px solid #eee;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--color-primary);
+    font-size: 18px;
+    background-color: #fcfcfc;
+}
+
+/* Timeline Styles */
+.timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding: 20px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 80px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e5e7eb;
+}
+
+.timelineItem {
+    position: relative;
+    padding-left: 140px;
+    margin-bottom: 48px;
+}
+
+.timelineItem:last-child {
+    margin-bottom: 0;
+}
+
+.timelineYear {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+}
+
+.timelineContent {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 3px solid var(--color-primary);
+}
+
+.timelineTitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.timelineDesc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #6b7280;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .heroTitle {
+        font-size: 36px;
+    }
+
+    .introGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .introImage {
+        height: 300px;
+    }
+
+    .timeline::before {
+        left: 40px;
+    }
+
+    .timelineItem {
+        padding-left: 100px;
+    }
+
+    .timelineYear {
+        width: 60px;
+        height: 60px;
+        font-size: 16px;
+    }
+
+    .timelineContent {
+        padding: 16px;
+    }
+}
