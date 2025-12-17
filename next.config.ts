@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
   ],
   // 代码分割优化
   experimental: {
-    optimizePackageImports: ['lucide-react', 'antd', 'dayjs', '@ant-design/icons'],
+    optimizePackageImports: ['lucide-react', 'antd', '@ant-design/icons'],
     // 客户端路由缓存优化
     staleTimes: {
       dynamic: 300,  // 5 minutes for dynamic routes
