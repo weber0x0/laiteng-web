@@ -46,8 +46,8 @@ export default function ProductCard({ product }: ProductCardProps) {
 
             <div className={styles.content}>
                 <div className={styles.certs}>
-                    {product.certifications?.map((cert) => (
-                        <span key={cert} className={styles.certBadge}>{cert}</span>
+                    {product.certifications?.map((cert, index) => (
+                        <span key={`${cert}-${index}`} className={styles.certBadge}>{cert}</span>
                     ))}
                 </div>
 

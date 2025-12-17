@@ -13,10 +13,10 @@ interface PageProps {
 }
 
 const categoryLabels: Record<string, string> = {
-    news: '公司动态',
-    industry: '行业资讯',
-    technical: '技术文章',
-    product: '产品更新',
+    news: 'Company News',
+    industry: 'Industry Insights',
+    technical: 'Technical Articles',
+    product: 'Product Updates',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     if (!result.success || !result.data) {
         return {
-            title: '文章未找到 | 涞腾医疗',
+            title: 'Article Not Found | Laiteng Medical',
         };
     }
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const seo = post.seo || {};
 
     return {
-        title: seo.metaTitle || `${post.title} | 涞腾医疗博客`,
+        title: seo.metaTitle || `${post.title} | Laiteng Medical Blog`,
         description: seo.metaDescription || post.excerpt,
         keywords: seo.keywords?.join(', '),
         robots: seo.noIndex ? 'noindex, nofollow' : 'index, follow',
@@ -83,7 +83,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <div className={styles.container}>
                         <Link href="/blog" className={styles.backLink}>
                             <ArrowLeft size={20} />
-                            返回博客列表
+                            Back to Blog
                         </Link>
                         {post.category && (
                             <span className={styles.category}>

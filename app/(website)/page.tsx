@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     // Use absolute to prevent template from being applied on homepage
     title: {
-      absolute: settings?.title || "涞腾医疗 Laiteng Medical - 战术医疗与急救解决方案专家"
+      absolute: settings?.title || "Laiteng Medical - Tactical Medical & Emergency Solutions Expert"
     },
     description: settings?.description,
   };

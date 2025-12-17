@@ -177,7 +177,7 @@ export default async function ProductsPage({
             image: imageUrl,
             description: '', // Not fetched in listing for performance
             sku: p.sku,
-            certifications: p.certCount ? Array(p.certCount).fill('Certified') : undefined, // Show count
+            certifications: p.certCount ? Array.from({ length: p.certCount }, (_, i) => `Cert-${i + 1}`) : undefined,
             isFeatured: false
         };
     });
