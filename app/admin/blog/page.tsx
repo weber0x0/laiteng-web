@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
     Card,
     Button,
@@ -33,7 +33,7 @@ import { generateSlug } from '@/lib/utils/slugify';
 import RichTextEditor from '@/components/admin/RichTextEditor';
 import ImageUploader from '@/components/admin/ImageUploader';
 
-const { Title, Text } = Typography;
+const { Title } = Typography;
 const { TextArea } = Input;
 
 interface BlogPost {
@@ -76,11 +76,7 @@ export default function BlogPage() {
     const [form] = Form.useForm();
     const { message } = App.useApp();
 
-    useEffect(() => {
-        fetchPosts();
-    }, []);
-
-    async function fetchPosts() {
+    const fetchPosts = useCallback(async () => {
         try {
             setLoading(true);
             const result = await getBlogPosts();
@@ -89,12 +85,16 @@ export default function BlogPage() {
             } else {
                 message.error('获取文章列表失败');
             }
-        } catch (error) {
+        } catch {
             message.error('获取文章列表失败');
         } finally {
             setLoading(false);
         }
-    }
+    }, [message]);
+
+    useEffect(() => {
+        fetchPosts();
+    }, [fetchPosts]);
 
     async function handleSave(values: any) {
         try {

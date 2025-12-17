@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
     Card,
     Button,
@@ -76,11 +76,7 @@ export default function PagesPage() {
     const [form] = Form.useForm();
     const { message } = App.useApp();
 
-    useEffect(() => {
-        fetchPages();
-    }, []);
-
-    async function fetchPages() {
+    const fetchPages = useCallback(async () => {
         try {
             setLoading(true);
             const result = await getPages();
@@ -89,12 +85,16 @@ export default function PagesPage() {
             } else {
                 message.error('获取页面列表失败');
             }
-        } catch (error) {
+        } catch {
             message.error('获取页面列表失败');
         } finally {
             setLoading(false);
         }
-    }
+    }, [message]);
+
+    useEffect(() => {
+        fetchPages();
+    }, [fetchPages]);
 
     async function handleSave(values: any) {
         try {

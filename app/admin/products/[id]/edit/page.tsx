@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
     Form,
     Input,
@@ -35,6 +35,14 @@ import { generateSlug } from '@/lib/utils/slugify';
 
 const { Title } = Typography;
 
+interface ProductCategory {
+    _ref: string;
+}
+
+interface ProductImage {
+    asset?: { _ref?: string };
+}
+
 export default function EditProductPage() {
     const router = useRouter();
     const params = useParams();
@@ -58,12 +66,14 @@ export default function EditProductPage() {
     const certificationsValue = Form.useWatch('certifications', form);
     const seoValue = Form.useWatch('seo', form) || {};
 
-    useEffect(() => {
-        loadProduct();
-        loadCategories();
-    }, [id]);
+    const loadCategories = useCallback(async () => {
+        const result = await getCategories();
+        if (result.success && result.data) {
+            setCategories(result.data);
+        }
+    }, []);
 
-    const loadProduct = async () => {
+    const loadProduct = useCallback(async () => {
         try {
             setLoading(true);
             const result = await getProduct(id);
@@ -78,7 +88,7 @@ export default function EditProductPage() {
                     features: product.features || [],
                     specifications: product.specifications || [],
                     certifications: product.certifications || [],
-                    categories: product.categories?.map((cat: any) => cat._ref) || [],
+                    categories: product.categories?.map((cat: ProductCategory) => cat._ref) || [],
                     isFeatured: product.isFeatured || false,
                     sortOrder: product.sortOrder || 0,
                     badges: product.badges || [],
@@ -98,28 +108,25 @@ export default function EditProductPage() {
 
                 // Set gallery images if exists
                 if (product.images && Array.isArray(product.images)) {
-                    const ids = product.images.map((img: any) => img.asset?._ref).filter(Boolean);
+                    const ids = product.images.map((img: ProductImage) => img.asset?._ref).filter(Boolean) as string[];
                     setGalleryImageIds(ids);
                 }
             } else {
                 message.error(result.error || 'Failed to load product');
                 router.push('/admin/products');
             }
-        } catch (error) {
-            console.error('Failed to load product:', error);
+        } catch {
             message.error('Failed to load product');
             router.push('/admin/products');
         } finally {
             setLoading(false);
         }
-    };
+    }, [id, form, message, router]);
 
-    const loadCategories = async () => {
-        const result = await getCategories();
-        if (result.success && result.data) {
-            setCategories(result.data);
-        }
-    };
+    useEffect(() => {
+        loadProduct();
+        loadCategories();
+    }, [loadProduct, loadCategories]);
 
     const handleGenerateSlug = async () => {
         const title = form.getFieldValue('title');

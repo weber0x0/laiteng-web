@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
     Card,
     Button,
@@ -52,11 +52,7 @@ export default function CategoriesPage() {
     const [form] = Form.useForm();
     const { message } = App.useApp();
 
-    useEffect(() => {
-        fetchCategories();
-    }, []);
-
-    async function fetchCategories() {
+    const fetchCategories = useCallback(async () => {
         try {
             setLoading(true);
             const result = await getCategories();
@@ -65,12 +61,16 @@ export default function CategoriesPage() {
             } else {
                 message.error('获取分类列表失败');
             }
-        } catch (error) {
+        } catch {
             message.error('获取分类列表失败');
         } finally {
             setLoading(false);
         }
-    }
+    }, [message]);
+
+    useEffect(() => {
+        fetchCategories();
+    }, [fetchCategories]);
 
     async function handleSave(values: any) {
         try {

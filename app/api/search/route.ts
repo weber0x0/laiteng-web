@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
                 description
             }`,
             { searchQuery: `*${query}*` },
-            { next: { revalidate: 0 } }
+            { next: { revalidate: 60 } } // Cache search results for 1 minute
         );
 
         interface SearchResult {
