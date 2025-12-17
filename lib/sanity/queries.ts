@@ -47,23 +47,29 @@ export const productSlugQuery = defineQuery(`*[_type == "product" && slug.curren
     hotspot,
     crop
   },
-  categories[]->{title},
+  categories[]->{title, "slug": slug.current},
   description,
   specifications,
   features,
   certifications,
   seo,
-  "relatedProducts": *[_type == "product" && references(^.categories[0]._ref) && _id != ^._id][0...4] {
+  "relatedProducts": *[
+    _type == "product" && 
+    ^.categories[0]->slug.current in categories[]->slug.current &&
+    _id != ^._id
+  ][0...4] {
     _id,
     title,
     "slug": slug.current,
     sku,
     mainImage {
-      asset-> { _id, url },
+      asset-> { url },
       hotspot,
       crop
     },
-    categories[]->{title}
+    categories[]->{title},
+    description,
+    certifications
   }
 }`);
 

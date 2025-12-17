@@ -6,6 +6,6 @@ export const client = createClient({
     projectId,
     dataset,
     apiVersion,
-    useCdn,
+    useCdn: true, // Enable CDN for faster response times (50-100ms vs 200-500ms)
     perspective: 'published',
 })
