@@ -112,7 +112,7 @@ export async function generateAIContent(
         const maxTokens = options?.maxTokens || 2000;
         const temperature = options?.temperature || 0.7;
 
-        const createBody = (messages: any[]) => {
+        const createBody = (messages: Array<{ role: string; content: string }>) => {
             if (model.provider === 'anthropic') {
                 return {
                     model: model.modelName,
@@ -183,9 +183,10 @@ export async function generateAIContent(
 
         return { success: true, content };
 
-    } catch (error: any) {
+    } catch (error: unknown) {
         logger.ai.error('generateAIContent error:', error);
-        return { success: false, error: error.message || '生成失败' };
+        const errorMessage = error instanceof Error ? error.message : '生成失败';
+        return { success: false, error: errorMessage };
     }
 }
 

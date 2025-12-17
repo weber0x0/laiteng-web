@@ -52,6 +52,21 @@ interface BlogPost {
     _updatedAt?: string;
 }
 
+interface BlogFormValues {
+    title: string;
+    slug?: string;
+    excerpt?: string;
+    category?: 'news' | 'industry' | 'technical' | 'product';
+    author?: string;
+    tags?: string;
+    isPublished?: boolean;
+    seoMetaTitle?: string;
+    seoMetaDescription?: string;
+    seoKeywords?: string;
+    seoCanonicalUrl?: string;
+    seoNoIndex?: boolean;
+}
+
 const categoryLabels: Record<string, string> = {
     news: '公司动态',
     industry: '行业资讯',
@@ -96,7 +111,7 @@ export default function BlogPage() {
         fetchPosts();
     }, [fetchPosts]);
 
-    async function handleSave(values: any) {
+    async function handleSave(values: BlogFormValues) {
         try {
             setSubmitting(true);
 
@@ -140,9 +155,10 @@ export default function BlogPage() {
             } else {
                 throw new Error(result.error);
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('handleSave error:', error);
-            message.error(error.message || '保存失败');
+            const errorMessage = error instanceof Error ? error.message : '保存失败';
+            message.error(errorMessage);
         } finally {
             setSubmitting(false);
         }

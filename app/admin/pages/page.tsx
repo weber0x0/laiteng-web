@@ -50,6 +50,18 @@ interface Page {
     _updatedAt?: string;
 }
 
+interface PageFormValues {
+    title: string;
+    slug?: string;
+    pageType?: 'about' | 'contact' | 'privacy' | 'terms' | 'custom';
+    isPublished?: boolean;
+    seoMetaTitle?: string;
+    seoMetaDescription?: string;
+    seoKeywords?: string;
+    seoCanonicalUrl?: string;
+    seoNoIndex?: boolean;
+}
+
 const pageTypeLabels: Record<string, string> = {
     about: '关于我们',
     contact: '联系我们',
@@ -96,7 +108,7 @@ export default function PagesPage() {
         fetchPages();
     }, [fetchPages]);
 
-    async function handleSave(values: any) {
+    async function handleSave(values: PageFormValues) {
         try {
             setSubmitting(true);
             const slug = values.slug || generateSlug(values.title);
@@ -133,9 +145,10 @@ export default function PagesPage() {
             } else {
                 throw new Error(result.error);
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('handleSave error:', error);
-            message.error(error.message || '保存失败');
+            const errorMessage = error instanceof Error ? error.message : '保存失败';
+            message.error(errorMessage);
         } finally {
             setSubmitting(false);
         }

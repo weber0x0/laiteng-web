@@ -1,7 +1,8 @@
 import { logger } from '@/lib/logger';
+import type { AIProductContent, ProductSpecification } from './types';
 
 // 辅助函数：验证并标准化数据
-function validateAndNormalize(parsed: any) {
+function validateAndNormalize(parsed: Record<string, unknown>): AIProductContent {
     // 1. 处理键名变体 (Case insensitive lookup helper)
     const getVal = (keys: string[]) => {
         for (const key of keys) {
@@ -21,37 +22,37 @@ function validateAndNormalize(parsed: any) {
     const description = getVal(['description', 'detailedDescription', 'long_description', 'details']) || '';
 
     // 3. 处理 Features (支持数组或字符串)
-    let features = getVal(['features', 'productFeatures', 'key_features', 'highlights']) || [];
-    if (typeof features === 'string') {
-        features = features.split(/[\n;]/).map((f: string) => f.trim()).filter((f: string) => f.length > 0);
-    } else if (!Array.isArray(features)) {
-        features = [];
+    let features: string[] = [];
+    const rawFeatures = getVal(['features', 'productFeatures', 'key_features', 'highlights']);
+    if (typeof rawFeatures === 'string') {
+        features = rawFeatures.split(/[\n;]/).map((f: string) => f.trim()).filter((f: string) => f.length > 0);
+    } else if (Array.isArray(rawFeatures)) {
+        features = rawFeatures.map((f: unknown) => String(f)).filter((f: string) => f.length > 0);
     }
 
     // 4. 处理 Specifications (支持数组或对象)
-    let specifications = getVal(['specifications', 'specs', 'parameters', 'props']) || [];
-    if (!Array.isArray(specifications) && typeof specifications === 'object' && specifications !== null) {
-        specifications = Object.entries(specifications).map(([key, value]) => ({
+    let specifications: ProductSpecification[] = [];
+    const rawSpecs = getVal(['specifications', 'specs', 'parameters', 'props']) || [];
+    if (!Array.isArray(rawSpecs) && typeof rawSpecs === 'object' && rawSpecs !== null) {
+        specifications = Object.entries(rawSpecs).map(([key, value]) => ({
             label: key,
             value: String(value)
         }));
-    } else if (Array.isArray(specifications)) {
-        specifications = specifications.map((item: any) => {
-            if (item.label && item.value) return item;
-            const label = item.name || item.key || item.label || '规格';
-            const value = item.content || item.val || item.value || '';
-            return { label: String(label), value: String(value) };
+    } else if (Array.isArray(rawSpecs)) {
+        specifications = rawSpecs.map((item: Record<string, unknown>) => {
+            const label = String(item.label || item.name || item.key || '规格');
+            const value = String(item.value || item.content || item.val || '');
+            return { label, value };
         });
-    } else {
-        specifications = [];
     }
 
     // 5. 处理 Certifications (支持数组或字符串)
-    let certifications = getVal(['certifications', 'certs', 'standards']) || [];
-    if (typeof certifications === 'string') {
-        certifications = certifications.split(/[\n,;]/).map((c: string) => c.trim()).filter((c: string) => c.length > 0);
-    } else if (!Array.isArray(certifications)) {
-        certifications = [];
+    let certifications: string[] = [];
+    const rawCerts = getVal(['certifications', 'certs', 'standards']);
+    if (typeof rawCerts === 'string') {
+        certifications = rawCerts.split(/[\n,;]/).map((c: string) => c.trim()).filter((c: string) => c.length > 0);
+    } else if (Array.isArray(rawCerts)) {
+        certifications = rawCerts.map((c: unknown) => String(c)).filter((c: string) => c.length > 0);
     }
 
     return {
@@ -67,7 +68,7 @@ function validateAndNormalize(parsed: any) {
 /**
  * 解析 AI 返回的 JSON 内容
  */
-export function parseAIResponse(contentText: string) {
+export function parseAIResponse(contentText: string): AIProductContent {
     try {
         const cleanText = contentText.trim();
         logger.ai.debug('Parsing content length:', cleanText.length);

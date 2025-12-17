@@ -43,6 +43,16 @@ interface Category {
     };
 }
 
+interface CategoryFormValues {
+    title: string;
+    slug?: string;
+    description?: string;
+    seoMetaTitle?: string;
+    seoMetaDescription?: string;
+    seoKeywords?: string;
+    seoCanonicalUrl?: string;
+}
+
 export default function CategoriesPage() {
     const [categories, setCategories] = useState<Category[]>([]);
     const [loading, setLoading] = useState(true);
@@ -72,7 +82,7 @@ export default function CategoriesPage() {
         fetchCategories();
     }, [fetchCategories]);
 
-    async function handleSave(values: any) {
+    async function handleSave(values: CategoryFormValues) {
         try {
             setSubmitting(true);
             const slug = values.slug || generateSlug(values.title);
@@ -105,9 +115,10 @@ export default function CategoriesPage() {
             } else {
                 throw new Error(result.error);
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('handleSave error:', error);
-            message.error(error.message || '保存失败');
+            const errorMessage = error instanceof Error ? error.message : '保存失败';
+            message.error(errorMessage);
         } finally {
             setSubmitting(false);
         }

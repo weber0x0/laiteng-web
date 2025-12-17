@@ -11,11 +11,16 @@ export interface AIModelConfig {
 }
 
 // AI 生成的产品内容接口
+export interface ProductSpecification {
+    label: string;
+    value: string;
+}
+
 export interface AIProductContent {
     name: string;
     shortDescription: string;
     description: string;
     features: string[];
-    specifications: { label: string; value: string }[];
+    specifications: ProductSpecification[];
     certifications: string[];
 }
