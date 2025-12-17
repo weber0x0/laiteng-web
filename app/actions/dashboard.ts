@@ -2,12 +2,21 @@
 
 import { adminClient } from '@/sanity/lib/adminClient';
 
+interface RecentProduct {
+    _id: string;
+    title: string;
+    slug: { current: string };
+    sku?: string;
+    categories?: string[];
+    _createdAt: string;
+}
+
 export async function getDashboardStats() {
     try {
         const [productsCount, categoriesCount, recentProducts] = await Promise.all([
             adminClient.fetch<number>(`count(*[_type == "product"])`),
             adminClient.fetch<number>(`count(*[_type == "category"])`),
-            adminClient.fetch<any[]>(`
+            adminClient.fetch<RecentProduct[]>(`
         *[_type == "product"] | order(_createdAt desc)[0...5] {
           _id,
           title,

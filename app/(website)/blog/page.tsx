@@ -23,9 +23,23 @@ const categoryLabels: Record<string, string> = {
     product: 'Product Updates',
 };
 
+interface BlogPost {
+    _id: string;
+    title: string;
+    slug: { current: string };
+    excerpt?: string;
+    category?: string;
+    author?: string;
+    publishedAt?: string;
+    featuredImage?: {
+        asset?: { _ref: string };
+        alt?: string;
+    };
+}
+
 export default async function BlogListPage() {
     const result = await getPublishedBlogPosts();
-    const posts = result.success ? result.data : [];
+    const posts: BlogPost[] = result.success && result.data ? result.data : [];
 
     return (
         <main className={styles.main}>
@@ -48,7 +62,7 @@ export default async function BlogListPage() {
                         </div>
                     ) : (
                         <div className={styles.grid}>
-                            {posts.map((post: any) => (
+                            {posts.map((post) => (
                                 <article key={post._id} className={styles.card}>
                                     <Link href={`/blog/${post.slug.current}`} className={styles.cardLink}>
                                         <div className={styles.cardImage}>

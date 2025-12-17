@@ -1,4 +1,3 @@
-import { GetStaticPaths } from 'next';
 import { client } from '@/sanity/lib/client';
 
 export async function generateStaticParams() {
@@ -10,8 +9,8 @@ export async function generateStaticParams() {
 
     // Filter out reserved slugs and return params
     return pages
-        .filter((page: any) => page.slug && !reservedSlugs.includes(page.slug))
-        .map((page: any) => ({
+        .filter((page: { slug?: string }) => page.slug && !reservedSlugs.includes(page.slug))
+        .map((page: { slug: string }) => ({
             slug: page.slug,
         }));
 }
