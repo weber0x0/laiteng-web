@@ -44,7 +44,7 @@ export async function getCategories() {
                 },
                 "productCount": count(*[_type == "product" && references(^._id)])
             }
-        `, {}, { next: { revalidate: 0 } });
+        `, {}, { next: { revalidate: 300 } }); // Cache admin list for 5 min
         return { success: true, data: categories };
     } catch (error) {
         console.error('Failed to fetch categories:', error);
@@ -97,7 +97,7 @@ export async function createCategory(data: CategoryData) {
         revalidatePath('/admin/categories');
         revalidatePath('/solutions');
         return { success: true, data: result };
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Failed to create category:', error);
         if (error instanceof z.ZodError) {
             return { success: false, error: error.issues[0].message };
@@ -114,7 +114,7 @@ export async function updateCategory(id: string, updates: CategoryUpdates) {
         revalidatePath('/admin/categories');
         revalidatePath('/solutions');
         return { success: true, data: result };
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Failed to update category:', error);
         if (error instanceof z.ZodError) {
             return { success: false, error: error.issues[0].message };

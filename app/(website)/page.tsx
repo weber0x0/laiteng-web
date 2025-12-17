@@ -67,7 +67,7 @@ export default async function Home() {
         }
       }`,
       {},
-      { next: { revalidate: 30 } }
+      { next: { revalidate: 300 } } // Cache homepage for 5 min
     );
 
     // Merge fetched data with defaults (fetched takes precedence)

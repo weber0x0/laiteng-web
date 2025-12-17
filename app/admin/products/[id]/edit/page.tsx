@@ -209,7 +209,7 @@ export default function EditProductPage() {
             };
 
             // 处理图片更新
-            let unsetFields: string[] = [];
+            const unsetFields: string[] = [];
 
             // Debug: Log mainImageId before processing
 

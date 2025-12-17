@@ -50,7 +50,7 @@ Slug:`;
         }
 
         // 清理 AI 返回的 slug（去除可能的引号和空格）
-        let slug = result.content
+        const slug = result.content
             .trim()
             .toLowerCase()
             .replace(/['"]/g, '')

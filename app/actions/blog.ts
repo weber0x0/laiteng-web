@@ -56,7 +56,7 @@ export async function getBlogPosts() {
                 },
                 _updatedAt
             }
-        `, {}, { next: { revalidate: 0 } });
+        `, {}, { next: { revalidate: 300 } }); // Cache admin list for 5 min
         return { success: true, data: posts };
     } catch (error) {
         console.error('Failed to fetch blog posts:', error);
@@ -150,7 +150,7 @@ export async function createBlogPost(data: BlogPostData) {
         revalidatePath('/blog');
 
         return { success: true, data: result };
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Failed to create blog post:', error);
         if (error instanceof z.ZodError) {
             return { success: false, error: error.issues[0].message };
@@ -167,7 +167,7 @@ export async function updateBlogPost(id: string, updates: BlogPostUpdates) {
         const validatedUpdates = BlogPostUpdateSchema.parse(updates);
 
         // Add publishedAt if post is being published for the first time
-        const updateData: any = { ...validatedUpdates };
+        const updateData: Record<string, unknown> = { ...validatedUpdates };
         if (validatedUpdates.isPublished) {
             const existingPost = await adminClient.fetch(
                 `*[_type == "blogPost" && _id == $id][0]{publishedAt}`,
@@ -187,7 +187,7 @@ export async function updateBlogPost(id: string, updates: BlogPostUpdates) {
         }
 
         return { success: true, data: result };
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Failed to update blog post:', error);
         if (error instanceof z.ZodError) {
             return { success: false, error: error.issues[0].message };
@@ -227,7 +227,7 @@ export async function deleteBlogPost(id: string) {
  */
 export async function toggleBlogPostPublish(id: string, isPublished: boolean) {
     try {
-        const updateData: any = { isPublished };
+        const updateData: Record<string, unknown> = { isPublished };
         if (isPublished) {
             updateData.publishedAt = new Date().toISOString();
         }

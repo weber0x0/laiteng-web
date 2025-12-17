@@ -47,7 +47,7 @@ export async function getPages() {
                 },
                 _updatedAt
             }
-        `, {}, { next: { revalidate: 0 } });
+        `, {}, { next: { revalidate: 300 } }); // Cache admin list for 5 min
         return { success: true, data: pages };
     } catch (error) {
         console.error('Failed to fetch pages:', error);
@@ -83,7 +83,7 @@ export async function getPageById(id: string) {
                 publishedAt,
                 _updatedAt
             }
-        `, { id }, { next: { revalidate: 0 } });
+        `, { id }, { next: { revalidate: 300 } }); // Cache page detail for 5 min
 
         if (!page) {
             return { success: false, error: 'Page not found' };

@@ -69,7 +69,7 @@ function validateAndNormalize(parsed: any) {
  */
 export function parseAIResponse(contentText: string) {
     try {
-        let cleanText = contentText.trim();
+        const cleanText = contentText.trim();
         logger.ai.debug('Parsing content length:', cleanText.length);
 
         // 1. 尝试直接解析
