@@ -50,8 +50,7 @@ export default function RootLayout({
     <html lang="en" className={`${montserrat.variable} ${roboto.variable}`}>
       <head>
         {/* Preconnect to critical third-party origins */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Google Fonts are handled by next/font (self-hosted), so no preconnect needed */}
         <link rel="preconnect" href="https://cdn.sanity.io" />
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
       </head>
