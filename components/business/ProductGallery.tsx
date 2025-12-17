@@ -33,9 +33,9 @@ export default function ProductGallery({ mainImage, images = [], title }: Produc
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-    // Generate image URLs for lightbox
+    // Generate image URLs using unified imageHelper with optimized sizes
     const imageUrls = allImages
-        .map(img => getImageUrl(img, { width: 1200 }))
+        .map(img => getImageUrl(img, { width: 800, format: 'webp', quality: 85, applyTransforms: true }))
         .filter(Boolean) as string[];
 
     // If no images at all, show placeholder using SafeImage
@@ -55,8 +55,13 @@ export default function ProductGallery({ mainImage, images = [], title }: Produc
 
     const currentImage = allImages[selectedIndex];
 
-    // Generate image URL using unified imageHelper
-    const currentImageUrl = getImageUrl(currentImage, { width: 1200 });
+    // Generate image URL using unified imageHelper - 800px width for gallery
+    const currentImageUrl = getImageUrl(currentImage, {
+        width: 800,      // Reduced from 1200px
+        format: 'webp',  // WebP format
+        quality: 85,     // Good quality
+        applyTransforms: true
+    });
 
     const handleImageClick = () => {
         if (imageUrls.length > 0) {
@@ -87,7 +92,14 @@ export default function ProductGallery({ mainImage, images = [], title }: Produc
                 {allImages.length > 1 && (
                     <div className={styles.thumbnails}>
                         {allImages.map((img, idx) => {
-                            const thumbUrl = getImageUrl(img, { width: 200, height: 200 });
+                            // Reduced thumbnail size from 200x200 to 100x100
+                            const thumbUrl = getImageUrl(img, {
+                                width: 100,
+                                height: 100,
+                                format: 'webp',
+                                quality: 75,
+                                applyTransforms: true
+                            });
 
                             return (
                                 <div
@@ -101,6 +113,7 @@ export default function ProductGallery({ mainImage, images = [], title }: Produc
                                             alt={img?.alt || `${title} - thumbnail ${idx + 1}`}
                                             width={80}
                                             height={80}
+                                            loading={idx > 2 ? "lazy" : "eager"} // Lazy load beyond first 3
                                             style={{ objectFit: 'cover' }}
                                         />
                                     ) : (

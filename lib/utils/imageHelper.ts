@@ -54,26 +54,35 @@ export function isValidImageSource(source: any): source is SanityImageAsset {
 }
 
 /**
- * Generate a product image URL - returns raw URL for Next.js Image to handle resizing
+ * Generate a product image URL with WebP format for optimal performance
  * 
  * @param mainImage - The product's main image
  * @param images - Array of additional product images
+ * @param width - Optional width for optimization
  * @returns Image URL string or undefined if no valid image
  */
 export function getProductImageUrl(
     mainImage?: SanityImageAsset | null,
-    images?: SanityImageAsset[] | null
+    images?: SanityImageAsset[] | null,
+    width?: number
 ): string | undefined {
     try {
-        // Try mainImage first - return raw URL without transformation params
-        // Next.js Image will handle resizing via its own optimization
+        // Try mainImage first - use WebP format and optimize size
         if (isValidImageSource(mainImage)) {
-            return urlFor(mainImage).url();
+            let builder = urlFor(mainImage);
+            if (width) {
+                builder = builder.width(width);
+            }
+            return builder.format('webp').quality(85).url();
         }
 
         // Fall back to first image in gallery
         if (images && images.length > 0 && isValidImageSource(images[0])) {
-            return urlFor(images[0]).url();
+            let builder = urlFor(images[0]);
+            if (width) {
+                builder = builder.width(width);
+            }
+            return builder.format('webp').quality(85).url();
         }
 
         return undefined;
@@ -84,17 +93,48 @@ export function getProductImageUrl(
 }
 
 /**
- * Generate a blog featured image URL - returns raw URL for Next.js Image
+ * Generate responsive image URLs for different screen sizes
+ * 
+ * @param source - Sanity image source
+ * @returns Object with URLs for mobile, tablet, and desktop
+ */
+export function getResponsiveImageUrls(
+    source?: SanityImageAsset | null
+): { mobile: string; tablet: string; desktop: string } | undefined {
+    try {
+        if (!isValidImageSource(source)) {
+            return undefined;
+        }
+
+        return {
+            mobile: urlFor(source).width(640).format('webp').quality(80).url(),
+            tablet: urlFor(source).width(1024).format('webp').quality(85).url(),
+            desktop: urlFor(source).width(1920).format('webp').quality(90).url(),
+        };
+    } catch (error) {
+        console.error('[ImageHelper] Error generating responsive URLs:', error);
+        return undefined;
+    }
+}
+
+/**
+ * Generate a blog featured image URL with WebP format
  * 
  * @param featuredImage - The blog post's featured image
+ * @param width - Optional width for optimization
  * @returns Image URL string or undefined
  */
 export function getBlogImageUrl(
-    featuredImage?: SanityImageAsset | null
+    featuredImage?: SanityImageAsset | null,
+    width?: number
 ): string | undefined {
     try {
         if (isValidImageSource(featuredImage)) {
-            return urlFor(featuredImage).url();
+            let builder = urlFor(featuredImage);
+            if (width) {
+                builder = builder.width(width);
+            }
+            return builder.format('webp').quality(85).url();
         }
         return undefined;
     } catch (error) {

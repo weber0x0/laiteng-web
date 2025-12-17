@@ -166,7 +166,8 @@ export default async function ProductsPage({
 
     // Map Sanity data to ProductCard props using unified image helper
     const mappedProducts = products.map(p => {
-        const imageUrl = getProductImageUrl(p.mainImage, undefined); // No images array in optimized query
+        // Use optimized image size (400px) with WebP format for listing
+        const imageUrl = getProductImageUrl(p.mainImage, undefined, 400);
 
         return {
             id: p._id,
