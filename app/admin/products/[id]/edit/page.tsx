@@ -43,6 +43,26 @@ interface ProductImage {
     asset?: { _ref?: string };
 }
 
+interface Specification {
+    _key?: string;
+    label: string;
+    value: string;
+}
+
+interface ProductFormValues {
+    title: string;
+    slug?: string;
+    sku?: string;
+    categories?: string[];
+    certifications?: string[];
+    features?: string[];
+    specifications?: Specification[];
+    isFeatured?: boolean;
+    sortOrder?: number;
+    badges?: string[];
+    seo?: Record<string, unknown>;
+}
+
 export default function EditProductPage() {
     const router = useRouter();
     const params = useParams();
@@ -164,7 +184,7 @@ export default function EditProductPage() {
         }
     };
 
-    async function onFinish(values: any) {
+    async function onFinish(values: ProductFormValues) {
         try {
             setSubmitting(true);
 
@@ -172,7 +192,7 @@ export default function EditProductPage() {
             const slug = generateSlug(values.slug || values.title);
 
             // 构建更新对象
-            const updates: any = {
+            const updates: Record<string, unknown> = {
                 title: values.title,
                 slug: {
                     _type: 'slug',
@@ -182,8 +202,8 @@ export default function EditProductPage() {
                 description: description, // 使用富文本内容
                 features: values.features || [],
                 specifications: values.specifications
-                    ?.filter((spec: any) => spec && spec.label && spec.value)
-                    .map((spec: any) => ({
+                    ?.filter((spec: Specification) => spec && spec.label && spec.value)
+                    .map((spec: Specification) => ({
                         _key: spec._key || uuidv4(), // Use existing _key or generate new
                         label: spec.label,
                         value: spec.value,
