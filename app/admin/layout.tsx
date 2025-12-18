@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Layout, Menu, Avatar, Dropdown, Typography, Button } from 'antd';
+import { Layout, Menu, Avatar, Dropdown, Button } from 'antd';
 import {
     DashboardOutlined,
     ShoppingOutlined,
@@ -25,7 +25,6 @@ import { logout } from '@/app/actions/auth';
 import './admin.css';
 
 const { Header, Sider, Content } = Layout;
-const { Title } = Typography;
 
 export default function AdminLayout({
     children,

@@ -8,7 +8,7 @@ import { Metadata } from 'next';
 import { generateCategoryMetadata } from '@/lib/seo/metadata';
 import Pagination from '@/components/ui/Pagination';
 import SortSelector from '@/components/ui/SortSelector';
-import { categoriesQuery, productsQuery } from '@/lib/sanity/queries'; // Added productsQuery
+import { categoriesQuery } from '@/lib/sanity/queries';
 import { REVALIDATE_TIME, PRODUCTS_PER_PAGE } from '@/lib/constants'; // Added constants
 
 // Categories will be fetched dynamically
@@ -70,7 +70,7 @@ export default async function ProductsPage({
 }: {
     searchParams: Promise<{ category?: string; cert?: string; q?: string; page?: string; sort?: string }>;
 }) {
-    const { category, cert, q: _q, page, sort } = await searchParams;
+    const { category, cert, page, sort } = await searchParams;
     const currentCategory = category || 'all';
     const currentCertification = cert || 'all';
     const currentPage = Math.max(1, parseInt(page || '1', 10));

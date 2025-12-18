@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, Row, Col, Statistic, Button, Table, Typography, Tag, Space, Alert } from 'antd';
+import { Card, Row, Col, Statistic, Button, Table, Typography, Space, Alert } from 'antd';
 import {
     ShoppingOutlined,
     AppstoreOutlined,
