@@ -136,13 +136,13 @@ export async function createProduct(data: ProductData) {
     }
 }
 
-export async function updateProduct(id: string, updates: any, unsetFields: string[] = []) {
+export async function updateProduct(id: string, updates: ProductUpdateData, unsetFields: string[] = []) {
     try {
         // Verify authentication
         await requireAuth();
 
         // Sanitize slug if present in updates - preserve Unicode letters and numbers
-        if (updates.slug?.current) {
+        if (updates.slug && typeof updates.slug === 'object' && 'current' in updates.slug && updates.slug.current) {
             // Remove spaces, convert to lowercase for ASCII, keep Unicode characters
             updates.slug.current = updates.slug.current
                 .replace(/\s+/g, '-')  // Replace spaces with hyphens

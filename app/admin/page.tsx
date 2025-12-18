@@ -15,10 +15,17 @@ import { getDashboardStats } from '@/app/actions/dashboard';
 
 const { Title, Text } = Typography;
 
+interface RecentProduct {
+    _id: string;
+    title: string;
+    slug?: { current: string };
+    _createdAt: string;
+}
+
 interface DashboardStats {
     totalProducts: number;
     totalCategories: number;
-    recentProducts: any[];
+    recentProducts: RecentProduct[];
 }
 
 export default function AdminDashboard() {
