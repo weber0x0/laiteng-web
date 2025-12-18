@@ -8,10 +8,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: {
-      template: `%s | ${settings?.title || '涞腾医疗 Laiteng Medical'}`,
-      default: settings?.title || "涞腾医疗 Laiteng Medical - 战术医疗与急救解决方案专家",
+      template: `%s | ${settings?.title || 'Laiteng Medical'}`,
+      default: settings?.title || "Laiteng Medical - Tactical Medical & Emergency Solutions Expert",
     },
-    description: settings?.description || "全球领先的战术医疗与急救解决方案提供商，提供符合TCCC标准的止血带、急救包、训练模拟器材等全谱系产品。",
+    description: settings?.description || "Leading global provider of tactical medical and emergency solutions, offering TCCC-compliant tourniquets, first aid kits, training simulators and full-spectrum products.",
     keywords: settings?.keywords || [],
     openGraph: settings?.ogImage ? {
       images: [urlFor(settings.ogImage).width(1200).height(630).url()],

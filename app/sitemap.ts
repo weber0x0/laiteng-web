@@ -3,6 +3,11 @@ import { client } from '@/sanity/lib/client';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
 
+interface SitemapItem {
+    slug: string;
+    _updatedAt: string;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 1. Static Routes
     const routes = [
@@ -27,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 2. Dynamic Product Routes (Fetch from Sanity)
     const products = await client.fetch(`*[_type == "product"]{ "slug": slug.current, _updatedAt }`);
 
-    const productRoutes = products.map((product: any) => ({
+    const productRoutes = products.map((product: SitemapItem) => ({
         url: `${siteUrl}/products/${product.slug}`,
         lastModified: new Date(product._updatedAt),
         changeFrequency: 'weekly' as const,
@@ -37,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 3. Dynamic Category Routes
     const categories = await client.fetch(`*[_type == "category"]{ "slug": slug.current, _updatedAt }`);
 
-    const categoryRoutes = categories.map((cat: any) => ({
+    const categoryRoutes = categories.map((cat: SitemapItem) => ({
         url: `${siteUrl}/products?category=${cat.slug}`,
         lastModified: new Date(cat._updatedAt),
         changeFrequency: 'weekly' as const,
@@ -48,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     let blogRoutes: MetadataRoute.Sitemap = [];
     try {
         const blogPosts = await client.fetch(`*[_type == "blogPost"]{ "slug": slug.current, _updatedAt }`);
-        blogRoutes = blogPosts.map((post: any) => ({
+        blogRoutes = blogPosts.map((post: SitemapItem) => ({
             url: `${siteUrl}/blog/${post.slug}`,
             lastModified: new Date(post._updatedAt),
             changeFrequency: 'monthly' as const,
@@ -65,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const reservedSlugs = ['about', 'contact', 'products', 'clinical-data', 'oem', 'resources', 'blog', 'privacy', 'terms'];
         const pages = await client.fetch(`*[_type == "page" && isPublished == true && !(slug.current in $reservedSlugs)]{ "slug": slug.current, _updatedAt }`, { reservedSlugs });
 
-        pageRoutes = pages.map((page: any) => ({
+        pageRoutes = pages.map((page: SitemapItem & { slug?: string }) => ({
             url: `${siteUrl}/${page.slug}`,
             lastModified: new Date(page._updatedAt || new Date()),
             changeFrequency: 'monthly' as const,

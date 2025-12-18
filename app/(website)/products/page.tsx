@@ -192,8 +192,8 @@ export default async function ProductsPage({
                         {categories.map((cat) => (
                             <li key={cat.value}>
                                 <Link
-                                    href={cat.value === 'all' ? '/products' : `/ products ? category = ${encodeURIComponent(cat.value)} `}
-                                    className={`${styles.filterItem} ${currentCategory === cat.value ? styles.active : ''} `}
+                                    href={cat.value === 'all' ? '/products' : `/products?category=${encodeURIComponent(cat.value)}`}
+                                    className={`${styles.filterItem} ${currentCategory === cat.value ? styles.active : ''}`}
                                 >
                                     {cat.name}
                                 </Link>
@@ -207,15 +207,15 @@ export default async function ProductsPage({
                     <ul className={styles.filterList}>
                         <li>
                             <Link
-                                href={currentCertification === 'all' ? (currentCategory === 'all' ? '/products' : `/ products ? category = ${encodeURIComponent(currentCategory)} `) : (currentCategory === 'all' ? '/products' : ` / products ? category = ${encodeURIComponent(currentCategory)} `)}
-                                className={`${styles.filterItem} ${currentCertification === 'all' ? styles.active : ''} `}
+                                href={currentCertification === 'all' ? (currentCategory === 'all' ? '/products' : `/products?category=${encodeURIComponent(currentCategory)}`) : (currentCategory === 'all' ? '/products' : `/products?category=${encodeURIComponent(currentCategory)}`)}
+                                className={`${styles.filterItem} ${currentCertification === 'all' ? styles.active : ''}`}
                             >
                                 All Certifications
                             </Link>
                         </li>
                         <li>
                             <Link
-                                href={currentCategory === 'all' ? `/ products ? cert = CE` : ` / products ? category = ${encodeURIComponent(currentCategory)}& cert=CE`}
+                                href={currentCategory === 'all' ? `/products?cert=CE` : `/products?category=${encodeURIComponent(currentCategory)}&cert=CE`}
                                 className={`${styles.filterItem} ${currentCertification === 'CE' ? styles.active : ''} `}
                             >
                                 CE Marked
@@ -223,7 +223,7 @@ export default async function ProductsPage({
                         </li>
                         <li>
                             <Link
-                                href={currentCategory === 'all' ? `/ products ? cert = FDA` : ` / products ? category = ${encodeURIComponent(currentCategory)}& cert=FDA`}
+                                href={currentCategory === 'all' ? `/products?cert=FDA` : `/products?category=${encodeURIComponent(currentCategory)}&cert=FDA`}
                                 className={`${styles.filterItem} ${currentCertification === 'FDA' ? styles.active : ''} `}
                             >
                                 FDA Approved
@@ -231,7 +231,7 @@ export default async function ProductsPage({
                         </li>
                         <li>
                             <Link
-                                href={currentCategory === 'all' ? `/ products ? cert = TCCC` : ` / products ? category = ${encodeURIComponent(currentCategory)}& cert=TCCC`}
+                                href={currentCategory === 'all' ? `/products?cert=TCCC` : `/products?category=${encodeURIComponent(currentCategory)}&cert=TCCC`}
                                 className={`${styles.filterItem} ${currentCertification === 'TCCC' ? styles.active : ''} `}
                             >
                                 TCCC Recommended
