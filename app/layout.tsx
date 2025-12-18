@@ -47,14 +47,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${roboto.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${roboto.variable}`} suppressHydrationWarning>
       <head>
         {/* Preconnect to critical third-party origins */}
         {/* Google Fonts are handled by next/font (self-hosted), so no preconnect needed */}
         <link rel="preconnect" href="https://cdn.sanity.io" />
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <Analytics />
         {children}
       </body>
