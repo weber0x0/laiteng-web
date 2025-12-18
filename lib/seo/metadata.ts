@@ -1,28 +1,28 @@
 /**
- * SEO 元数据生成工具
+ * SEO Metadata Generation Utilities
  */
 
 import { Metadata } from 'next';
 import type { Product } from '@/types/product';
 import { urlFor } from '@/sanity/lib/image';
 
-const SITE_NAME = '涞腾医疗';
+const SITE_NAME = 'Laiteng Medical';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
 
 /**
- * 生成产品页面 Metadata
+ * Generate Product Page Metadata
  */
 export function generateProductMetadata(product: Product): Metadata {
     const seo = product.seo || {};
     const url = `${SITE_URL}/products/${product.slug}`;
 
-    // Meta 标题 - 不添加网站名，让 layout template 处理
+    // Meta title - don't add site name, let layout template handle
     const title = seo.metaTitle || product.title;
 
     // Meta 描述
     const description = seo.metaDescription || product.shortDescription || `专业${product.title}，由${SITE_NAME}提供`;
 
-    // 关键词
+    // Keywords
     const keywords = seo.keywords?.join(', ');
 
     // OG 图片
@@ -76,7 +76,7 @@ export function generateProductMetadata(product: Product): Metadata {
 }
 
 /**
- * 生成分类页面 Metadata
+ * Generate Category Page Metadata
  */
 export function generateCategoryMetadata(category: {
     title: string;
@@ -90,9 +90,9 @@ export function generateCategoryMetadata(category: {
 }): Metadata {
     const seo = category.seo || {};
     const url = `${SITE_URL}/products?category=${category.slug}`;
-    // 标题 - 不添加网站名，让 layout template 处理
+    // Title - don't add site name, let layout template handle
     const title = seo.metaTitle || category.title;
-    const description = seo.metaDescription || category.description || `浏览${category.title}分类的专业医疗产品`;
+    const description = seo.metaDescription || category.description || `Browse professional medical products in ${category.title} category`;
 
     return {
         title,
@@ -115,14 +115,14 @@ export function generateCategoryMetadata(category: {
 }
 
 /**
- * 生成首页 Metadata
+ * Generate Homepage Metadata
  */
 export function generateHomeMetadata(settings?: {
     siteName?: string;
     siteDescription?: string;
 }): Metadata {
-    const title = settings?.siteName || `${SITE_NAME} - 专业战术医疗装备供应商`;
-    const description = settings?.siteDescription || '提供专业的战术医疗装备、急救产品和TCCC认证医疗器械';
+    const title = settings?.siteName || `${SITE_NAME} - Professional Tactical Medical Equipment Supplier`;
+    const description = settings?.siteDescription || 'Professional tactical medical equipment, emergency products, and TCCC-certified medical devices';
 
     return {
         title,

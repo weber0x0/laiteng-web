@@ -1,15 +1,15 @@
 /**
- * Schema.org 结构化数据生成
+ * Schema.org Structured Data Generation
  */
 
 import type { Product } from '@/types/product';
 import { urlFor } from '@/sanity/lib/image';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
-const SITE_NAME = '涞腾医疗';
+const SITE_NAME = 'Laiteng Medical';
 
 /**
- * 生成产品 Schema
+ * Generate Product Schema
  */
 export function generateProductSchema(product: Product) {
     let imageUrl = null;
@@ -42,7 +42,7 @@ export function generateProductSchema(product: Product) {
 }
 
 /**
- * 生成组织 Schema
+ * Generate Organization Schema
  */
 export function generateOrganizationSchema() {
     return {
@@ -60,7 +60,7 @@ export function generateOrganizationSchema() {
 }
 
 /**
- * 生成面包屑 Schema
+ * Generate Breadcrumb Schema
  */
 export function generateBreadcrumbSchema(items: Array<{ name: string; url: string }>) {
     return {
@@ -76,7 +76,7 @@ export function generateBreadcrumbSchema(items: Array<{ name: string; url: strin
 }
 
 /**
- * 生成医疗组织 Schema (Enhanced for Medical Industry)
+ * Generate Medical Organization Schema (Enhanced for Medical Industry)
  */
 export function generateMedicalOrganizationSchema() {
     return {
@@ -86,7 +86,7 @@ export function generateMedicalOrganizationSchema() {
         'alternateName': 'Laiteng Medical',
         'url': SITE_URL,
         'logo': `${SITE_URL}/logo.png`,
-        'description': '专业的战术医疗与急救解决方案提供商，提供符合TCCC标准的止血产品和急救器材。',
+        'description': 'Professional tactical medical and emergency solutions provider, offering TCCC-compliant hemostatic products and emergency medical equipment.',
         'medicalSpecialty': [
             'Emergency Medicine',
             'Tactical Combat Casualty Care (TCCC)',
@@ -95,16 +95,16 @@ export function generateMedicalOrganizationSchema() {
         ],
         'hasOfferCatalog': {
             '@type': 'OfferCatalog',
-            'name': '战术医疗产品目录',
+            'name': 'Tactical Medical Products Catalog',
             'itemListElement': [
                 {
                     '@type': 'OfferCatalog',
-                    'name': '止血产品',
+                    'name': 'Hemostatic Products',
                     'itemListElement': []
                 },
                 {
                     '@type': 'OfferCatalog',
-                    'name': '急救器材',
+                    'name': 'Emergency Medical Equipment',
                     'itemListElement': []
                 }
             ]
@@ -122,7 +122,7 @@ export function generateMedicalOrganizationSchema() {
 }
 
 /**
- * 生成网页 Schema
+ * Generate WebPage Schema
  */
 export function generateWebPageSchema(pageData: {
     title: string;
