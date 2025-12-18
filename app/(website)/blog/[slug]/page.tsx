@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getBlogPostBySlug } from '@/app/actions/blog';
-import { PortableText } from '@portabletext/react';
 import { urlFor } from '@/sanity/lib/image';
 import styles from './page.module.css';
 import { Calendar, User, ArrowLeft, Tag } from 'lucide-react';

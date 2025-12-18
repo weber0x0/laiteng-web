@@ -7,10 +7,8 @@ import {
     Download,
     ChevronRight,
     Mail,
-    Newspaper,
     GraduationCap,
     FileSpreadsheet,
-    Shield,
     Clock,
     ExternalLink
 } from 'lucide-react';
