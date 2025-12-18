@@ -7,7 +7,6 @@ import {
     Button,
     Select,
     Space,
-    Tag,
     Divider,
     App,
     Typography,
@@ -30,11 +29,38 @@ import RichTextEditor from '@/components/admin/RichTextEditor';
 import ImageUpload from '@/components/admin/ImageUpload';
 import MultiImageUpload from '@/components/admin/MultiImageUpload';
 import { createProduct, getCategories } from '@/app/actions/product';
-import { generateProductContent, getAIModels } from '@/app/actions/ai';
+import { getAIModels } from '@/app/actions/ai';
 import SEOSettings from '@/components/admin/SEOSettings';
-import { logger } from '@/lib/logger';
 import { useAIGenerator } from '@/hooks/useAIGenerator';
 import { generateSlug } from '@/lib/utils/slugify';
+
+// Type definitions
+interface AIModel {
+    _key: string;
+    name: string;
+    isDefault?: boolean;
+}
+
+interface Specification {
+    label: string;
+    value: string;
+}
+
+interface ProductFormValues {
+    title: string;
+    slug?: string;
+    sku?: string;
+    shortDescription?: string;
+    categories?: string[];
+    certifications?: string[];
+    features?: string[];
+    specifications?: Specification[];
+    isFeatured?: boolean;
+    sortOrder?: number;
+    badges?: string[];
+    seo?: Record<string, unknown>;
+}
+
 const { Title } = Typography;
 const { TextArea } = Input;
 
@@ -63,7 +89,7 @@ const NewProductPage = () => {
         }
     });
 
-    const [availableModels, setAvailableModels] = useState<any[]>([]);
+    const [availableModels, setAvailableModels] = useState<AIModel[]>([]);
     const [selectedModel, setSelectedModel] = useState<string | undefined>(undefined);
     const [description, setDescription] = useState('');
     const [mainImageId, setMainImageId] = useState<string | null>(null);
@@ -89,7 +115,7 @@ const NewProductPage = () => {
         const result = await getAIModels();
         if (result.success && result.models) {
             setAvailableModels(result.models);
-            const defaultModel = result.models.find((m: any) => m.isDefault);
+            const defaultModel = result.models.find((m: AIModel) => m.isDefault);
             if (defaultModel) {
                 setSelectedModel(defaultModel._key);
             } else if (result.models.length > 0) {
@@ -144,7 +170,7 @@ const NewProductPage = () => {
         }
     };
 
-    const onFinish = async (values: any) => {
+    const onFinish = async (values: ProductFormValues) => {
         try {
             setSubmitting(true);
 
@@ -153,8 +179,8 @@ const NewProductPage = () => {
 
             // 转换规格为数组格式
             const specifications = values.specifications
-                ?.filter((spec: any) => spec && spec.label && spec.value)
-                .map((spec: any) => ({
+                ?.filter((spec: Specification) => spec && spec.label && spec.value)
+                .map((spec: Specification) => ({
                     _key: uuidv4(),
                     label: spec.label,
                     value: spec.value,
@@ -239,7 +265,7 @@ const NewProductPage = () => {
                                     style={{ width: 180 }}
                                     size="middle"
                                 >
-                                    {availableModels.map((m: any) => (
+                                    {availableModels.map((m: AIModel) => (
                                         <Select.Option key={m._key} value={m._key}>
                                             {m.name}
                                         </Select.Option>
