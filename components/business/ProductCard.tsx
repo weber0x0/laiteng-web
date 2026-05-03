@@ -38,6 +38,8 @@ export default function ProductCard({ product }: ProductCardProps) {
                         src={product.image}
                         alt={productName}
                         fallbackText={productName}
+                        placeholder="blur"
+                        blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8+fPvfwAJvf+yC8AAAABJRU5ErkJggg==" // Generic gray for SafeImage (wrapper handles shimmer if needed, or we explicitly pass one)
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         style={{ objectFit: 'contain', padding: '10px' }}
                     />

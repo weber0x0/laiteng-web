@@ -37,8 +37,11 @@ export interface ProductData {
   specifications?: ProductSpecification[];
   certifications?: string[];
   seo?: {
+    seoTitle?: string; // Schema field name
+    seoDescription?: string; // Schema field name
     metaTitle?: string;
     metaDescription?: string;
+
     keywords?: string[];
     ogTitle?: string;
     ogDescription?: string;

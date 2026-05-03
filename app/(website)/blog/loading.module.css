@@ -1,0 +1,128 @@
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 80px var(--container-padding);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Reusing the same shimmer logic for consistency */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.skeletonBase {
+    background: linear-gradient(90deg,
+            var(--md-sys-color-surface-variant) 25%,
+            var(--md-sys-color-surface) 50%,
+            var(--md-sys-color-surface-variant) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+}
+
+.skeletonTitle {
+    composes: skeletonBase;
+    height: 48px;
+    width: 200px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-md);
+}
+
+.skeletonSubtitle {
+    composes: skeletonBase;
+    height: 24px;
+    width: 400px;
+    max-width: 100%;
+    border-radius: var(--radius-sm);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+/* Replicate the Blog Card layout */
+.card {
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.skeletonImage {
+    composes: skeletonBase;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.cardContent {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.skeletonMeta {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.skeletonTag {
+    composes: skeletonBase;
+    height: 20px;
+    width: 60px;
+    border-radius: 99px;
+}
+
+.skeletonDate {
+    composes: skeletonBase;
+    height: 20px;
+    width: 80px;
+    border-radius: var(--radius-sm);
+}
+
+.skeletonCardTitle {
+    composes: skeletonBase;
+    height: 28px;
+    width: 90%;
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+}
+
+.skeletonExcerpt {
+    composes: skeletonBase;
+    height: 16px;
+    width: 100%;
+    margin-bottom: 8px;
+    border-radius: var(--radius-sm);
+}
+
+.skeletonExcerptShort {
+    composes: skeletonBase;
+    height: 16px;
+    width: 70%;
+    border-radius: var(--radius-sm);
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

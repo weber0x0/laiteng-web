@@ -1,10 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Upload, Button, Image, App } from 'antd';
-import { UploadOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
+import { Upload, Image, App } from 'antd';
+import { PlusOutlined } from '@ant-design/icons';
 import { uploadImage } from '@/app/actions/product';
 import type { UploadFile, UploadProps } from 'antd/es/upload/interface';
+
+// Upload options 类型
+type UploadOptions = Parameters<NonNullable<Parameters<typeof Upload>[0]['customRequest']>>[0];
 
 interface MultiImageUploadProps {
     /** Array of image asset IDs (controlled) */
@@ -38,27 +41,28 @@ export default function MultiImageUpload({
                 url: img.url,
             })));
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [initialImages]);
 
-    const customRequest = async (options: any) => {
+    const customRequest = async (options: UploadOptions) => {
         const { file, onSuccess, onError } = options;
 
         const formData = new FormData();
-        formData.append('file', file);
+        formData.append('file', file as Blob);
 
         try {
             const result = await uploadImage(formData);
             if (result.success && result.data) {
                 const asset = result.data;
                 // Pass asset as response
-                onSuccess(asset, file);
+                onSuccess?.(asset, file as File);
                 message.success('上传成功');
             } else {
                 throw new Error(result.error || 'Upload failed');
             }
-        } catch (error) {
-            console.error('Upload error:', error);
-            onError(error);
+        } catch (err) {
+            console.error('Upload error:', err);
+            onError?.(err as Error);
             message.error('上传失败');
         }
     };
@@ -110,6 +114,7 @@ export default function MultiImageUpload({
             {previewImage && (
                 <Image
                     rootClassName="hidden-image-preview"
+                    alt="Preview"
                     style={{ display: 'none' }}
                     preview={{
                         open: previewOpen,

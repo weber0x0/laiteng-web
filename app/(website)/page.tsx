@@ -1,15 +1,21 @@
 import Hero from "@/components/business/Hero";
+import dynamic from 'next/dynamic';
+
+// Critical components (Above the Fold) - Keep static
 import TrustBar from "@/components/business/TrustBar";
-import LogoWall from "@/components/business/LogoWall";
-import MissionSelector from "@/components/business/MissionSelector";
-import ClinicalEvidence from "@/components/business/ClinicalEvidence";
-import WhyChooseUs from "@/components/business/WhyChooseUs";
-import TechnologyPlatforms from "@/components/business/TechnologyPlatforms";
-import FeaturedProducts from "@/components/business/FeaturedProducts";
-import QualityAssurance from "@/components/business/QualityAssurance";
-import Testimonials from "@/components/business/Testimonials";
-import InfoHub from "@/components/business/InfoHub";
-import CTASection from "@/components/business/CTASection";
+
+// Lazy loaded components (Below the Fold)
+const LogoWall = dynamic(() => import("@/components/business/LogoWall"));
+const MissionSelector = dynamic(() => import("@/components/business/MissionSelector"));
+const ClinicalEvidence = dynamic(() => import("@/components/business/ClinicalEvidence"));
+const WhyChooseUs = dynamic(() => import("@/components/business/WhyChooseUs"));
+const TechnologyPlatforms = dynamic(() => import("@/components/business/TechnologyPlatforms"));
+const FeaturedProducts = dynamic(() => import("@/components/business/FeaturedProducts"));
+const QualityAssurance = dynamic(() => import("@/components/business/QualityAssurance"));
+const Testimonials = dynamic(() => import("@/components/business/Testimonials"));
+const InfoHub = dynamic(() => import("@/components/business/InfoHub"));
+const CTASection = dynamic(() => import("@/components/business/CTASection"));
+
 import { Metadata } from "next";
 import { generateOrganizationSchema } from "@/lib/seo/schema";
 import { getSiteSettings } from "@/app/actions/siteSettings";

@@ -1,218 +1,294 @@
 "use client";
 
 import { useState } from 'react';
-import {
-    FileText, Package, TrendingUp, Users, CheckCircle, ArrowRight
-} from 'lucide-react';
+import { ArrowRight, CheckCircle, Plus, Sparkles, AlertCircle } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import styles from '@/app/(website)/contact/page.module.css';
+import { submitContactForm } from '@/app/actions/contact';
 
-type InquiryType = 'quote' | 'samples' | 'partnership' | 'support';
+// Data Options
+const USER_ROLES = [
+    { id: 'distributor', label: 'Distributor' },
+    { id: 'govt', label: 'Govt / Military' },
+    { id: 'hospital', label: 'Hospital / EMS' },
+    { id: 'other', label: 'Other' }
+];
+
+const INTEREST_TAGS = [
+    "Hemorrhage Control", "Airway Management", "Chest Seals",
+    "Decompression Needles", "Hypothermia Prevention", "IFAK Kits",
+    "Splints & Immobilization", "Training Equipment", "OEM Services"
+];
+
+type FormErrors = {
+    name?: string;
+    email?: string;
+    country?: string;
+    general?: string;
+};
 
 export default function ContactForm() {
-    const [selectedType, setSelectedType] = useState<InquiryType>('quote');
-    const [focusedField, setFocusedField] = useState<string | null>(null);
-    const [formData, setFormData] = useState({ name: '', email: '', company: '', purchaserType: '', message: '' });
+    const [role, setRole] = useState('distributor');
+    const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [submitting, setSubmitting] = useState(false);
-    const [submitSuccess, setSubmitSuccess] = useState(false);
-    const [submitError, setSubmitError] = useState<string | null>(null);
+    const [submitted, setSubmitted] = useState(false);
+    const [errors, setErrors] = useState<FormErrors>({});
 
-    const handleFocus = (field: string) => setFocusedField(field);
-    const handleBlur = () => setFocusedField(null);
+    // Form Model
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        company: '',
+        country: '',
+        message: ''
+    });
+
+    const toggleTag = (tag: string) => {
+        if (selectedTags.includes(tag)) {
+            setSelectedTags(prev => prev.filter(t => t !== tag));
+        } else {
+            setSelectedTags(prev => [...prev, tag]);
+        }
+    };
+
+    const validateForm = (): boolean => {
+        const newErrors: FormErrors = {};
+
+        if (!formData.name.trim()) {
+            newErrors.name = 'Name is required';
+        }
+
+        if (!formData.email.trim()) {
+            newErrors.email = 'Email is required';
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+            newErrors.email = 'Invalid email format';
+        }
+
+        if (!formData.country.trim()) {
+            newErrors.country = 'Country/Region is required';
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setSubmitting(true);
-        setSubmitError(null);
 
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
+        if (!validateForm()) {
+            return;
+        }
+
+        setSubmitting(true);
+        setErrors({});
 
         try {
-            const response = await fetch('/api/contact', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    ...formData,
-                    inquiryType: selectedType,
-                }),
-                signal: controller.signal
+            // Create FormData to pass to Server Action
+            const formDataObj = new FormData();
+            formDataObj.append('name', formData.name);
+            formDataObj.append('email', formData.email);
+            formDataObj.append('company', formData.company || '');
+            formDataObj.append('country', formData.country);
+            formDataObj.append('message', formData.message);
+            formDataObj.append('inquiryType', selectedTags[0] || 'General Inquiry');
+            formDataObj.append('purchaserType', role);
+
+            const result = await submitContactForm({}, formDataObj);
+
+            if (!result.success) {
+                throw new Error(result.error || 'Failed to submit form');
+            }
+
+            setSubmitted(true);
+        } catch (err) {
+            setErrors({
+                general: err instanceof Error ? err.message : 'An unexpected error occurred. Please try again.'
             });
-
-            clearTimeout(timeoutId);
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || 'Failed to submit');
-            }
-
-            setSubmitSuccess(true);
-            setFormData({ name: '', email: '', company: '', purchaserType: '', message: '' });
-        } catch (error: any) {
-            if (error.name === 'AbortError') {
-                setSubmitError('Request timed out. Please try again.');
-            } else {
-                setSubmitError(error.message || 'Something went wrong');
-            }
         } finally {
             setSubmitting(false);
         }
     };
 
-    return (
-        <div className={styles.formSide}>
-            <div className={styles.formContent}>
-                <h2 className={styles.formTitle}>What can we do for you?</h2>
+    const clearError = (field: keyof FormErrors) => {
+        if (errors[field]) {
+            setErrors(prev => ({ ...prev, [field]: undefined }));
+        }
+    };
 
-                {/* Interactive Selection Grid */}
-                <div className={styles.typeGrid}>
-                    <button
-                        className={`${styles.typeBtn} ${selectedType === 'quote' ? styles.active : ''}`}
-                        onClick={() => setSelectedType('quote')}
-                        type="button"
-                    >
-                        <FileText size={20} />
-                        <span>Get Quote</span>
-                    </button>
-                    <button
-                        className={`${styles.typeBtn} ${selectedType === 'samples' ? styles.active : ''}`}
-                        onClick={() => setSelectedType('samples')}
-                        type="button"
-                    >
-                        <Package size={20} />
-                        <span>Free Samples</span>
-                    </button>
-                    <button
-                        className={`${styles.typeBtn} ${selectedType === 'partnership' ? styles.active : ''}`}
-                        onClick={() => setSelectedType('partnership')}
-                        type="button"
-                    >
-                        <TrendingUp size={20} />
-                        <span>Partnership</span>
-                    </button>
-                    <button
-                        className={`${styles.typeBtn} ${selectedType === 'support' ? styles.active : ''}`}
-                        onClick={() => setSelectedType('support')}
-                        type="button"
-                    >
-                        <Users size={20} />
-                        <span>Support</span>
-                    </button>
+    if (submitted) {
+        return (
+            <div className={styles.successCard}>
+                <div style={{ display: 'inline-flex', padding: '16px', borderRadius: '50%', background: '#f0fdf4', marginBottom: '24px' }}>
+                    <CheckCircle size={48} className="text-green-600" color="#16a34a" />
                 </div>
-
-                <form className={styles.form} onSubmit={handleSubmit}>
-                    <div className={styles.inputGroup}>
-                        <label htmlFor="contact-name" className={focusedField === 'name' || formData.name ? styles.labelActive : ''}>Full Name</label>
-                        <input
-                            id="contact-name"
-                            type="text"
-                            className={styles.input}
-                            placeholder="John Doe"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            onFocus={() => handleFocus('name')}
-                            onBlur={handleBlur}
-                            required
-                        />
-                    </div>
-
-                    <div className={styles.inputGroup}>
-                        <label htmlFor="contact-email" className={formData.email ? styles.labelActive : ''}>Work Email</label>
-                        <input
-                            id="contact-email"
-                            type="email"
-                            className={styles.input}
-                            placeholder="john@company.com"
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            required
-                        />
-                    </div>
-
-                    {selectedType === 'quote' && (
-                        <>
-                            <div className={styles.inputGroup}>
-                                <label className={formData.purchaserType ? styles.labelActive : ''}>Organization Type</label>
-                                <select
-                                    className={styles.input}
-                                    value={formData.purchaserType}
-                                    onChange={(e) => setFormData({ ...formData, purchaserType: e.target.value })}
-                                >
-                                    <option value="">Select Level...</option>
-                                    <option value="Government / Military">Government / Military (GSA/NATO)</option>
-                                    <option value="Distributor">Distributor / Wholesaler</option>
-                                    <option value="Hospital">Hospital / Clinic</option>
-                                    <option value="Non-Profit">NGO / Non-Profit</option>
-                                    <option value="Enterprise">Private Enterprise</option>
-                                    <option value="Other">Other</option>
-                                </select>
-                            </div>
-                            <div className={styles.inputGroup}>
-                                <label className={formData.company ? styles.labelActive : ''}>Company / Organization Name</label>
-                                <input
-                                    type="text"
-                                    className={styles.input}
-                                    placeholder="e.g. City Hospital, EMS Dept..."
-                                    value={formData.company}
-                                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                                />
-                            </div>
-                        </>
-                    )}
-
-                    {selectedType === 'samples' && (
-                        <div className={styles.infoBox}>
-                            <CheckCircle size={16} className={styles.checkIcon} />
-                            <span>Qualified institutions get a free sample kit worth $200.</span>
-                        </div>
-                    )}
-
-                    <div className={styles.inputGroup}>
-                        <label htmlFor="contact-message" className={formData.message ? styles.labelActive : ''}>Message</label>
-                        <textarea
-                            id="contact-message"
-                            className={styles.textarea}
-                            placeholder={
-                                selectedType === 'quote' ? "Tell us about your volume needs..." :
-                                    selectedType === 'samples' ? "Which products are you interested in testing?" :
-                                        selectedType === 'partnership' ? "Describe your distribution capabilities..." :
-                                            "How can we help you?"
-                            }
-                            value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            required
-                        ></textarea>
-                    </div>
-
-                    {submitSuccess && (
-                        <div style={{ padding: '12px', background: 'var(--color-success)', color: 'white', borderRadius: '8px', marginBottom: '16px' }}>
-                            ✓ Message sent successfully! We'll respond within 48 hours.
-                        </div>
-                    )}
-                    {submitError && (
-                        <div style={{ padding: '12px', background: 'var(--color-error)', color: 'white', borderRadius: '8px', marginBottom: '16px' }}>
-                            ✗ {submitError}
-                        </div>
-                    )}
-
-                    <div className={styles.submitBtnWrapper}>
-                        <Button
-                            type="submit"
-                            variant="primary"
-                            size="lg"
-                            loading={submitting}
-                            className={styles.submitBtn}
-                            style={{ width: '100%', justifyContent: 'center' }}
-                        >
-                            {selectedType === 'quote' ? "Request Quote" :
-                                selectedType === 'samples' ? "Request Free Samples" :
-                                    "Start Conversation"}
-                            {!submitting && <ArrowRight size={18} />}
-                        </Button>
-                    </div>
-                </form>
+                <h3 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '12px' }}>Request Confirmed</h3>
+                <p style={{ color: '#64748b', maxWidth: '400px', margin: '0 auto 32px' }}>
+                    Our team is analyzing your requirements for
+                    <strong style={{ color: '#0f172a' }}> {selectedTags.length > 0 ? selectedTags.slice(0, 3).join(', ') : 'Tactical Medical'}</strong>.
+                    Expect a response within 24 hours.
+                </p>
+                <Button variant="outline" onClick={() => {
+                    setSubmitted(false);
+                    setFormData({ name: '', email: '', company: '', country: '', message: '' });
+                    setSelectedTags([]);
+                }}>Start New Request</Button>
             </div>
-        </div>
+        );
+    }
+
+    return (
+        <form className={styles.smartForm} onSubmit={handleSubmit} noValidate>
+            {/* General Error Banner */}
+            {errors.general && (
+                <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    padding: '14px 16px',
+                    background: '#fef2f2',
+                    border: '1px solid #fecaca',
+                    borderRadius: '8px',
+                    marginBottom: '24px',
+                    color: '#dc2626'
+                }}>
+                    <AlertCircle size={20} />
+                    <span style={{ fontSize: '14px' }}>{errors.general}</span>
+                </div>
+            )}
+
+            {/* 1. Who are you? (Segmented Control) */}
+            <div className={styles.roleSelector}>
+                {USER_ROLES.map(r => (
+                    <button
+                        key={r.id}
+                        type="button"
+                        className={`${styles.roleBtn} ${role === r.id ? styles.active : ''}`}
+                        onClick={() => setRole(r.id)}
+                    >
+                        {r.label}
+                    </button>
+                ))}
+            </div>
+
+            {/* 2. What are you interested in? (Smart Chips) */}
+            <div style={{ marginBottom: '40px' }}>
+                <div className={styles.sectionLabel}>
+                    <Sparkles size={14} />
+                    <span>Select Interests (Tap to add)</span>
+                </div>
+                <div className={styles.chipGrid}>
+                    {INTEREST_TAGS.map(tag => (
+                        <div
+                            key={tag}
+                            className={`${styles.chip} ${selectedTags.includes(tag) ? styles.active : ''}`}
+                            onClick={() => toggleTag(tag)}
+                            role="checkbox"
+                            aria-checked={selectedTags.includes(tag)}
+                            tabIndex={0}
+                            onKeyDown={(e) => e.key === 'Enter' && toggleTag(tag)}
+                        >
+                            {selectedTags.includes(tag) && <CheckCircle size={14} />}
+                            {tag}
+                            {!selectedTags.includes(tag) && <Plus size={14} style={{ opacity: 0.5 }} />}
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* 3. Contact Fields with Validation */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+                <div className={styles.minimalInputGroup}>
+                    <label className={styles.floatingLabel}>Full Name *</label>
+                    <input
+                        className={styles.minimalInput}
+                        placeholder="Enter your full name"
+                        required
+                        value={formData.name}
+                        onChange={e => {
+                            setFormData({ ...formData, name: e.target.value });
+                            clearError('name');
+                        }}
+                        style={errors.name ? { borderColor: '#dc2626' } : undefined}
+                        aria-invalid={!!errors.name}
+                    />
+                    {errors.name && <span style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px' }}>{errors.name}</span>}
+                </div>
+                <div className={styles.minimalInputGroup}>
+                    <label className={styles.floatingLabel}>Work Email *</label>
+                    <input
+                        className={styles.minimalInput}
+                        placeholder="your@company.com"
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={e => {
+                            setFormData({ ...formData, email: e.target.value });
+                            clearError('email');
+                        }}
+                        style={errors.email ? { borderColor: '#dc2626' } : undefined}
+                        aria-invalid={!!errors.email}
+                    />
+                    {errors.email && <span style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px' }}>{errors.email}</span>}
+                </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+                <div className={styles.minimalInputGroup}>
+                    <label className={styles.floatingLabel}>Company / Org</label>
+                    <input
+                        className={styles.minimalInput}
+                        placeholder="Your organization name"
+                        value={formData.company}
+                        onChange={e => setFormData({ ...formData, company: e.target.value })}
+                    />
+                </div>
+                <div className={styles.minimalInputGroup}>
+                    <label className={styles.floatingLabel}>Country / Region *</label>
+                    <input
+                        className={styles.minimalInput}
+                        placeholder="e.g. United States, China"
+                        required
+                        value={formData.country}
+                        onChange={e => {
+                            setFormData({ ...formData, country: e.target.value });
+                            clearError('country');
+                        }}
+                        style={errors.country ? { borderColor: '#dc2626' } : undefined}
+                        aria-invalid={!!errors.country}
+                    />
+                    {errors.country && <span style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px' }}>{errors.country}</span>}
+                </div>
+            </div>
+
+            <div className={styles.minimalInputGroup}>
+                <label className={styles.floatingLabel}>Additional Details (Optional)</label>
+                <textarea
+                    className={styles.minimalInput}
+                    placeholder="Tell us about your requirements, quantities, or any questions..."
+                    rows={3}
+                    style={{ resize: 'vertical', minHeight: '80px' }}
+                    value={formData.message}
+                    onChange={e => setFormData({ ...formData, message: e.target.value })}
+                />
+            </div>
+
+            <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                loading={submitting}
+                style={{
+                    width: '100%',
+                    marginTop: '16px',
+                    justifyContent: 'center',
+                    background: '#DC2626',
+                    borderColor: '#DC2626'
+                }}
+            >
+                {submitting ? 'Sending...' : 'Send Request'} <ArrowRight size={18} style={{ marginLeft: '8px' }} />
+            </Button>
+
+        </form>
     );
 }
+

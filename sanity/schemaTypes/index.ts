@@ -8,8 +8,10 @@ import settings from './settings'
 import siteSettings from './siteSettings'
 
 import homepage from './homepage'
+import { contactSubmission } from './contactSubmission'
+import { clinicalPage } from './clinicalPage'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-    types: [blogPost, category, page, product, settings, siteSettings, homepage],
+    types: [blogPost, category, page, product, settings, siteSettings, homepage, contactSubmission, clinicalPage],
 }
 

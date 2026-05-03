@@ -7,6 +7,7 @@ import {
     EyeOutlined,
     PlusOutlined,
     EditOutlined,
+    MailOutlined,
 } from '@ant-design/icons';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -22,10 +23,20 @@ interface RecentProduct {
     _createdAt: string;
 }
 
+interface RecentInquiry {
+    _id: string;
+    name: string;
+    subject: string;
+    status: string;
+    _createdAt: string;
+}
+
 interface DashboardStats {
     totalProducts: number;
     totalCategories: number;
+    totalInquiries: number;
     recentProducts: RecentProduct[];
+    recentInquiries: RecentInquiry[];
 }
 
 export default function AdminDashboard() {
@@ -33,7 +44,9 @@ export default function AdminDashboard() {
     const [stats, setStats] = useState<DashboardStats>({
         totalProducts: 0,
         totalCategories: 0,
+        totalInquiries: 0,
         recentProducts: [],
+        recentInquiries: [],
     });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -76,7 +89,7 @@ export default function AdminDashboard() {
 
             {/* 统计卡片 */}
             <Row gutter={16} style={{ marginBottom: 24 }}>
-                <Col xs={24} sm={12}>
+                <Col xs={24} sm={8}>
                     <Card>
                         <Statistic
                             title="总产品数"
@@ -87,7 +100,7 @@ export default function AdminDashboard() {
                         />
                     </Card>
                 </Col>
-                <Col xs={24} sm={12}>
+                <Col xs={24} sm={8}>
                     <Card>
                         <Statistic
                             title="产品分类"
@@ -95,6 +108,17 @@ export default function AdminDashboard() {
                             prefix={<AppstoreOutlined />}
                             loading={loading}
                             styles={{ content: { color: '#1890ff' } }}
+                        />
+                    </Card>
+                </Col>
+                <Col xs={24} sm={8}>
+                    <Card>
+                        <Statistic
+                            title="Total Inquiries"
+                            value={stats.totalInquiries}
+                            prefix={<MailOutlined />}
+                            loading={loading}
+                            styles={{ content: { color: '#cf1322' } }}
                         />
                     </Card>
                 </Col>
@@ -182,6 +206,54 @@ export default function AdminDashboard() {
                                     </Button>
                                 </Space>
                             ),
+                        },
+                    ]}
+                />
+            </Card>
+
+            {/* Recent Inquiries */}
+            <Card
+                title="Recent Inquiries"
+                style={{ marginTop: 24 }}
+            >
+                <Table
+                    loading={loading}
+                    dataSource={stats.recentInquiries}
+                    rowKey="_id"
+                    pagination={false}
+                    columns={[
+                        {
+                            title: 'Name',
+                            dataIndex: 'name',
+                            key: 'name',
+                            render: (text) => <Text strong>{text}</Text>,
+                        },
+                        {
+                            title: 'Subject',
+                            dataIndex: 'subject',
+                            key: 'subject',
+                        },
+                        {
+                            title: 'Status',
+                            dataIndex: 'status',
+                            key: 'status',
+                            render: (status) => (
+                                <span style={{
+                                    padding: '4px 8px',
+                                    borderRadius: '4px',
+                                    background: status === 'new' ? '#e6f7ff' : '#f5f5f5',
+                                    color: status === 'new' ? '#1890ff' : '#666',
+                                    textTransform: 'capitalize'
+                                }}>
+                                    {status}
+                                </span>
+                            )
+                        },
+                        {
+                            title: 'Date',
+                            dataIndex: '_createdAt',
+                            key: '_createdAt',
+                            render: (date) => new Date(date).toLocaleDateString('zh-CN'),
                         },
                     ]}
                 />

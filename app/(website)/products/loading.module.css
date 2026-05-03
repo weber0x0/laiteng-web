@@ -1,89 +1,93 @@
 .container {
-    max-width: 1200px;
+    max-width: var(--container-width);
     margin: 0 auto;
-    padding: 80px 24px;
+    padding: 80px var(--container-padding);
 }
 
 .header {
     text-align: center;
     margin-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Shimmer Animation Standardized */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.skeletonBase {
+    background: linear-gradient(90deg,
+            var(--md-sys-color-surface-variant) 25%,
+            var(--md-sys-color-surface) 50%,
+            var(--md-sys-color-surface-variant) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
 }
 
 .skeletonTitle {
+    composes: skeletonBase;
     height: 48px;
     width: 300px;
-    margin: 0 auto 16px;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-    background-size: 200% 100%;
-    animation: loading 1.5s infinite;
-    border-radius: 8px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-md);
 }
 
 .skeletonText {
+    composes: skeletonBase;
     height: 24px;
     width: 500px;
     max-width: 100%;
-    margin: 0 auto;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-    background-size: 200% 100%;
-    animation: loading 1.5s infinite;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 24px;
+    gap: 32px;
 }
 
 .card {
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--radius-lg);
     overflow: hidden;
     background: white;
+    box-shadow: var(--shadow-sm);
 }
 
 .skeletonImage {
+    composes: skeletonBase;
     width: 100%;
-    height: 200px;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-    background-size: 200% 100%;
-    animation: loading 1.5s infinite;
+    height: 240px;
 }
 
 .skeletonCardTitle {
+    composes: skeletonBase;
     height: 24px;
-    margin: 16px;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-    background-size: 200% 100%;
-    animation: loading 1.5s infinite;
-    border-radius: 4px;
+    margin: 24px 24px 16px;
+    border-radius: var(--radius-sm);
+    width: 80%;
 }
 
 .skeletonCardText {
+    composes: skeletonBase;
     height: 16px;
-    margin: 0 16px 16px;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-    background-size: 200% 100%;
-    animation: loading 1.5s infinite;
-    border-radius: 4px;
+    margin: 0 24px 16px;
+    border-radius: var(--radius-sm);
     width: 60%;
 }
 
 .skeletonButton {
+    composes: skeletonBase;
     height: 40px;
-    margin: 16px;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-    background-size: 200% 100%;
-    animation: loading 1.5s infinite;
-    border-radius: 8px;
-}
-
-@keyframes loading {
-    0% {
-        background-position: 200% 0;
-    }
-    100% {
-        background-position: -200% 0;
-    }
+    margin: 0 24px 24px;
+    border-radius: 99px;
+    width: 120px;
 }

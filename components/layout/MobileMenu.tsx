@@ -92,7 +92,7 @@ export default function MobileMenu({ categories = [] }: MobileMenuProps) {
                                     {categories.map((cat) => (
                                         <Link
                                             key={cat.slug}
-                                            href={`/products?category=${cat.slug}`}
+                                            href={`/products/category/${cat.slug}`}
                                             className={styles.subLink}
                                             onClick={() => setIsOpen(false)}
                                         >

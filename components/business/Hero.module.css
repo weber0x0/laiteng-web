@@ -3,15 +3,39 @@
     position: relative;
     min-height: 600px;
     padding: 80px 0;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
     display: flex;
     align-items: center;
     color: var(--md-sys-color-surface);
+    overflow: hidden;
+}
+
+/* LCP-optimized background image using next/image */
+.bgImage {
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+/* Fallback gradient when no image */
+.bgGradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #003B73 100%);
+    z-index: 0;
+}
+
+/* Overlay for better text readability */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 100%);
+    z-index: 1;
 }
 
 .container {
+    position: relative;
+    z-index: 2;
     max-width: var(--container-width);
     margin: 0 auto;
     padding: 0 var(--container-padding);

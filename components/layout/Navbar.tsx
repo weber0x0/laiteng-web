@@ -27,16 +27,16 @@ export default function Navbar({ categories = [] }: NavbarProps) {
                     <Link href="/products" className={styles.dropdownItem}>All Products</Link>
                     {categories.length > 0 ? (
                         categories.map((cat) => (
-                            <Link key={cat.slug} href={`/products?category=${cat.slug}`} className={styles.dropdownItem}>
+                            <Link key={cat.slug} href={`/products/category/${cat.slug}`} className={styles.dropdownItem}>
                                 {cat.title}
                             </Link>
                         ))
                     ) : (
                         // Fallback in case of fetch fail
                         <>
-                            <Link href="/products?category=airway-management" className={styles.dropdownItem}>Airway Management</Link>
-                            <Link href="/products?category=hemorrhage-control" className={styles.dropdownItem}>Hemorrhage Control</Link>
-                            <Link href="/products?category=kits-sets" className={styles.dropdownItem}>Kits & Sets</Link>
+                            <Link href="/products/category/airway-management" className={styles.dropdownItem}>Airway Management</Link>
+                            <Link href="/products/category/hemorrhage-control" className={styles.dropdownItem}>Hemorrhage Control</Link>
+                            <Link href="/products/category/kits-sets" className={styles.dropdownItem}>Kits & Sets</Link>
                         </>
                     )}
                 </div>

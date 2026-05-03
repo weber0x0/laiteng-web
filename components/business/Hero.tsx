@@ -3,28 +3,39 @@ import Button from '@/components/ui/Button';
 import { Play, CheckCircle } from 'lucide-react';
 import { urlFor } from '@/sanity/lib/image';
 import HeroStats from '@/components/business/hero/HeroStats';
+import Image from 'next/image';
+import type { SanityImageAsset } from '@/lib/utils/imageHelper';
 
 export interface HeroProps {
     title?: string;
     subtitle?: string;
     ctaText?: string;
     ctaLink?: string;
-    backgroundImage?: any;
+    backgroundImage?: SanityImageAsset | null;
 }
 
 export default function Hero({ title, subtitle, ctaText, ctaLink, backgroundImage }: HeroProps) {
     // Generate background image URL if available
-    const backgroundStyle = backgroundImage ? {
-        backgroundImage: `url("${urlFor(backgroundImage).width(1920).height(1080).quality(90).url()}")`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-    } : {
-        background: 'linear-gradient(135deg, var(--color-primary) 0%, #003B73 100%)'
-    };
+    const bgImageUrl = backgroundImage
+        ? urlFor(backgroundImage).width(1920).height(1080).quality(85).url()
+        : null;
 
     return (
-        <section className={styles.hero} style={backgroundStyle}>
+        <section className={styles.hero}>
+            {/* Background: Image or Gradient */}
+            {bgImageUrl ? (
+                <Image
+                    src={bgImageUrl}
+                    alt=""
+                    fill
+                    priority
+                    className={styles.bgImage}
+                    sizes="100vw"
+                />
+            ) : (
+                <div className={styles.bgGradient} />
+            )}
+
             <div className={styles.container}>
                 <div className={styles.grid}>
                     {/* Left: Content */}
@@ -39,8 +50,7 @@ export default function Hero({ title, subtitle, ctaText, ctaLink, backgroundImag
                                 {title ? (
                                     /* If title contains actual HTML tags from CMS, we should use a sanitizer.
                                        If it's just text, render directly.
-                                       For now, let's assume it might have <br/>.
-                                       A safer way without a library: */
+                                       For now, let's assume it might have <br/>. */
                                     title.split('<br />').map((part, index, arr) => (
                                         <span key={index}>
                                             {part}

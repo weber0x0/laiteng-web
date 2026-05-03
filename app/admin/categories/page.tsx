@@ -213,7 +213,7 @@ export default function CategoriesPage() {
                         <Button
                             type="link"
                             icon={<EyeOutlined />}
-                            onClick={() => window.open(`/products?category=${record.slug.current}`, '_blank')}
+                            onClick={() => window.open(`/products/category/${record.slug.current}`, '_blank')}
                         >
                             查看
                         </Button>

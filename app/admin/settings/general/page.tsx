@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import {
     Form,
     Input,
@@ -11,7 +11,6 @@ import {
     Table,
     Space,
     Tag,
-    Switch,
     Modal,
     Select,
     Spin,
@@ -21,26 +20,25 @@ import {
     SaveOutlined,
     RobotOutlined,
     PlusOutlined,
-    EditOutlined,
-    DeleteOutlined,
     CheckCircleOutlined,
     CloseCircleOutlined,
     GlobalOutlined,
 } from '@ant-design/icons';
 import { getSettings, updateSettings } from '@/app/actions/settings';
 import { testAIConnection } from '@/app/actions/ai';
-import { AIModelConfig } from '@/types/settings';
+import { AIModelConfig, SettingsData } from '@/types/settings';
 
 const { Title } = Typography;
 const { TextArea } = Input;
 
 interface FormValues {
-    siteName: string;
-    siteDescription: string;
-    contactEmail: string;
-    contactPhone: string;
-    address: string;
-    defaultPrompt: string;
+    title?: string;
+    siteUrl?: string;
+    contactEmail?: string;
+    contactPhone?: string;
+    address?: string;
+    defaultPrompt?: string;
+    socialLinks?: SettingsData['socialLinks'];
 }
 
 // AI 模型预设模板
@@ -84,16 +82,12 @@ export default function SettingsPage() {
 
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
-    const [aiModels, setAiModels] = useState<any[]>([]);
+    const [aiModels, setAiModels] = useState<AIModelConfig[]>([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [editingModel, setEditingModel] = useState<any>(null);
+    const [editingModel, setEditingModel] = useState<AIModelConfig | null>(null);
     const [testingModelKey, setTestingModelKey] = useState<string | null>(null);
 
-    useEffect(() => {
-        loadSettings();
-    }, []);
-
-    async function loadSettings() {
+    const loadSettings = useCallback(async () => {
         try {
             setLoading(true);
             const result = await getSettings();
@@ -101,7 +95,7 @@ export default function SettingsPage() {
                 // Delay setFieldsValue to ensure Form is mounted
                 setTimeout(() => {
                     form.setFieldsValue({
-                        siteName: result.data.siteName,
+                        title: result.data.title,
                         siteUrl: result.data.siteUrl,
                         defaultPrompt: result.data.defaultPrompt,
                         contactEmail: result.data.contactEmail,
@@ -112,18 +106,22 @@ export default function SettingsPage() {
                 }, 0);
                 setAiModels(result.data.aiModels || []);
             }
-        } catch (error) {
+        } catch {
             message.error('加载设置失败');
         } finally {
             setLoading(false);
         }
-    }
+    }, [form, message]);
 
-    async function handleSaveBasic(values: any) {
+    useEffect(() => {
+        loadSettings();
+    }, [loadSettings]);
+
+    async function handleSaveBasic(values: FormValues) {
         try {
             setSaving(true);
             const result = await updateSettings({
-                siteName: values.siteName,
+                title: values.title,
                 siteUrl: values.siteUrl,
                 defaultPrompt: values.defaultPrompt,
                 contactEmail: values.contactEmail,
@@ -157,7 +155,7 @@ export default function SettingsPage() {
         setIsModalOpen(true);
     }
 
-    function handleEditModel(model: any) {
+    function handleEditModel(model: AIModelConfig) {
         setEditingModel(model);
         modelForm.setFieldsValue({
             name: model.name,
@@ -229,7 +227,7 @@ export default function SettingsPage() {
         }
     }
 
-    async function handleSaveModel(values: any) {
+    async function handleSaveModel(values: Omit<AIModelConfig, '_key' | 'enabled' | 'isDefault'>) {
         try {
             let newModels;
 
@@ -271,7 +269,7 @@ export default function SettingsPage() {
         }
     }
 
-    async function handleTestConnection(model: any) {
+    async function handleTestConnection(model: AIModelConfig) {
         setTestingModelKey(model._key);
         message.loading({ content: '正在测试连接...', key: 'test', duration: 0 });
 
@@ -284,8 +282,9 @@ export default function SettingsPage() {
             } else {
                 message.error({ content: testResult.error || 'API 连接失败', key: 'test' });
             }
-        } catch (error: any) {
-            message.error({ content: error.message || 'API 连接失败', key: 'test' });
+        } catch (err) {
+            const errorMessage = err instanceof Error ? err.message : 'API 连接失败';
+            message.error({ content: errorMessage, key: 'test' });
         } finally {
             setTestingModelKey(null);
         }
@@ -296,7 +295,7 @@ export default function SettingsPage() {
             title: '模型名称',
             dataIndex: 'name',
             key: 'name',
-            render: (text: string, record: any) => (
+            render: (text: string, record: AIModelConfig) => (
                 <Space>
                     <span style={{ fontWeight: 500 }}>{text}</span>
                     {record.isDefault && <Tag color="blue">默认</Tag>}
@@ -308,7 +307,7 @@ export default function SettingsPage() {
             dataIndex: 'provider',
             key: 'provider',
             render: (provider: string) => {
-                const colors: any = {
+                const colors: Record<string, string> = {
                     openai: 'green',
                     anthropic: 'orange',
                     google: 'cyan',
@@ -337,7 +336,7 @@ export default function SettingsPage() {
         {
             title: '操作',
             key: 'actions',
-            render: (_: any, record: any) => (
+            render: (_: unknown, record: AIModelConfig) => (
                 <Space size="small">
                     <Button
                         size="small"
@@ -393,7 +392,7 @@ export default function SettingsPage() {
                 <Card title="网站基本信息" style={{ marginBottom: 24 }}>
                     <Form.Item
                         label="网站名称"
-                        name="siteName"
+                        name="title"
                         rules={[{ required: true, message: '请输入网站名称' }]}
                     >
                         <Input size="large" placeholder="涞腾医疗" />

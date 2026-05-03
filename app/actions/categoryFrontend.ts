@@ -29,7 +29,7 @@ export async function getCategoriesForFrontend() {
             { next: { revalidate: 300 } } // Cache for 5 minutes
         );
         return { success: true, data: categories };
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch categories:', error);
         return { success: false, error: 'Failed to fetch categories' };
     }

@@ -27,7 +27,7 @@ export default function TechnologyPlatforms() {
                                 <Check size={14} className={styles.icon} /> 5-Year Shelf Life
                             </li>
                         </ul>
-                        <Link href="/products?category=kaolin" className={styles.cardLink}>
+                        <Link href="/products/category/kaolin" className={styles.cardLink}>
                             View Products <ArrowRight size={14} />
                         </Link>
                     </div>
@@ -45,7 +45,7 @@ export default function TechnologyPlatforms() {
                                 <Check size={14} className={styles.icon} /> No Heat Generation
                             </li>
                         </ul>
-                        <Link href="/products?category=zeolite" className={styles.cardLink}>
+                        <Link href="/products/category/zeolite" className={styles.cardLink}>
                             View Products <ArrowRight size={14} />
                         </Link>
                     </div>
@@ -63,7 +63,7 @@ export default function TechnologyPlatforms() {
                                 <Check size={14} className={styles.icon} /> Antimicrobial
                             </li>
                         </ul>
-                        <Link href="/products?category=chitosan" className={styles.cardLink}>
+                        <Link href="/products/category/chitosan" className={styles.cardLink}>
                             View Products <ArrowRight size={14} />
                         </Link>
                     </div>

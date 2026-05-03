@@ -58,7 +58,7 @@ export async function getBlogPosts() {
             }
         `, {}, { next: { revalidate: 300 } }); // Cache admin list for 5 min
         return { success: true, data: posts };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to fetch blog posts:', error);
         return { success: false, error: 'Failed to fetch blog posts' };
     }
@@ -100,7 +100,7 @@ export async function getBlogPostBySlug(slug: string) {
         }
 
         return { success: true, data: post };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to fetch blog post by slug:', error);
         return { success: false, error: 'Failed to fetch blog post' };
     }
@@ -127,7 +127,7 @@ export async function getPublishedBlogPosts(limit?: number) {
             }
         `);
         return { success: true, data: posts };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to fetch published blog posts:', error);
         return { success: false, error: 'Failed to fetch blog posts' };
     }
@@ -216,7 +216,7 @@ export async function deleteBlogPost(id: string) {
         }
 
         return { success: true };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to delete blog post:', error);
         return { success: false, error: 'Failed to delete blog post' };
     }
@@ -238,7 +238,7 @@ export async function toggleBlogPostPublish(id: string, isPublished: boolean) {
         revalidatePath('/blog');
 
         return { success: true, data: result };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to toggle blog post publish status:', error);
         return { success: false, error: 'Failed to update blog post status' };
     }

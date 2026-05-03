@@ -46,7 +46,7 @@ export async function getCategories() {
             }
         `, {}, { next: { revalidate: 300 } }); // Cache admin list for 5 min
         return { success: true, data: categories };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to fetch categories:', error);
         return { success: false, error: 'Failed to fetch categories' };
     }
@@ -80,7 +80,7 @@ export async function getCategoryBySlug(slug: string) {
         }
 
         return { success: true, data: category };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to fetch category by slug:', error);
         return { success: false, error: 'Failed to fetch category' };
     }
@@ -142,7 +142,7 @@ export async function deleteCategory(id: string) {
         revalidatePath('/admin/categories');
         revalidatePath('/solutions');
         return { success: true };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to delete category:', error);
         return { success: false, error: 'Failed to delete category' };
     }

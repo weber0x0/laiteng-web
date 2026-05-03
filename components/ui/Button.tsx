@@ -30,7 +30,16 @@ export default function Button({
 
     if (href) {
         return (
-            <Link href={href} target={target} className={classes} style={{ pointerEvents: disabled || loading ? 'none' : 'auto' }}>
+            <Link
+                href={href}
+                target={target}
+                className={classes}
+                style={{
+                    ...(props.style || {}),
+                    pointerEvents: disabled || loading ? 'none' : 'auto'
+                }}
+                {...(props as any)}
+            >
                 {loading ? 'Loading...' : children}
             </Link>
         );

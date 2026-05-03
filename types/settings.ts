@@ -14,9 +14,10 @@ export interface AIModelConfig {
 }
 
 export interface SettingsData {
-    siteName?: string;
-    siteUrl?: string;
-    siteDescription?: string;
+    title?: string;
+    description?: string;
+    keywords?: string[];
+    siteUrl?: string; // Kept as optional, though not in schema
     contactEmail?: string;
     contactPhone?: string;
     address?: string;

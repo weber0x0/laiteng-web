@@ -5,19 +5,12 @@ import Image from 'next/image';
 import { ZoomIn } from 'lucide-react';
 import SafeImage from '@/components/ui/SafeImage';
 import ImageLightbox from '@/components/ui/ImageLightbox';
-import { getImageUrl } from '@/lib/utils/imageHelper';
+import { getImageUrl, SanityImageAsset } from '@/lib/utils/imageHelper';
 import styles from './ProductGallery.module.css';
 
-interface ImageAsset {
-    asset?: {
-        _ref?: string;
-        _type?: string;
-        _id?: string;
-        url?: string;
-    };
+// 扩展 SanityImageAsset 添加 alt 属性
+interface ImageAsset extends SanityImageAsset {
     alt?: string;
-    hotspot?: any;
-    crop?: any;
 }
 
 interface ProductGalleryProps {

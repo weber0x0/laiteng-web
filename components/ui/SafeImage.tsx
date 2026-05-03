@@ -14,6 +14,8 @@ interface SafeImageProps {
     priority?: boolean;
     className?: string;
     style?: React.CSSProperties;
+    placeholder?: 'blur' | 'empty';
+    blurDataURL?: string;
 }
 
 /**
@@ -36,6 +38,8 @@ export default function SafeImage({
     priority = false,
     className,
     style = { objectFit: 'contain', padding: '10px' },
+    placeholder,
+    blurDataURL,
 }: SafeImageProps) {
     const displayText = fallbackText || alt || 'Product Image';
     const fallbackUrl = `https://placehold.co/600x450/eef2f6/1b365d?text=${encodeURIComponent(displayText)}`;
@@ -78,6 +82,8 @@ export default function SafeImage({
         className,
         style,
         sizes,
+        placeholder,
+        blurDataURL,
     };
 
     if (fill) {

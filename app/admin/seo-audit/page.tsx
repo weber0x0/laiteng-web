@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
     Card,
     Row,
@@ -105,11 +105,7 @@ export default function SeoAuditPage() {
     const [activeTab, setActiveTab] = useState('all');
     const { message } = App.useApp();
 
-    useEffect(() => {
-        fetchAudit();
-    }, []);
-
-    async function fetchAudit() {
+    const fetchAudit = useCallback(async () => {
         try {
             setLoading(true);
             const result = await getFullSeoAudit();
@@ -119,12 +115,16 @@ export default function SeoAuditPage() {
             } else {
                 message.error('获取 SEO 审计数据失败');
             }
-        } catch (error) {
+        } catch {
             message.error('获取 SEO 审计数据失败');
         } finally {
             setLoading(false);
         }
-    }
+    }, [message]);
+
+    useEffect(() => {
+        fetchAudit();
+    }, [fetchAudit]);
 
     const filteredItems = activeTab === 'all'
         ? items
@@ -151,7 +151,7 @@ export default function SeoAuditPage() {
                     : record.type === 'blog'
                         ? `/blog/${record.slug}`
                         : record.type === 'category'
-                            ? `/products?category=${record.slug}`
+                            ? `/products/category/${record.slug}`
                             : `/${record.slug}`;
 
                 return (

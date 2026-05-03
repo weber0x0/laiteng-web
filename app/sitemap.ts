@@ -39,11 +39,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
     }));
 
-    // 3. Dynamic Category Routes
+    // 3. Dynamic Category Routes (Static URLs for SEO)
     const categories = await client.fetch(`*[_type == "category"]{ "slug": slug.current, _updatedAt }`);
 
     const categoryRoutes = categories.map((cat: SitemapItem) => ({
-        url: `${siteUrl}/products?category=${cat.slug}`,
+        url: `${siteUrl}/products/category/${cat.slug}`,
         lastModified: new Date(cat._updatedAt),
         changeFrequency: 'weekly' as const,
         priority: 0.7,

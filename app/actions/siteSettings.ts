@@ -1,23 +1,24 @@
 'use server';
 
+import { SettingsData } from '@/types/settings';
 import { adminClient } from '@/sanity/lib/adminClient';
 import { revalidatePath } from 'next/cache';
 
 export async function getSiteSettings() {
     try {
-        const settings = await adminClient.fetch(
+        const settings = await adminClient.fetch<SettingsData>(
             `*[_type == "siteSettings"][0]`,
             {},
             { next: { revalidate: 3600 } }
         );
         return { success: true, data: settings };
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch site settings:', error);
         return { success: false, error: 'Failed to fetch site settings' };
     }
 }
 
-import { SettingsData } from '@/types/settings';
+
 
 export async function updateSiteSettings(data: SettingsData) {
     try {
@@ -37,7 +38,7 @@ export async function updateSiteSettings(data: SettingsData) {
         revalidatePath('/');
         revalidatePath('/admin/settings/seo');
         return { success: true, data: result };
-    } catch (error) {
+    } catch {
         console.error('Failed to update site settings:', error);
         return { success: false, error: 'Failed to update site settings' };
     }

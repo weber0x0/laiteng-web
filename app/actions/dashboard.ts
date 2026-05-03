@@ -11,9 +11,17 @@ interface RecentProduct {
     _createdAt: string;
 }
 
+export interface RecentInquiry {
+    _id: string;
+    name: string;
+    subject: string;
+    status: string;
+    _createdAt: string;
+}
+
 export async function getDashboardStats() {
     try {
-        const [productsCount, categoriesCount, recentProducts] = await Promise.all([
+        const [productsCount, categoriesCount, recentProducts, inquiriesCount, recentInquiries] = await Promise.all([
             adminClient.fetch<number>(`count(*[_type == "product"])`),
             adminClient.fetch<number>(`count(*[_type == "category"])`),
             adminClient.fetch<RecentProduct[]>(`
@@ -26,6 +34,16 @@ export async function getDashboardStats() {
           _createdAt
         }
       `),
+            adminClient.fetch<number>(`count(*[_type == "contactSubmission"])`),
+            adminClient.fetch<RecentInquiry[]>(`
+        *[_type == "contactSubmission"] | order(_createdAt desc)[0...5] {
+          _id,
+          name,
+          subject,
+          status,
+          _createdAt
+        }
+      `),
         ]);
 
         return {
@@ -33,10 +51,12 @@ export async function getDashboardStats() {
             data: {
                 totalProducts: productsCount,
                 totalCategories: categoriesCount,
+                totalInquiries: inquiriesCount,
                 recentProducts,
+                recentInquiries,
             },
         };
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch dashboard stats:', error);
         return { success: false, error: 'Failed to fetch dashboard stats' };
     }

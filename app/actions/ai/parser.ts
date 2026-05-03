@@ -117,8 +117,8 @@ export function parseAIResponse(contentText: string): AIProductContent {
         }
 
         throw new Error('无法从 AI 响应中提取有效的 JSON');
-    } catch (error) {
-        logger.ai.error('Final Parse Error:', error);
+    } catch (err) {
+        logger.ai.error('Final Parse Error:', err);
         logger.ai.error('Problematic Content:', contentText);
 
         return {

@@ -4,7 +4,19 @@ import { Package, ArrowRight } from 'lucide-react';
 import ScrollReveal from '../ui/ScrollReveal';
 import styles from './FeaturedProducts.module.css';
 import { getFeaturedProducts } from '@/app/actions/product';
-import { getProductImageUrl } from '@/lib/utils/imageHelper';
+import { getProductImageUrl, SanityImageAsset } from '@/lib/utils/imageHelper';
+
+// Product 类型定义
+interface FeaturedProduct {
+    _id: string;
+    title: string;
+    slug?: string | { current: string };
+    badges?: string[];
+    mainImage?: SanityImageAsset;
+    images?: SanityImageAsset[];
+    categoryName?: string;
+    shortDescription?: string;
+}
 
 // Badge style mapping
 const badgeLabels: Record<string, string> = {
@@ -15,7 +27,7 @@ const badgeLabels: Record<string, string> = {
 
 export default async function FeaturedProducts() {
     const result = await getFeaturedProducts(4);
-    const products = result.success && result.data ? result.data : [];
+    const products: FeaturedProduct[] = result.success && result.data ? result.data : [];
 
     // If no featured products in CMS, show placeholder message
     if (products.length === 0) {
@@ -26,7 +38,7 @@ export default async function FeaturedProducts() {
                         <div className={styles.header}>
                             <h2 className={styles.headerTitle}>Featured Products</h2>
                             <p className={styles.headerDesc}>
-                                配置产品的"首页推荐"开关和徽章，将在这里展示。
+                                配置产品的&quot;首页推荐&quot;开关和徽章，将在这里展示。
                             </p>
                         </div>
                     </ScrollReveal>
@@ -48,7 +60,7 @@ export default async function FeaturedProducts() {
                 </ScrollReveal>
 
                 <div className={styles.grid}>
-                    {products.map((product: any, i: number) => {
+                    {products.map((product, i) => {
                         const delay = ((i + 1) * 100) as 100 | 200 | 300 | 400;
                         const badge = product.badges?.[0];
 
@@ -57,7 +69,7 @@ export default async function FeaturedProducts() {
 
                         return (
                             <ScrollReveal key={product._id} delay={delay} width="auto">
-                                <Link href={`/products/${product.slug?.current || product.slug}`} className={styles.card}>
+                                <Link href={`/products/${typeof product.slug === 'object' ? product.slug.current : product.slug}`} className={styles.card}>
                                     <div className={styles.imageWrapper}>
                                         {imageUrl ? (
                                             <Image

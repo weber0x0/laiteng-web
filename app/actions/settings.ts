@@ -13,7 +13,7 @@ export async function getSettings() {
             `*[_type == "settings" && _id == "${SETTINGS_ID}"][0]`
         );
         return { success: true, data: settings };
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch settings:', error);
         return { success: false, error: '获取设置失败' };
     }
@@ -32,7 +32,7 @@ export async function updateSettings(data: SettingsUpdateData) {
         });
         revalidatePath('/admin/settings');
         return { success: true, data: result };
-    } catch (error) {
+    } catch {
         console.error('Failed to update settings:', error);
         return { success: false, error: 'Failed to update settings' };
     }

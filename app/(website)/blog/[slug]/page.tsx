@@ -6,6 +6,8 @@ import { getBlogPostBySlug } from '@/app/actions/blog';
 import { urlFor } from '@/sanity/lib/image';
 import styles from './page.module.css';
 import { Calendar, User, ArrowLeft, Tag } from 'lucide-react';
+import JsonLd from '@/components/seo/JsonLd';
+import { generateArticleSchema } from '@/lib/seo/schema';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -64,8 +66,20 @@ export default async function BlogPostPage({ params }: PageProps) {
 
     const post = result.data;
 
+    // Generate Schema
+    const jsonLd = generateArticleSchema({
+        title: post.title,
+        description: post.seo?.metaDescription,
+        excerpt: post.excerpt,
+        publishedAt: post.publishedAt,
+        author: post.author,
+        image: post.featuredImage || post.seo?.ogImage,
+        slug: post.slug.current || slug
+    });
+
     return (
         <main className={styles.main}>
+            <JsonLd data={jsonLd} />
             {/* Hero Section */}
             <section className={styles.hero}>
                 {post.featuredImage?.asset && (

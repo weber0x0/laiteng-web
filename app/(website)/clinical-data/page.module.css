@@ -128,14 +128,55 @@
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
 }
 
+
+/* Metric Colors (Dynamic mapping via data attributes preferred, but classes work for static) */
 .metricIcon {
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
+    /* Default fallback */
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--md-sys-color-primary);
+}
+
+/* Chart Bars */
+.barFill {
+    height: 100%;
+    border-radius: 12px;
+    transition: width 1s ease-out;
+    width: var(--bar-width, 0%);
+    background-color: var(--bar-color, var(--md-sys-color-primary));
+}
+
+/* Specific Button Variants */
+.btnRequest {
+    background: #DC2626 !important;
+    border-color: #DC2626 !important;
+}
+
+.btnRequest:hover {
+    background: #B91C1C !important;
+    border-color: #B91C1C !important;
+}
+
+.btnResearch {
+    color: white !important;
+    border-color: white !important;
+}
+
+.btnResearch:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.ctaButtons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 .metricValue {
@@ -417,6 +458,7 @@
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 16px;
+    color: #ffffff;
 }
 
 .ctaContent>p {

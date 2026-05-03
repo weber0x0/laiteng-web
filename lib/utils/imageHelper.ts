@@ -32,21 +32,27 @@ export interface SanityImageAsset {
 /**
  * Check if an image source is valid and has the necessary asset reference
  */
-export function isValidImageSource(source: any): source is SanityImageAsset {
+export function isValidImageSource(source: unknown): source is SanityImageAsset {
     if (!source) return false;
 
+    // Check if source itself is a reference string
+    if (typeof source === 'string' && source.startsWith('image-')) {
+        return true;
+    }
+
+    // Type guard for object with asset property
+    if (typeof source !== 'object') return false;
+
+    const obj = source as Record<string, unknown>;
+    const asset = obj.asset as Record<string, unknown> | undefined;
+
     // Check for asset reference (_ref) or expanded asset (_id)
-    if (source.asset?._ref || source.asset?._id) {
+    if (asset?._ref || asset?._id) {
         return true;
     }
 
     // Check for direct asset URL
-    if (source.asset?.url) {
-        return true;
-    }
-
-    // Check if source itself is a reference string
-    if (typeof source === 'string' && source.startsWith('image-')) {
+    if (asset?.url) {
         return true;
     }
 

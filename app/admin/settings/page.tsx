@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
     Form,
     Input,
@@ -18,7 +18,6 @@ import {
     Divider,
     Tabs,
     Upload,
-    Radio,
 } from 'antd';
 import {
     SaveOutlined,
@@ -26,8 +25,6 @@ import {
     PlusOutlined,
     EditOutlined,
     DeleteOutlined,
-    CheckCircleOutlined,
-    CloseCircleOutlined,
     GlobalOutlined,
     SettingOutlined,
     UploadOutlined,
@@ -37,12 +34,42 @@ import { getSettings, updateSettings } from '@/app/actions/settings';
 import { getSiteSettings, updateSiteSettings } from '@/app/actions/siteSettings';
 import { testAIConnection } from '@/app/actions/ai';
 import { uploadImage } from '@/app/actions/product';
-import { AIModelConfig } from '@/types/settings';
+import { AIModelConfig, SettingsData } from '@/types/settings';
 import { urlFor } from '@/sanity/lib/image';
 import Image from 'next/image';
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
+
+// 定义表单值的类型
+interface BasicFormValues {
+    siteName?: string;
+    siteUrl?: string;
+    contactEmail?: string;
+    contactPhone?: string;
+    address?: string;
+    defaultPrompt?: string;
+    socialLinks?: SettingsData['socialLinks'];
+}
+
+interface SeoFormValues {
+    title?: string;
+    description?: string;
+    keywords?: string[];
+    googleAnalyticsId?: string;
+    googleSiteVerification?: string;
+    enableNoIndex?: boolean;
+}
+
+// 定义 Sanity 图片引用类型
+interface SanityImageReference {
+    _type: 'image';
+    asset: { _type: 'reference'; _ref: string };
+}
+
+// Upload options 类型 - 使用 rc-upload 类型
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type UploadOptions = Parameters<NonNullable<Parameters<typeof Upload>[0]['customRequest']>>[0];
 
 // AI 模型预设模板
 const MODEL_PRESETS: Record<string, { name: string; apiEndpoint: string; modelName: string; provider: string }> = {
@@ -86,19 +113,15 @@ export default function UnifiedSettingsPage() {
 
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
-    const [aiModels, setAiModels] = useState<any[]>([]);
+    const [aiModels, setAiModels] = useState<AIModelConfig[]>([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [editingModel, setEditingModel] = useState<any>(null);
-    const [testingModelKey, setTestingModelKey] = useState<string | null>(null);
-    const [ogImage, setOgImage] = useState<any>(null);
+    const [editingModel, setEditingModel] = useState<AIModelConfig | null>(null);
+    const [ogImage, setOgImage] = useState<SanityImageReference | null>(null);
     const [uploading, setUploading] = useState(false);
     const [activeTab, setActiveTab] = useState('basic');
+    const [testingModelKey, setTestingModelKey] = useState<string | null>(null);
 
-    useEffect(() => {
-        loadAllSettings();
-    }, []);
-
-    async function loadAllSettings() {
+    const loadAllSettings = useCallback(async () => {
         try {
             setLoading(true);
             // Load both settings in parallel
@@ -127,18 +150,22 @@ export default function UnifiedSettingsPage() {
                     seoForm.setFieldsValue(seoResult.data);
                 }, 0);
                 if (seoResult.data.ogImage) {
-                    setOgImage(seoResult.data.ogImage);
+                    setOgImage(seoResult.data.ogImage as SanityImageReference);
                 }
             }
-        } catch (error) {
+        } catch {
             message.error('加载设置失败');
         } finally {
             setLoading(false);
         }
-    }
+    }, [form, seoForm, message]);
+
+    useEffect(() => {
+        loadAllSettings();
+    }, [loadAllSettings]);
 
     // === 基本设置保存 ===
-    async function handleSaveBasic(values: any) {
+    async function handleSaveBasic(values: BasicFormValues) {
         try {
             setSaving(true);
             const updateData = {
@@ -151,7 +178,7 @@ export default function UnifiedSettingsPage() {
             } else {
                 message.error(result.error || '保存失败');
             }
-        } catch (error) {
+        } catch {
             message.error('保存失败');
         } finally {
             setSaving(false);
@@ -159,7 +186,7 @@ export default function UnifiedSettingsPage() {
     }
 
     // === SEO 设置保存 ===
-    async function handleSaveSEO(values: any) {
+    async function handleSaveSEO(values: SeoFormValues) {
         try {
             setSaving(true);
             const updates = { ...values, ogImage };
@@ -169,7 +196,7 @@ export default function UnifiedSettingsPage() {
             } else {
                 message.error('保存失败');
             }
-        } catch (error) {
+        } catch {
             message.error('保存失败');
         } finally {
             setSaving(false);
@@ -200,13 +227,13 @@ export default function UnifiedSettingsPage() {
         setIsModalOpen(true);
     }
 
-    function handleEditModel(model: any) {
+    function handleEditModel(model: AIModelConfig) {
         setEditingModel(model);
         modelForm.setFieldsValue(model);
         setIsModalOpen(true);
     }
 
-    async function handleSaveModel(values: any) {
+    async function handleSaveModel(values: Omit<AIModelConfig, '_key'>) {
         const newModel = {
             ...values,
             _key: editingModel?._key || generateKey(),
@@ -242,7 +269,7 @@ export default function UnifiedSettingsPage() {
         });
     }
 
-    async function handleTestModel(model: any) {
+    async function handleTestModel(model: AIModelConfig) {
         setTestingModelKey(model._key);
         try {
             const result = await testAIConnection(model);
@@ -251,7 +278,7 @@ export default function UnifiedSettingsPage() {
             } else {
                 message.error(result.error || '连接测试失败');
             }
-        } catch (error) {
+        } catch {
             message.error('连接测试失败');
         } finally {
             setTestingModelKey(null);
@@ -259,12 +286,12 @@ export default function UnifiedSettingsPage() {
     }
 
     // === OG Image Upload ===
-    const handleImageUpload = async (options: any) => {
+    const handleImageUpload = async (options: UploadOptions) => {
         const { file, onSuccess, onError } = options;
         setUploading(true);
         try {
             const formData = new FormData();
-            formData.append('file', file);
+            formData.append('file', file as Blob);
             const result = await uploadImage(formData);
             if (result.success && result.data) {
                 const asset = result.data;
@@ -272,13 +299,13 @@ export default function UnifiedSettingsPage() {
                     _type: 'image',
                     asset: { _type: 'reference', _ref: asset._id }
                 });
-                onSuccess(null);
+                onSuccess?.(null);
                 message.success('图片上传成功');
             } else {
                 throw new Error('Upload failed');
             }
-        } catch (error) {
-            onError(error);
+        } catch (err) {
+            onError?.(err as Error);
             message.error('图片上传失败');
         } finally {
             setUploading(false);
@@ -291,11 +318,11 @@ export default function UnifiedSettingsPage() {
         { title: '模型 ID', dataIndex: 'modelName', key: 'modelName', render: (t: string) => <Tag>{t}</Tag> },
         {
             title: '状态', key: 'status',
-            render: (_: any, record: any) => record.isDefault ? <Tag color="green">默认</Tag> : null
+            render: (_: unknown, record: AIModelConfig) => record.isDefault ? <Tag color="green">默认</Tag> : null
         },
         {
             title: '操作', key: 'actions',
-            render: (_: any, record: any) => (
+            render: (_: unknown, record: AIModelConfig) => (
                 <Space>
                     <Button size="small" icon={<EditOutlined />} onClick={() => handleEditModel(record)}>编辑</Button>
                     <Button

@@ -53,7 +53,7 @@ export async function generateMetaTitle(data: AIGenerationRequest): Promise<AIGe
             success: true,
             suggestions: suggestions.slice(0, 3),
         };
-    } catch (error) {
+    } catch {
         return {
             success: false,
             error: '生成标题时出错',
@@ -110,7 +110,7 @@ export async function generateMetaDescription(data: AIGenerationRequest): Promis
             success: true,
             suggestions: suggestions.slice(0, 2),
         };
-    } catch (error) {
+    } catch {
         return {
             success: false,
             error: '生成描述时出错',
@@ -168,7 +168,7 @@ export async function suggestKeywords(data: AIGenerationRequest): Promise<AIGene
             success: true,
             suggestions: keywords,
         };
-    } catch (error) {
+    } catch {
         return {
             success: false,
             error: '生成关键词时出错',

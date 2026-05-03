@@ -9,7 +9,10 @@ import { generateCategoryMetadata } from '@/lib/seo/metadata';
 import Pagination from '@/components/ui/Pagination';
 import SortSelector from '@/components/ui/SortSelector';
 import { categoriesQuery } from '@/lib/sanity/queries';
-import { REVALIDATE_TIME, PRODUCTS_PER_PAGE } from '@/lib/constants'; // Added constants
+import { REVALIDATE_TIME, PRODUCTS_PER_PAGE } from '@/lib/constants';
+import { buildProductQuery } from '@/lib/sanity/productQueries';
+import JsonLd from '@/components/seo/JsonLd';
+import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo/schema';
 
 // Categories will be fetched dynamically
 interface Category {
@@ -92,76 +95,33 @@ export default async function ProductsPage({
         console.error("Error fetching categories:", error);
     }
 
-    // Construct GROQ filter for dynamic filtering (still needed partially)
-    let filter = `* [_type == "product"`;
-
-    if (currentCategory !== 'all') {
-        filter += ` && $category in categories[] -> slug.current`;
-    }
-
-    if (currentCertification !== 'all') {
-        filter += ` && $cert in certifications[]`;
-    }
-
-    filter += `]`;
-
-    const params: Record<string, string | number> = {};
-    if (currentCategory !== 'all') params.category = currentCategory;
-    if (currentCertification !== 'all') params.cert = currentCertification;
+    // Build Query using helper
+    const { countQuery, listQuery, params } = buildProductQuery({
+        category: currentCategory,
+        cert: currentCertification,
+        page: currentPage,
+        sort: currentSort
+    });
 
     // Get total count for pagination
     let totalCount = 0;
     try {
         totalCount = await client.fetch<number>(
-            `count(${filter})`,
+            countQuery,
             params,
-            { next: { revalidate: 300 } } // 5 minutes for product counts
+            { next: { revalidate: 300 } }
         );
     } catch (error) {
         console.error("Error fetching product count:", error);
     }
 
     const totalPages = Math.ceil(totalCount / PRODUCTS_PER_PAGE);
-    const offset = (currentPage - 1) * PRODUCTS_PER_PAGE;
-
-    // Determine sort order
-    let sortOrder = '_createdAt desc'; // newest (default)
-    if (currentSort === 'name-asc') {
-        sortOrder = 'title asc';
-    } else if (currentSort === 'name-desc') {
-        sortOrder = 'title desc';
-    }
-
-    // Use unified query structure but dynamic filtering necessitates keeping some local query construction
-    // However, we can use the projection from a defineQuery if we exported it, or just keep it consistent manually for now
-    // For this specific complex filter+sort+paginate query, fully centralized static string might be hard without a query builder
-    // But we CAN use the centralized projection part if we refactor `queries.ts` to export fragments.
-    // simpler approach: keep complex filter local, but match the projection structure manually for now or export fragment.
-
-    // For now, I will keep the custom query construction here as it's highly dynamic, 
-    // BUT I will replace the fetch of categories above which is static.
-
-    // Optimized query - removed images[], description for listing (70% payload reduction)
-    const query = `${filter} | order(${sortOrder})[${offset}...${offset + PRODUCTS_PER_PAGE}] {
-    _id,
-    title,
-    "slug": slug.current,
-    sku,
-    mainImage {
-        asset -> { url },
-        hotspot,
-        crop
-    },
-    "category": categories[0]->title,
-    "certCount": count(certifications)
-} `;
 
     let products: SanityProduct[] = [];
     try {
-        products = await client.fetch<SanityProduct[]>(query, params, { next: { revalidate: 300 } }); // 5 min cache
+        products = await client.fetch<SanityProduct[]>(listQuery, params, { next: { revalidate: 300 } });
     } catch (error) {
         console.error("Error fetching products from Sanity:", error);
-        // Fallback or empty array
     }
 
     // Map Sanity data to ProductCard props using unified image helper
@@ -182,8 +142,21 @@ export default async function ProductsPage({
         };
     });
 
+    // Generate Schema
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
+    const breadcrumbSchema = generateBreadcrumbSchema([
+        { name: 'Home', url: siteUrl },
+        { name: 'Products', url: `${siteUrl}/products` }
+    ]);
+    const webPageSchema = generateWebPageSchema({
+        title: 'Products | Laiteng Medical',
+        description: 'Browse our full range of tactical medical and EMS solutions.',
+        url: `${siteUrl}/products`
+    });
+
     return (
         <div className={styles.container}>
+            <JsonLd data={[breadcrumbSchema, webPageSchema]} />
             {/* Sidebar */}
             <aside className={styles.sidebar}>
                 <div className={styles.filterSection}>
@@ -192,7 +165,7 @@ export default async function ProductsPage({
                         {categories.map((cat) => (
                             <li key={cat.value}>
                                 <Link
-                                    href={cat.value === 'all' ? '/products' : `/products?category=${encodeURIComponent(cat.value)}`}
+                                    href={cat.value === 'all' ? '/products' : `/products/category/${cat.value}`}
                                     className={`${styles.filterItem} ${currentCategory === cat.value ? styles.active : ''}`}
                                 >
                                     {cat.name}
@@ -207,7 +180,7 @@ export default async function ProductsPage({
                     <ul className={styles.filterList}>
                         <li>
                             <Link
-                                href={currentCertification === 'all' ? (currentCategory === 'all' ? '/products' : `/products?category=${encodeURIComponent(currentCategory)}`) : (currentCategory === 'all' ? '/products' : `/products?category=${encodeURIComponent(currentCategory)}`)}
+                                href={currentCategory === 'all' ? '/products' : `/products/category/${currentCategory}`}
                                 className={`${styles.filterItem} ${currentCertification === 'all' ? styles.active : ''}`}
                             >
                                 All Certifications
@@ -215,7 +188,7 @@ export default async function ProductsPage({
                         </li>
                         <li>
                             <Link
-                                href={currentCategory === 'all' ? `/products?cert=CE` : `/products?category=${encodeURIComponent(currentCategory)}&cert=CE`}
+                                href={currentCategory === 'all' ? `/products?cert=CE` : `/products/category/${currentCategory}?cert=CE`}
                                 className={`${styles.filterItem} ${currentCertification === 'CE' ? styles.active : ''} `}
                             >
                                 CE Marked
@@ -223,7 +196,7 @@ export default async function ProductsPage({
                         </li>
                         <li>
                             <Link
-                                href={currentCategory === 'all' ? `/products?cert=FDA` : `/products?category=${encodeURIComponent(currentCategory)}&cert=FDA`}
+                                href={currentCategory === 'all' ? `/products?cert=FDA` : `/products/category/${currentCategory}?cert=FDA`}
                                 className={`${styles.filterItem} ${currentCertification === 'FDA' ? styles.active : ''} `}
                             >
                                 FDA Approved
@@ -231,7 +204,7 @@ export default async function ProductsPage({
                         </li>
                         <li>
                             <Link
-                                href={currentCategory === 'all' ? `/products?cert=TCCC` : `/products?category=${encodeURIComponent(currentCategory)}&cert=TCCC`}
+                                href={currentCategory === 'all' ? `/products?cert=TCCC` : `/products/category/${currentCategory}?cert=TCCC`}
                                 className={`${styles.filterItem} ${currentCertification === 'TCCC' ? styles.active : ''} `}
                             >
                                 TCCC Recommended

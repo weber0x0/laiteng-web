@@ -107,7 +107,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 <Link href="/products">Products</Link>
                 <span style={{ margin: '0 8px' }}>/</span>
                 {categorySlug ? (
-                    <Link href={`/products?category=${categorySlug}`}>{categoryTitle}</Link>
+                    <Link href={`/products/category/${categorySlug}`}>{categoryTitle}</Link>
                 ) : (
                     <span>{categoryTitle}</span>
                 )}

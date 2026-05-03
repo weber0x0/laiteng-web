@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
     Table,
     Button,
@@ -45,12 +45,7 @@ export default function ProductsListPage() {
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
     const [categories, setCategories] = useState<string[]>([]);
 
-    useEffect(() => {
-        fetchProducts();
-        fetchCategories();
-    }, []);
-
-    async function fetchProducts() {
+    const fetchProducts = useCallback(async () => {
         try {
             setLoading(true);
             const result = await getProducts();
@@ -59,24 +54,29 @@ export default function ProductsListPage() {
             } else {
                 message.error('获取产品列表失败');
             }
-        } catch (error) {
+        } catch (err) {
             message.error('获取产品列表失败');
-            console.error(error);
+            console.error(err);
         } finally {
             setLoading(false);
         }
-    }
+    }, [message]);
 
-    async function fetchCategories() {
+    const fetchCategories = useCallback(async () => {
         try {
             const result = await getCategories();
             if (result.success && result.data) {
-                setCategories(result.data.map((c: any) => c.title));
+                setCategories(result.data.map((c: { title: string }) => c.title));
             }
-        } catch (error) {
-            console.error(error);
+        } catch (err) {
+            console.error(err);
         }
-    }
+    }, []);
+
+    useEffect(() => {
+        fetchProducts();
+        fetchCategories();
+    }, [fetchProducts, fetchCategories]);
 
     async function handleDelete(id: string) {
         try {

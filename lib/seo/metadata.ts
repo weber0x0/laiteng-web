@@ -17,10 +17,11 @@ export function generateProductMetadata(product: Product): Metadata {
     const url = `${SITE_URL}/products/${product.slug}`;
 
     // Meta title - don't add site name, let layout template handle
-    const title = seo.metaTitle || product.title;
+    // Note: Schema uses 'seoTitle', Type interface uses 'metaTitle'. Checking both.
+    const title = seo.seoTitle || seo.metaTitle || product.title;
 
     // Meta 描述
-    const description = seo.metaDescription || product.shortDescription || `专业${product.title}，由${SITE_NAME}提供`;
+    const description = seo.seoDescription || seo.metaDescription || product.shortDescription || `专业${product.title}，由${SITE_NAME}提供`;
 
     // Keywords
     const keywords = seo.keywords?.join(', ');

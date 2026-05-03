@@ -32,6 +32,7 @@
     font-weight: 700;
     margin: 0 0 16px;
     line-height: 1.1;
+    color: #ffffff;
 }
 
 .heroSubtitle {
@@ -39,6 +40,7 @@
     opacity: 0.9;
     max-width: 600px;
     line-height: 1.5;
+    color: #ffffff;
 }
 
 /* Stats Section */
@@ -229,6 +231,7 @@
     font-size: 36px;
     font-weight: 700;
     margin-bottom: 16px;
+    color: #ffffff;
 }
 
 .ctaSubtitle {

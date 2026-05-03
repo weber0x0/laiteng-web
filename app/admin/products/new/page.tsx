@@ -61,6 +61,25 @@ interface ProductFormValues {
     seo?: Record<string, unknown>;
 }
 
+// 产品创建数据类型
+interface ProductCreateData {
+    _type: 'product';
+    title: string;
+    name: string;
+    slug: { _type: 'slug'; current: string };
+    sku?: string;
+    description?: string;
+    features: string[];
+    specifications: Array<{ _key: string; label: string; value: string }>;
+    certifications: string[];
+    categories: Array<{ _type: 'reference'; _ref: string }>;
+    isFeatured: boolean;
+    sortOrder: number;
+    badges: string[];
+    mainImage?: { _type: 'image'; asset: { _type: 'reference'; _ref: string } };
+    images: Array<{ _type: 'image'; _key: string; asset: { _type: 'reference'; _ref: string }; alt: string }>;
+}
+
 const { Title } = Typography;
 const { TextArea } = Input;
 
@@ -187,12 +206,12 @@ const NewProductPage = () => {
                 })) || [];
 
             // 创建产品文档
-            const product = {
+            const product: ProductCreateData = {
                 _type: 'product',
                 title: values.title,
                 name: values.title,
                 slug: {
-                    _type: 'slug',
+                    _type: 'slug' as const,
                     current: slug,
                 },
                 sku: values.sku,
@@ -201,31 +220,31 @@ const NewProductPage = () => {
                 specifications,
                 certifications: values.certifications || [],
                 categories: values.categories?.map((catId: string) => ({
-                    _type: 'reference',
+                    _type: 'reference' as const,
                     _ref: catId,
                 })) || [],
                 isFeatured: values.isFeatured || false,
                 sortOrder: values.sortOrder || 0,
                 badges: values.badges || [],
                 mainImage: mainImageId ? {
-                    _type: 'image',
+                    _type: 'image' as const,
                     asset: {
-                        _type: 'reference',
+                        _type: 'reference' as const,
                         _ref: mainImageId,
                     },
                 } : undefined,
                 images: galleryImageIds.map(id => ({
-                    _type: 'image',
+                    _type: 'image' as const,
                     _key: uuidv4(),
                     asset: {
-                        _type: 'reference',
+                        _type: 'reference' as const,
                         _ref: id,
                     },
                     alt: values.title // 默认使用标题作为 alt
                 })),
             };
 
-            const result = await createProduct(product as any);
+            const result = await createProduct(product);
             if (result.success) {
                 message.success('产品创建成功！');
                 router.push('/admin/products');

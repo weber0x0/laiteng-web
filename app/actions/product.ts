@@ -77,7 +77,7 @@ export async function getProducts() {
         );
 
         return { success: true, data: products };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to fetch products:', error);
         return { success: false, error: '获取产品失败' };
     }
@@ -89,7 +89,7 @@ export async function getProduct(id: string) {
       *[_type == "product" && _id == $id][0]
     `, { id });
         return { success: true, data: product };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to fetch product:', error);
         return { success: false, error: 'Failed to fetch product' };
     }
@@ -196,7 +196,7 @@ export async function deleteProduct(id: string) {
         await adminClient.delete(id);
         revalidatePath('/admin/products');
         return { success: true };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to delete product:', error);
         return { success: false, error: 'Failed to delete product' };
     }
@@ -208,7 +208,7 @@ export async function getCategories() {
       *[_type == "category"] {_id, title}
     `);
         return { success: true, data: categories };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to fetch categories:', error);
         return { success: false, error: 'Failed to fetch categories' };
     }
@@ -242,7 +242,7 @@ export async function uploadImage(formData: FormData) {
         });
 
         return { success: true, data: asset };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to upload image:', error);
         return { success: false, error: 'Failed to upload image' };
     }
@@ -277,7 +277,7 @@ export async function getFeaturedProducts(limit: number = 4) {
         );
 
         return { success: true, data: products };
-    } catch (error) {
+    } catch (err) {
         console.error('Failed to fetch featured products:', error);
         return { success: false, error: '获取精选产品失败' };
     }

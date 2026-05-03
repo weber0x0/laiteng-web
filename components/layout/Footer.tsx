@@ -58,10 +58,10 @@ export default async function Footer() {
                     <div>
                         <h4 className={styles.columnTitle}>Products</h4>
                         <ul className={styles.linkList}>
-                            <li><Link href="/products?category=kaolin" className={styles.link}>Kaolin Series</Link></li>
-                            <li><Link href="/products?category=zeolite" className={styles.link}>Zeolite Series</Link></li>
-                            <li><Link href="/products?category=chitosan" className={styles.link}>Chitosan Series</Link></li>
-                            <li><Link href="/products?category=kits" className={styles.link}>IFAK Kits</Link></li>
+                            <li><Link href="/products/category/kaolin" className={styles.link}>Kaolin Series</Link></li>
+                            <li><Link href="/products/category/zeolite" className={styles.link}>Zeolite Series</Link></li>
+                            <li><Link href="/products/category/chitosan" className={styles.link}>Chitosan Series</Link></li>
+                            <li><Link href="/products/category/kits" className={styles.link}>IFAK Kits</Link></li>
                         </ul>
                     </div>
 
@@ -90,7 +90,7 @@ export default async function Footer() {
                 </div>
 
                 <div className={styles.bottomBar}>
-                    <div>&copy; {new Date().getFullYear()} {settings?.siteName || 'Laiteng Medical'}.</div>
+                    <div>&copy; {new Date().getFullYear()} {settings?.title || 'Laiteng Medical'}.</div>
                     <div className={styles.bottomLinks}>
                         <Link href="/privacy" className={styles.link}>Privacy Policy</Link>
                         <Link href="/terms" className={styles.link}>Terms of Use</Link>

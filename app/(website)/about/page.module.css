@@ -1,254 +1,353 @@
+/* About Page - Complete Redesign */
+
 .container {
     max-width: 1280px;
     margin: 0 auto;
     padding: 0 var(--spacing-lg);
+    position: relative;
+    z-index: 2;
 }
 
+/* --- Hero Section --- */
 .hero {
-    background-color: var(--color-primary);
-    color: var(--color-white);
-    padding: 120px 0;
-    text-align: center;
-    margin-bottom: var(--spacing-2xl);
     position: relative;
+    height: 80vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
     overflow: hidden;
+    color: white;
+}
+
+.heroBg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.heroOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            rgba(0, 0, 0, 0.8) 0%,
+            rgba(0, 0, 0, 0.4) 60%,
+            rgba(0, 0, 0, 0.1) 100%);
+    z-index: 1;
 }
 
 .heroContent {
     position: relative;
     z-index: 2;
-    max-width: 800px;
-    margin: 0 auto;
+    max-width: 700px;
+    padding: 48px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+}
+
+.label {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--color-accent);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .heroTitle {
-    font-size: 48px;
-    font-weight: 700;
-    margin-bottom: var(--spacing-lg);
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
     font-family: var(--font-heading);
+    color: white;
 }
 
 .heroSubtitle {
     font-size: 20px;
     line-height: 1.6;
-    opacity: 0.9;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0;
 }
 
+/* --- Story Section (Zig-Zag) --- */
 .section {
-    padding: var(--spacing-2xl) 0;
+    padding: 100px 0;
+}
+
+.storyRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 120px;
+}
+
+.storyRow.reverse {
+    direction: rtl;
+}
+
+.storyRow.reverse .storyContent {
+    direction: ltr;
+}
+
+.storyContent h2 {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 24px;
+    line-height: 1.2;
+}
+
+.storyContent p {
+    font-size: 18px;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.imageWrapper {
+    position: relative;
+    height: 500px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+/* --- Certifications --- */
+.certSection {
+    background: var(--color-bg-light);
+    text-align: center;
 }
 
 .sectionTitle {
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 700;
     color: var(--color-primary);
-    margin-bottom: var(--spacing-xl);
-    text-align: center;
-}
-
-.sectionTitleLeft {
-    composes: sectionTitle;
-    text-align: left;
+    margin-bottom: 16px;
 }
 
 .sectionSubtitle {
-    text-align: center;
-    color: var(--color-text-muted);
+    font-size: 18px;
+    color: var(--color-text-secondary);
     max-width: 600px;
-    margin: 0 auto 48px;
-    line-height: 1.6;
-}
-
-.introGrid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-2xl);
-    align-items: center;
-}
-
-.introText {
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--color-text-main);
-}
-
-.introText p {
-    margin-bottom: var(--spacing-md);
-}
-
-.introImage {
-    background-color: #eee;
-    height: 400px;
-    border-radius: var(--radius-md);
-    background-size: cover;
-    background-position: center;
-}
-
-.missionSection {
-    background-color: var(--color-bg-light);
-    text-align: center;
-}
-
-.missionGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--spacing-xl);
-    margin-top: var(--spacing-xl);
-}
-
-.missionCard {
-    background-color: var(--color-white);
-    padding: var(--spacing-xl);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-}
-
-.missionIcon {
-    color: var(--color-accent);
-    margin-bottom: var(--spacing-md);
-}
-
-.missionTitle {
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--color-primary);
-    margin-bottom: var(--spacing-sm);
-}
-
-.missionDesc {
-    color: var(--color-text-muted);
-    line-height: 1.6;
-}
-
-.certSection {
-    text-align: center;
+    margin: 0 auto 64px;
 }
 
 .certGrid {
     display: flex;
     justify-content: center;
-    gap: var(--spacing-2xl);
+    gap: 64px;
     flex-wrap: wrap;
-    margin-top: var(--spacing-xl);
 }
 
 .certItem {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--spacing-md);
+    gap: 16px;
 }
 
-.certBadge {
+.certLogo {
     width: 120px;
     height: 120px;
-    border: 2px solid #eee;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    color: var(--color-primary);
-    font-size: 18px;
-    background-color: #fcfcfc;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s ease;
 }
 
-/* Timeline Styles */
+.certLogo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* --- Timeline --- */
+.timelineSection {
+    background: #0f172a;
+    /* Dark theme for timeline */
+    color: white;
+}
+
+.timelineTitle {
+    color: white;
+}
+
+.timelineDesc {
+    color: #94a3b8;
+}
+
 .timeline {
-    max-width: 800px;
-    margin: 0 auto;
     position: relative;
-    padding: 20px 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 0;
 }
 
 .timeline::before {
     content: '';
     position: absolute;
-    left: 80px;
+    left: 50%;
     top: 0;
     bottom: 0;
     width: 2px;
-    background: #e5e7eb;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(-50%);
 }
 
 .timelineItem {
-    position: relative;
-    padding-left: 140px;
-    margin-bottom: 48px;
-}
-
-.timelineItem:last-child {
-    margin-bottom: 0;
-}
-
-.timelineYear {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 80px;
-    height: 80px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-    color: white;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    font-weight: 700;
-    border-radius: 50%;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    z-index: 2;
+    justify-content: flex-end;
+    padding-right: 50%;
+    position: relative;
+    margin-bottom: 60px;
+}
+
+.timelineItem:nth-child(even) {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: 50%;
+}
+
+.timelineItem:nth-child(even) .timelineContent {
+    text-align: left;
+    align-items: flex-start;
 }
 
 .timelineContent {
-    background: white;
-    padding: 24px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    border-left: 3px solid var(--color-primary);
+    width: 80%;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
 }
 
-.timelineTitle {
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--color-primary);
+.yearBubble {
+    position: absolute;
+    right: -25px;
+    top: 0;
+    width: 50px;
+    height: 50px;
+    background: var(--color-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    z-index: 2;
+    border: 4px solid #0f172a;
+}
+
+.timelineItem:nth-child(even) .yearBubble {
+    right: auto;
+    left: -25px;
+}
+
+.milestoneTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
     margin-bottom: 8px;
 }
 
-.timelineDesc {
-    font-size: 15px;
+.milestoneDesc {
+    font-size: 16px;
+    color: #cbd5e1;
     line-height: 1.6;
-    color: #6b7280;
-    margin: 0;
 }
 
+/* --- Final CTA --- */
+.ctaSection {
+    background: var(--color-primary);
+    color: white;
+    text-align: center;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ctaBg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.ctaTitle {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    position: relative;
+    color: white;
+}
+
+.ctaSubtitle {
+    font-size: 20px;
+    max-width: 600px;
+    margin: 0 auto 48px;
+    opacity: 0.9;
+    position: relative;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Mobile Responsive */
 @media (max-width: 768px) {
-    .heroTitle {
-        font-size: 36px;
-    }
-
-    .introGrid {
+    .storyRow {
         grid-template-columns: 1fr;
+        gap: 40px;
+        margin-bottom: 80px;
     }
 
-    .introImage {
+    .storyRow.reverse {
+        direction: ltr;
+    }
+
+    .storyRow.reverse .storyContent {
+        direction: ltr;
+    }
+
+    .imageWrapper {
         height: 300px;
+        order: -1;
+        /* Image always first on mobile */
     }
 
     .timeline::before {
-        left: 40px;
+        left: 20px;
     }
 
     .timelineItem {
-        padding-left: 100px;
+        justify-content: flex-start;
+        padding-right: 0;
+        padding-left: 60px;
     }
 
-    .timelineYear {
-        width: 60px;
-        height: 60px;
-        font-size: 16px;
+    .timelineItem:nth-child(even) {
+        padding-left: 60px;
     }
 
-    .timelineContent {
-        padding: 16px;
+    .timelineContent,
+    .timelineItem:nth-child(even) .timelineContent {
+        align-items: flex-start;
+        text-align: left;
+        width: 100%;
+        padding: 0;
+    }
+
+    .yearBubble,
+    .timelineItem:nth-child(even) .yearBubble {
+        left: -5px;
+        right: auto;
+    }
+
+    .heroTitle {
+        font-size: 36px;
     }
 }

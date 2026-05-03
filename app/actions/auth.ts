@@ -70,8 +70,8 @@ export async function login(username: string, password: string): Promise<{
         });
 
         return { success: true };
-    } catch (error) {
-        console.error('Login error:', error);
+    } catch (err) {
+        console.error('Login error:', err);
         return {
             success: false,
             error: '登录失败，请重试',
@@ -111,7 +111,7 @@ export async function getSession(): Promise<{
             isAuthenticated: true,
             user: { username: session.username, role: session.role },
         };
-    } catch (error) {
+    } catch {
         // Token invalid or expired
         return { isAuthenticated: false };
     }

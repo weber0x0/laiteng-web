@@ -1,11 +1,30 @@
 import { Metadata } from 'next';
-import { Shield, Heart, Globe } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, CheckCircle } from 'lucide-react';
 import styles from './page.module.css';
+import JsonLd from '@/components/seo/JsonLd';
+import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo/schema';
+import TrustBar from '@/components/business/TrustBar';
+import dynamic from 'next/dynamic';
+
+const StatsCounter = dynamic(() => import('@/components/business/StatsCounter'));
+const TeamSection = dynamic(() => import('@/components/business/TeamSection'));
+import Button from '@/components/ui/Button';
+
+
+// Placeholders for images (replace with Sanity data or optimized assets later)
+const IMAGES = {
+    hero: 'https://images.unsplash.com/photo-1542736667-06924666327d?q=80&w=2800&auto=format&fit=crop',
+    story1: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1000&auto=format&fit=crop', // Surgeon
+    story2: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1000&auto=format&fit=crop', // Meeting
+    cert: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_Hk3vK7yF70m5uYv7t1e6d3w8j5j2-x4-xg&s' // Placeholder logo
+};
 
 export const metadata: Metadata = {
     title: 'About Us - Laiteng Medical',
-    description: 'Laiteng Medical specializes in TCCC-compliant tactical medical and emergency solutions for high-risk environments worldwide. We deliver hope in critical moments.',
-    keywords: ['tactical medical', 'TCCC', 'emergency medicine', 'first aid', 'combat casualty care', 'hemostatic products'],
+    description: 'We specialize in TCCC-compliant tactical medical solutions. Delivering hope in critical moments through innovation and reliability.',
+    keywords: ['tactical medical', 'TCCC', 'emergency medicine', 'first aid', 'ISO 13485'],
     openGraph: {
         title: 'About Laiteng Medical - Professional Tactical Medical Solutions',
         description: 'Leading provider of TCCC-compliant tactical medical equipment and emergency solutions.',
@@ -14,158 +33,192 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
+    const breadcrumbSchema = generateBreadcrumbSchema([
+        { name: 'Home', url: siteUrl },
+        { name: 'About Us', url: `${siteUrl}/about` }
+    ]);
+    const webPageSchema = generateWebPageSchema({
+        title: 'About Us - Laiteng Medical',
+        description: 'Laiteng Medical specializes in TCCC-compliant tactical medical and emergency solutions.',
+        url: `${siteUrl}/about`
+    });
+
     return (
-        <div>
-            {/* Hero Section */}
+        <main>
+            <JsonLd data={[breadcrumbSchema, webPageSchema]} />
+
+            {/* 1. Hero Section (Redesigned) */}
             <section className={styles.hero}>
+                <div className={styles.heroBg}>
+                    <Image
+                        src={IMAGES.hero}
+                        alt="Tactical Medical Team"
+                        fill
+                        priority
+                        style={{ objectFit: 'cover' }}
+                        sizes="100vw"
+                    />
+                </div>
+                <div className={styles.heroOverlay} />
                 <div className={styles.container}>
                     <div className={styles.heroContent}>
-                        <h1 className={styles.heroTitle}>Protecting Lives, Professional Excellence</h1>
+                        <span className={styles.label}>Since 2015</span>
+                        <h1 className={styles.heroTitle}>In Critical Moments,<br />We Deliver Hope.</h1>
                         <p className={styles.heroSubtitle}>
-                            Laiteng Medical is committed to providing world-class TCCC-compliant tactical medical and emergency solutions for high-risk environments globally.
+                            Dedicated to advancing tactical combat casualty care (TCCC) through
+                            innovative, reliable, and field-proven medical solutions.
                         </p>
                     </div>
                 </div>
             </section>
 
-            {/* Intro Section */}
+            {/* 2. Trust Bar */}
+            <TrustBar />
+
+            {/* 3. Zig-Zag Story Section */}
             <section className={styles.section}>
                 <div className={styles.container}>
-                    <div className={styles.introGrid}>
-                        <div className={styles.introText}>
-                            <h2 className={styles.sectionTitleLeft}>About Laiteng Medical</h2>
+                    {/* Row 1: Who We Are */}
+                    <div className={styles.storyRow}>
+                        <div className={styles.storyContent}>
+                            <h2>Engineering for Survival</h2>
                             <p>
-                                Laiteng Medical is a professional solutions provider specializing in Tactical Combat Casualty Care (TCCC) and emergency rescue operations. We deeply understand the complex challenges in modern warfare, counter-terrorism operations, and disaster relief, and are dedicated to improving survival rates for frontline personnel through innovative medical equipment and training systems.
+                                Laiteng Medical is not just a manufacturer; we are a partner in survival.
+                                Specializing in Tactical Combat Casualty Care (TCCC) and emergency rescue operations,
+                                we understand that in the field, equipment failure is not an option.
                             </p>
                             <p>
-                                As an industry leader, we not only provide high-quality first aid equipment but also deliver comprehensive tactical medical systems. From Individual First Aid Kits (IFAK) to advanced life support systems, our products are widely used in military, law enforcement, firefighting, and various emergency rescue organizations.
+                                Our R&D team works closely with frontline medics to develop solutions that address
+                                the complex challenges of modern warfare, counter-terrorism, and disaster relief.
                             </p>
-                            <p>
-                                &quot;In Critical Moments, We Deliver Hope.&quot; — This is our core promise.
-                            </p>
+                            <Button href="/products">Explore Our Solutions</Button>
                         </div>
-                        <div
-                            className={styles.introImage}
-                            style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1000&auto=format&fit=crop")' }}
-                        />
+                        <div className={styles.imageWrapper}>
+                            <Image src={IMAGES.story1} alt="Medical Engineering" fill style={{ objectFit: 'cover' }} />
+                        </div>
                     </div>
-                </div>
-            </section>
 
-            {/* Mission & Values */}
-            <section className={`${styles.section} ${styles.missionSection}`}>
-                <div className={styles.container}>
-                    <h2 className={styles.sectionTitle}>Our Mission & Values</h2>
-                    <div className={styles.missionGrid}>
-                        <div className={styles.missionCard}>
-                            <Shield size={48} className={styles.missionIcon} />
-                            <h3 className={styles.missionTitle}>Professional Standards</h3>
-                            <p className={styles.missionDesc}>
-                                Strictly adhering to TCCC (Tactical Combat Casualty Care) guidelines, ensuring every piece of equipment performs reliably in extreme environments.
+                    {/* Row 2: Global Reach (Reverse) */}
+                    <div className={`${styles.storyRow} ${styles.reverse}`}>
+                        <div className={styles.storyContent}>
+                            <h2>Global Standards, Proven Reliability</h2>
+                            <p>
+                                From Individual First Aid Kits (IFAK) to advanced life support systems,
+                                our products are trusted by military, law enforcement, and emergency services
+                                across more than 50 countries.
+                            </p>
+                            <p>
+                                We strictly adhere to ISO 13485 standards, ensuring that every tourniquet,
+                                bandage, and kit meets the highest international quality benchmarks.
                             </p>
                         </div>
-                        <div className={styles.missionCard}>
-                            <Heart size={48} className={styles.missionIcon} />
-                            <h3 className={styles.missionTitle}>Life First</h3>
-                            <p className={styles.missionDesc}>
-                                Every design detail stems from our reverence for life, committed to providing the most effective interventions during the golden rescue window.
-                            </p>
-                        </div>
-                        <div className={styles.missionCard}>
-                            <Globe size={48} className={styles.missionIcon} />
-                            <h3 className={styles.missionTitle}>Global Vision</h3>
-                            <p className={styles.missionDesc}>
-                                Integrating global supply chains and technical resources to provide customers with world-class tactical medical products and services.
-                            </p>
+                        <div className={styles.imageWrapper}>
+                            <Image src={IMAGES.story2} alt="Global Meeting" fill style={{ objectFit: 'cover' }} />
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Company History Timeline */}
-            <section className={styles.section}>
+
+            {/* 4. Stats Counter */}
+            <StatsCounter />
+
+            {/* 5. Team Section */}
+            <TeamSection />
+
+            {/* 6. Company Journey (Interactive Timeline) */}
+            <section className={`${styles.section} ${styles.timelineSection}`}>
+
                 <div className={styles.container}>
-                    <h2 className={styles.sectionTitle}>Our Journey</h2>
-                    <p className={styles.sectionSubtitle}>
-                        Key milestones in our commitment to advancing tactical medical solutions.
-                    </p>
+                    <div style={{ textAlign: 'center', marginBottom: 80 }}>
+                        <h2 className={styles.sectionTitle} style={{ color: 'white' }}>Our Journey</h2>
+                        <p className={styles.sectionSubtitle} style={{ color: '#94a3b8' }}>
+                            A decade of innovation in tactical medicine.
+                        </p>
+                    </div>
+
                     <div className={styles.timeline}>
-                        <div className={styles.timelineItem}>
-                            <div className={styles.timelineYear}>2015</div>
-                            <div className={styles.timelineContent}>
-                                <h4 className={styles.timelineTitle}>Company Founded</h4>
-                                <p className={styles.timelineDesc}>
-                                    Laiteng Medical was established with a mission to provide professional tactical medical solutions for high-risk environments.
-                                </p>
-                            </div>
-                        </div>
-                        <div className={styles.timelineItem}>
-                            <div className={styles.timelineYear}>2017</div>
-                            <div className={styles.timelineContent}>
-                                <h4 className={styles.timelineTitle}>ISO 13485 Certified</h4>
-                                <p className={styles.timelineDesc}>
-                                    Achieved ISO 13485 certification for medical device quality management systems.
-                                </p>
-                            </div>
-                        </div>
-                        <div className={styles.timelineItem}>
-                            <div className={styles.timelineYear}>2019</div>
-                            <div className={styles.timelineContent}>
-                                <h4 className={styles.timelineTitle}>International Expansion</h4>
-                                <p className={styles.timelineDesc}>
-                                    Expanded to serve military and law enforcement agencies across 50+ countries worldwide.
-                                </p>
-                            </div>
-                        </div>
-                        <div className={styles.timelineItem}>
-                            <div className={styles.timelineYear}>2021</div>
-                            <div className={styles.timelineContent}>
-                                <h4 className={styles.timelineTitle}>TCCC Compliance</h4>
-                                <p className={styles.timelineDesc}>
-                                    Product line achieved full compliance with Committee on Tactical Combat Casualty Care (CoTCCC) guidelines.
-                                </p>
-                            </div>
-                        </div>
-                        <div className={styles.timelineItem}>
-                            <div className={styles.timelineYear}>2023</div>
-                            <div className={styles.timelineContent}>
-                                <h4 className={styles.timelineTitle}>Innovation Award</h4>
-                                <p className={styles.timelineDesc}>
-                                    Recognized for innovation in biodegradable hemostatic technology at the International Medical Devices Conference.
-                                </p>
-                            </div>
-                        </div>
+                        <TimelineItem year="2015" title="Foundation" desc="Laiteng Medical established with a mission to save lives." />
+                        <TimelineItem year="2017" title="ISO Certification" desc="Achieved ISO 13485 Quality Management System certification." />
+                        <TimelineItem year="2019" title="Global Expansion" desc="Expanded operations to serve 50+ countries worldwide." />
+                        <TimelineItem year="2021" title="TCCC Compliance" desc="Full product line achieved CoTCCC guideline compliance." />
+                        <TimelineItem year="2024" title="Innovation Award" desc="Recognized for Biodegradable Hemostatic Technology." />
                     </div>
                 </div>
             </section>
 
-            {/* Certifications */}
-            <section className={styles.section}>
+            {/* 6. Certifications (Logo Wall) */}
+            <section className={styles.section} style={{ background: '#f8fafc' }}>
                 <div className={styles.container}>
-                    <h2 className={styles.sectionTitle}>Certifications & Qualifications</h2>
+                    <h2 className={styles.sectionTitle}>Certified Excellence</h2>
                     <p className={styles.sectionSubtitle}>
-                        Our production and quality management systems strictly comply with international standards, ensuring product safety and effectiveness.
+                        Manufactured to the strictest international standards.
                     </p>
                     <div className={styles.certGrid}>
-                        <div className={styles.certItem}>
-                            <div className={styles.certBadge}>ISO 13485</div>
-                            <span>Medical Device Quality Management</span>
-                        </div>
-                        <div className={styles.certItem}>
-                            <div className={styles.certBadge}>CE</div>
-                            <span>European CE Certification</span>
-                        </div>
-                        <div className={styles.certItem}>
-                            <div className={styles.certBadge}>FDA</div>
-                            <span>US FDA Registration</span>
-                        </div>
-                        <div className={styles.certItem}>
-                            <div className={styles.certBadge}>TCCC</div>
-                            <span>TCCC Compliant</span>
-                        </div>
+                        {/* Replace with actual SVG/PNG logos */}
+                        <CertItem label="ISO 13485" />
+                        <CertItem label="CE Approved" />
+                        <CertItem label="FDA Registered" />
+                        <CertItem label="TCCC Compliant" />
                     </div>
                 </div>
             </section>
+
+            {/* 7. Final CTA */}
+            <section className={styles.ctaSection}>
+                <div className={styles.ctaBg} />
+                <div className={styles.container} style={{ position: 'relative', zIndex: 2 }}>
+                    <h2 className={styles.ctaTitle}>Ready to Equip Your Team?</h2>
+                    <p className={styles.ctaSubtitle}>
+                        Get a custom quote for bulk orders or discuss specific tactical requirements with our specialists.
+                    </p>
+                    <div style={{ display: 'flex', gap: 16, justifyContent: 'center' }}>
+                        <Button href="/contact" variant="primary" size="lg">
+                            Get Quote Now
+                        </Button>
+                        <Button href="/products" variant="outlineLight" size="lg">
+                            View Catalog
+                        </Button>
+                    </div>
+                </div>
+            </section>
+        </main >
+    );
+}
+
+// Helper Components
+function TimelineItem({ year, title, desc }: { year: string, title: string, desc: string }) {
+    return (
+        <div className={styles.timelineItem}>
+            <div className={styles.yearBubble}>{year}</div>
+            <div className={styles.timelineContent}>
+                <h3 className={styles.milestoneTitle}>{title}</h3>
+                <p className={styles.milestoneDesc}>{desc}</p>
+            </div>
+        </div>
+    );
+}
+
+function CertItem({ label }: { label: string }) {
+    return (
+        <div className={styles.certItem}>
+            <div style={{
+                width: 100,
+                height: 100,
+                borderRadius: '50%',
+                background: 'white',
+                border: '1px solid #e2e8f0',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontWeight: 'bold',
+                color: '#64748b'
+            }}>
+                {/* Logo Placeholder */}
+                {label.split(' ')[0]}
+            </div>
+            <span style={{ fontWeight: 600, color: '#475569' }}>{label}</span>
         </div>
     );
 }

@@ -13,6 +13,9 @@ import {
 } from 'lucide-react';
 import styles from './page.module.css';
 import Button from '@/components/ui/Button';
+import JsonLd from '@/components/seo/JsonLd';
+import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo/schema';
+import { client } from '@/sanity/lib/client';
 
 export const metadata: Metadata = {
     title: 'Clinical Data & Evidence | Laiteng Medical',
@@ -20,40 +23,49 @@ export const metadata: Metadata = {
     keywords: ['clinical data', 'hemostatic efficacy', 'TCCC research', 'tourniquet studies', 'hemorrhage control data'],
 };
 
-// Clinical metrics data
-const keyMetrics = [
+// --- Icon Mapping ---
+const ICON_MAP: Record<string, any> = {
+    Activity,
+    Clock,
+    Globe,
+    TrendingUp,
+    Shield,
+    Award
+};
+
+// --- Default Data (Fallback) ---
+const DEFAULT_METRICS = [
     {
         value: '<60s',
         label: 'Average Hemostasis Time',
         description: 'Time to achieve complete bleeding control',
-        icon: Clock,
-        color: 'var(--color-link)' // Was #007ACC
+        iconName: 'Clock',
+        color: 'var(--color-link)'
     },
     {
         value: '98.7%',
         label: 'Field Success Rate',
         description: 'Documented in tactical medical operations',
-        icon: TrendingUp,
-        color: 'var(--color-success)' // Was #10B981
+        iconName: 'TrendingUp',
+        color: 'var(--color-success)'
     },
     {
         value: '500K+',
         label: 'Units Deployed',
         description: 'Across 50+ countries worldwide',
-        icon: Globe,
-        color: 'var(--color-primary)' // Main brand color for key metric
+        iconName: 'Globe',
+        color: 'var(--color-primary)'
     },
     {
         value: '60%',
         label: 'Mortality Reduction',
         description: 'In preventable battlefield deaths',
-        icon: Activity,
-        color: 'var(--color-error)' // Was #EF4444
+        iconName: 'Activity',
+        color: 'var(--color-error)'
     }
 ];
 
-// Research publications
-const publications = [
+const DEFAULT_PUBLICATIONS = [
     {
         title: 'Comparative Efficacy of Hemostatic Agents in Hemorrhage Control',
         journal: 'Journal of Tactical Combat Casualty Care',
@@ -77,38 +89,88 @@ const publications = [
     }
 ];
 
-// Certifications
-const certifications = [
+const DEFAULT_CERTS = [
     { name: 'FDA 510(k)', description: 'U.S. Medical Device Clearance' },
     { name: 'CE Mark', description: 'European Conformity' },
     { name: 'ISO 13485', description: 'Medical Device QMS' },
     { name: 'TCCC', description: 'CoTCCC Recommended' },
 ];
 
-export default function ClinicalDataPage() {
+import { ClinicalPageData, ClinicalMetric, ClinicalPublication, ClinicalCertification } from '@/types/clinical';
+
+// ... (imports remain)
+
+// ... (ICON_MAP and DEFAULT constants remain)
+
+async function getClinicalData(): Promise<ClinicalPageData | null> {
+    try {
+        const data = await client.fetch<ClinicalPageData>(`
+      *[_type == "clinicalPage"][0] {
+        title,
+        hero,
+        keyMetrics,
+        publications,
+        certifications
+      }
+    `, {}, { next: { revalidate: 60 } });
+        return data;
+    } catch (error) {
+        console.error('Failed to fetch clinical data:', error);
+        return null;
+    }
+}
+
+export default async function ClinicalDataPage() {
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
+    const cmsData = await getClinicalData();
+
+    // Merge CMS data with defaults
+    const heroTitle = cmsData?.hero?.title || 'Clinical Data You Can Trust';
+    const heroSubtitle = cmsData?.hero?.subtitle || 'Our hemostatic products are backed by rigorous clinical research, real-world field data, and compliance with the highest international medical device standards.';
+    const heroBadge = cmsData?.hero?.badge || 'Evidence-Based Solutions';
+
+    const metrics: ClinicalMetric[] = cmsData?.keyMetrics?.map((m: any) => ({
+        ...m,
+        iconName: m.icon || 'Activity', // Handle legacy Sanity field name mismatch if any, though schema says 'icon'
+        color: m.color || 'var(--color-primary)'
+    })) || DEFAULT_METRICS;
+
+    const publications: ClinicalPublication[] = cmsData?.publications || DEFAULT_PUBLICATIONS;
+    const certifications: ClinicalCertification[] = cmsData?.certifications || DEFAULT_CERTS;
+
+    const breadcrumbSchema = generateBreadcrumbSchema([
+        { name: 'Home', url: siteUrl },
+        { name: 'Clinical Data', url: `${siteUrl}/clinical-data` }
+    ]);
+    const webPageSchema = generateWebPageSchema({
+        title: cmsData?.title || 'Clinical Data & Evidence | Laiteng Medical',
+        description: heroSubtitle,
+        url: `${siteUrl}/clinical-data`
+    });
+
+
     return (
         <div className={styles.container}>
+            <JsonLd data={[breadcrumbSchema, webPageSchema]} />
             {/* Hero Section */}
             <section className={styles.hero}>
                 <div className={styles.heroContent}>
                     <span className={styles.badge}>
                         <Activity size={16} />
-                        Evidence-Based Solutions
+                        {heroBadge}
                     </span>
                     <h1 className={styles.heroTitle}>
-                        Clinical Data You Can Trust
+                        {heroTitle}
                     </h1>
                     <p className={styles.heroSubtitle}>
-                        Our hemostatic products are backed by rigorous clinical research,
-                        real-world field data, and compliance with the highest international
-                        medical device standards.
+                        {heroSubtitle}
                     </p>
                     <div className={styles.heroCta}>
-                        <Button href="/contact" variant="primary" size="lg">
+                        <Button href="/contact" variant="primary" size="lg" className={styles.btnRequest}>
                             <FileText size={18} />
                             Request Full Report
                         </Button>
-                        <Button href="#publications" variant="outline" size="lg">
+                        <Button href="#publications" variant="outline" size="lg" className={styles.btnResearch}>
                             View Research
                             <ChevronRight size={18} />
                         </Button>
@@ -123,23 +185,29 @@ export default function ClinicalDataPage() {
                     <p>Key efficacy indicators from clinical trials and field deployments</p>
                 </div>
                 <div className={styles.metricsGrid}>
-                    {keyMetrics.map((metric, index) => (
-                        <div key={index} className={styles.metricCard}>
-                            <div
-                                className={styles.metricIcon}
-                                style={{ backgroundColor: `${metric.color}15`, color: metric.color }}
-                            >
-                                <metric.icon size={24} />
+                    {metrics.map((metric: ClinicalMetric, index: number) => {
+                        const IconComponent = ICON_MAP[metric.iconName] || Activity;
+                        return (
+                            <div key={index} className={styles.metricCard}>
+                                <div
+                                    className={styles.metricIcon}
+                                    style={{
+                                        backgroundColor: `${metric.color}15`,
+                                        color: metric.color
+                                    }}
+                                >
+                                    <IconComponent size={24} />
+                                </div>
+                                <div className={styles.metricValue}>{metric.value}</div>
+                                <div className={styles.metricLabel}>{metric.label}</div>
+                                <div className={styles.metricDesc}>{metric.description}</div>
                             </div>
-                            <div className={styles.metricValue}>{metric.value}</div>
-                            <div className={styles.metricLabel}>{metric.label}</div>
-                            <div className={styles.metricDesc}>{metric.description}</div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </section>
 
-            {/* Comparison Section */}
+            {/* Comparison Section (Static for now, complex to model) */}
             <section className={styles.comparisonSection}>
                 <div className={styles.comparisonContent}>
                     <div className={styles.comparisonText}>
@@ -173,28 +241,28 @@ export default function ClinicalDataPage() {
                             <div className={styles.chartBar}>
                                 <div className={styles.barLabel}>Laiteng Chitosan</div>
                                 <div className={styles.barTrack}>
-                                    <div className={styles.barFill} style={{ width: '30%', backgroundColor: 'var(--color-success)' }}></div>
+                                    <div className={styles.barFill} style={{ '--bar-width': '30%', '--bar-color': 'var(--color-success)' } as React.CSSProperties}></div>
                                 </div>
                                 <div className={styles.barValue}>48s</div>
                             </div>
                             <div className={styles.chartBar}>
                                 <div className={styles.barLabel}>Competitor A</div>
                                 <div className={styles.barTrack}>
-                                    <div className={styles.barFill} style={{ width: '55%', backgroundColor: 'var(--color-warning)' }}></div>
+                                    <div className={styles.barFill} style={{ '--bar-width': '55%', '--bar-color': 'var(--color-warning)' } as React.CSSProperties}></div>
                                 </div>
                                 <div className={styles.barValue}>82s</div>
                             </div>
                             <div className={styles.chartBar}>
                                 <div className={styles.barLabel}>Competitor B</div>
                                 <div className={styles.barTrack}>
-                                    <div className={styles.barFill} style={{ width: '70%', backgroundColor: 'var(--color-error)' }}></div>
+                                    <div className={styles.barFill} style={{ '--bar-width': '70%', '--bar-color': 'var(--color-error)' } as React.CSSProperties}></div>
                                 </div>
                                 <div className={styles.barValue}>105s</div>
                             </div>
                             <div className={styles.chartBar}>
                                 <div className={styles.barLabel}>Standard Gauze</div>
                                 <div className={styles.barTrack}>
-                                    <div className={styles.barFill} style={{ width: '100%', backgroundColor: 'var(--color-text-muted)' }}></div>
+                                    <div className={styles.barFill} style={{ '--bar-width': '100%', '--bar-color': 'var(--color-text-muted)' } as React.CSSProperties}></div>
                                 </div>
                                 <div className={styles.barValue}>150s+</div>
                             </div>
@@ -211,7 +279,7 @@ export default function ClinicalDataPage() {
                     <p>Peer-reviewed studies supporting our product efficacy</p>
                 </div>
                 <div className={styles.publicationsGrid}>
-                    {publications.map((pub, index) => (
+                    {publications.map((pub: ClinicalPublication, index: number) => (
                         <article key={index} className={styles.publicationCard}>
                             <div className={styles.pubHeader}>
                                 <FileText size={20} />
@@ -234,7 +302,7 @@ export default function ClinicalDataPage() {
                     <p>Meeting the highest international standards</p>
                 </div>
                 <div className={styles.certsGrid}>
-                    {certifications.map((cert, index) => (
+                    {certifications.map((cert: ClinicalCertification, index: number) => (
                         <div key={index} className={styles.certCard}>
                             <Award size={32} />
                             <div className={styles.certName}>{cert.name}</div>
@@ -254,10 +322,10 @@ export default function ClinicalDataPage() {
                         regulatory documentation, and custom data packages for your evaluation.
                     </p>
                     <div className={styles.ctaButtons}>
-                        <Button href="/contact" variant="primary" size="lg">
+                        <Button href="/contact" variant="primary" size="lg" className={styles.btnRequest}>
                             Contact Medical Affairs
                         </Button>
-                        <Button href="/resources" variant="outlineDark" size="lg">
+                        <Button href="/resources" variant="outline" size="lg" className={styles.btnResearch}>
                             <Download size={18} />
                             Download Product Catalog
                         </Button>

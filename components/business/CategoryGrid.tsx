@@ -40,7 +40,7 @@ export default async function CategoryGrid() {
 
                         return (
                             <Link
-                                href={`/products?category=${encodeURIComponent(cat.title)}`}
+                                href={`/products/category/${cat.slug || encodeURIComponent(cat.title)}`}
                                 key={cat._id}
                                 className={styles.card}
                             >

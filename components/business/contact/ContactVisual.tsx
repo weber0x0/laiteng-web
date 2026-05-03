@@ -1,4 +1,5 @@
-import { ShieldCheck, Mail, Phone } from 'lucide-react';
+import { ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
+import ContactChannels from './ContactChannels';
 import styles from '@/app/(website)/contact/page.module.css';
 
 export default function ContactVisual() {
@@ -7,16 +8,16 @@ export default function ContactVisual() {
             <div className={styles.visualContent}>
                 <div className={styles.brandBadge}>
                     <ShieldCheck size={16} />
-                    <span>Official Protocol Partner</span>
+                    <span>Global Tactical Medical Support</span>
                 </div>
 
                 <h1 className={styles.headline}>
-                    Ready to Upgrade Your <br />
-                    Medical Capabilities?
+                    Mission-Critical <br />
+                    Response Ready.
                 </h1>
 
                 <p className={styles.subtext}>
-                    Join 500+ defense agencies and healthcare providers who trust Laiteng for critical hemostatic solutions.
+                    Direct access to Laiteng Medical's specialized teams. Whether for government tenders, OEM partnerships, or clinical support, we respond within 24 hours.
                 </p>
 
                 <div className={styles.statsGrid}>
@@ -25,37 +26,32 @@ export default function ContactVisual() {
                         <div className={styles.statLabel}>Countries Exported</div>
                     </div>
                     <div className={styles.statBox}>
-                        <div className={styles.statValue}>48h</div>
-                        <div className={styles.statLabel}>Average Response</div>
+                        <div className={styles.statValue}>ISO</div>
+                        <div className={styles.statLabel}>13485 Certified</div>
                     </div>
                     <div className={styles.statBox}>
-                        <div className={styles.statValue}>100%</div>
-                        <div className={styles.statLabel}>Compliance Rate</div>
+                        <div className={styles.statValue}>TCCC</div>
+                        <div className={styles.statLabel}>Compliant</div>
                     </div>
                 </div>
 
-                {/* "Human" Element Card */}
-                <div className={styles.testimonialCard}>
-                    <div className={styles.quoteIcon}>"</div>
-                    <p className={styles.testimonialText}>
-                        We don't just sell products; we build long-term supply safety nets for our partners. I personally review every partnership request.
-                    </p>
-                    <div className={styles.testimonialAuthor}>
-                        <div className={styles.avatarPlaceholder}>M</div>
-                        <div>
-                            <strong>Michael Wu</strong>
-                            <span>Head of Global Sales</span>
-                        </div>
-                    </div>
+                {/* New Specialized Channels Grid */}
+                <div style={{ marginTop: '20px' }}>
+                    <h3 style={{ color: 'rgba(255,255,255,0.8)', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '16px' }}>
+                        Quick Contact Channels
+                    </h3>
+                    <ContactChannels />
                 </div>
 
-                <div className={styles.contactDetails}>
-                    <a href="mailto:sales@laitengmed.com" className={styles.contactLink}>
-                        <Mail size={18} /> sales@laitengmed.com
-                    </a>
-                    <a href="tel:+8618621558899" className={styles.contactLink}>
-                        <Phone size={18} /> +86 186 2155 8899
-                    </a>
+                {/* Removed Testimonial Card to make space for Channels */}
+
+                <div className={styles.contactDetails} style={{ marginTop: '32px' }}>
+                    <div className={styles.contactLink}>
+                        <MapPin size={18} />
+                        <span style={{ fontSize: '13px', lineHeight: '1.4' }}>
+                            Global HQ: No. 123 Industrial Park, Pudong, Shanghai, China
+                        </span>
+                    </div>
                 </div>
             </div>
 

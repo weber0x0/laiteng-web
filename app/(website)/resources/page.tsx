@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import styles from './page.module.css';
 import Button from '@/components/ui/Button';
+import JsonLd from '@/components/seo/JsonLd';
+import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
     title: 'Resources & Downloads | Laiteng Medical',
@@ -114,8 +116,20 @@ const latestNews = [
 ];
 
 export default function ResourcesPage() {
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
+    const breadcrumbSchema = generateBreadcrumbSchema([
+        { name: 'Home', url: siteUrl },
+        { name: 'Resources', url: `${siteUrl}/resources` }
+    ]);
+    const webPageSchema = generateWebPageSchema({
+        title: 'Resources & Downloads | Laiteng Medical',
+        description: 'Access product catalogs, training materials, and clinical guidelines.',
+        url: `${siteUrl}/resources`
+    });
+
     return (
         <div className={styles.container}>
+            <JsonLd data={[breadcrumbSchema, webPageSchema]} />
             {/* Hero Section */}
             <section className={styles.hero}>
                 <div className={styles.heroContent}>

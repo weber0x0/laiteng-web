@@ -111,7 +111,7 @@ export async function getSeoAuditPages(): Promise<SeoAuditItem[]> {
                 issues,
             };
         });
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch pages for SEO audit:', error);
         return [];
     }
@@ -145,7 +145,7 @@ export async function getSeoAuditProducts(): Promise<SeoAuditItem[]> {
                 issues,
             };
         });
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch products for SEO audit:', error);
         return [];
     }
@@ -179,7 +179,7 @@ export async function getSeoAuditBlogs(): Promise<SeoAuditItem[]> {
                 issues,
             };
         });
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch blogs for SEO audit:', error);
         return [];
     }
@@ -213,7 +213,7 @@ export async function getSeoAuditCategories(): Promise<SeoAuditItem[]> {
                 issues,
             };
         });
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch categories for SEO audit:', error);
         return [];
     }
@@ -275,7 +275,7 @@ export async function getFullSeoAudit() {
                 items: allItems.sort((a, b) => a.score - b.score), // Sort by score ascending (worst first)
             },
         };
-    } catch (error) {
+    } catch {
         console.error('Failed to get full SEO audit:', error);
         return { success: false, error: 'Failed to get SEO audit' };
     }

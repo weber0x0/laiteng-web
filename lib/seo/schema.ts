@@ -149,3 +149,85 @@ export function generateWebPageSchema(pageData: {
     };
 }
 
+/**
+ * Generate Article Schema
+ */
+export function generateArticleSchema(post: {
+    title: string;
+    description?: string;
+    excerpt?: string;
+    publishedAt?: string;
+    author?: string;
+    image?: any;
+    slug: string;
+}) {
+    let imageUrl = null;
+    if (post.image) {
+        try {
+            imageUrl = urlFor(post.image).url();
+        } catch (e) {
+            console.error('Error generating image URL for schema:', e);
+        }
+    }
+
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        'headline': post.title,
+        'description': post.description || post.excerpt,
+        'image': imageUrl ? [imageUrl] : [],
+        'datePublished': post.publishedAt,
+        'author': {
+            '@type': 'Person',
+            'name': post.author || 'Laiteng Medical Team',
+        },
+        'publisher': {
+            '@type': 'Organization',
+            'name': SITE_NAME,
+            'logo': {
+                '@type': 'ImageObject',
+                'url': `${SITE_URL}/logo.png`
+            }
+        },
+        'mainEntityOfPage': {
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/blog/${post.slug}`
+        }
+    };
+}
+
+/**
+ * Generate FAQPage Schema
+ */
+export function generateFAQSchema(faqs: Array<{ question: string; answer: string }>) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': faqs.map(faq => ({
+            '@type': 'Question',
+            'name': faq.question,
+            'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': faq.answer
+            }
+        }))
+    };
+}
+
+/**
+ * Generate LocalBusiness Schema
+ */
+export function generateLocalBusinessSchema() {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'MedicalBusiness',
+        'name': SITE_NAME,
+        'image': `${SITE_URL}/logo.png`,
+        'url': SITE_URL,
+        'address': {
+            '@type': 'PostalAddress',
+            'addressCountry': 'CN'
+        },
+        'priceRange': '$$'
+    };
+}

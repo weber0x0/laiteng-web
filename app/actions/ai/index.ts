@@ -85,7 +85,7 @@ async function getAIModel(modelId?: string): Promise<{
             model: selectedModel,
             prompt: defaultPrompt || getBuiltInPrompt()
         };
-    } catch (error) {
+    } catch {
         return { success: false, error: '获取模型配置失败' };
     }
 }
@@ -273,7 +273,7 @@ export async function getAIModels(): Promise<{
         const enabledModels = (aiModels || []).filter((m: AIModelConfig) => m.enabled);
 
         return { success: true, models: enabledModels };
-    } catch (error) {
+    } catch {
         return { success: false, error: '获取模型列表失败' };
     }
 }

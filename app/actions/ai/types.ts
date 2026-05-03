@@ -1,14 +1,5 @@
-// AI 模型配置接口
-export interface AIModelConfig {
-    _key: string;
-    name: string;
-    apiEndpoint: string;
-    apiKey: string;
-    modelName: string;
-    provider: 'openai' | 'anthropic' | 'google' | 'custom';
-    enabled: boolean;
-    isDefault: boolean;
-}
+// AI 模型配置接口 - 从统一类型文件导入
+export type { AIModelConfig } from '@/types/settings';
 
 // AI 生成的产品内容接口
 export interface ProductSpecification {

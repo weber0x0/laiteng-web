@@ -12,6 +12,8 @@ import ProductCard, { ProductCardData } from '@/components/business/ProductCard'
 import type { ProductImage } from '@/types/product';
 
 import { solutionsData } from '@/lib/data/solutions';
+import JsonLd from '@/components/seo/JsonLd';
+import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo/schema';
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -82,8 +84,22 @@ export default async function SolutionPage({ params }: PageProps) {
         console.error('Error fetching recommended products:', error);
     }
 
+    // Generate Schema.org data
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
+    const breadcrumbSchema = generateBreadcrumbSchema([
+        { name: 'Home', url: siteUrl },
+        { name: 'Solutions', url: `${siteUrl}/solutions` },
+        { name: data.title, url: `${siteUrl}/solutions/${slug}` }
+    ]);
+    const webPageSchema = generateWebPageSchema({
+        title: data.title,
+        description: data.subtitle,
+        url: `${siteUrl}/solutions/${slug}`
+    });
+
     return (
         <main className={styles.main}>
+            <JsonLd data={[breadcrumbSchema, webPageSchema]} />
             {/* Hero */}
             <section className={styles.hero} style={{ background: `linear-gradient(135deg, ${data.color} 0%, #111 100%)` }}>
                 <div className={styles.container}>
@@ -119,11 +135,11 @@ export default async function SolutionPage({ params }: PageProps) {
                             <h2>Overview</h2>
                             <p className={styles.longDesc}>{data.description}</p>
                             <div className={styles.ctaWrapper}>
-                                <Button href="/products" variant="primary" size="lg">
+                                <Button href="/products" variant="primary" size="lg" style={{ background: '#DC2626', borderColor: '#DC2626' }}>
                                     View All Products
                                     <ArrowRight size={18} />
                                 </Button>
-                                <Button href="/contact" variant="outlineDark" size="lg">
+                                <Button href="/contact" variant="outline" size="lg" style={{ color: '#002D62', borderColor: '#002D62' }}>
                                     Contact Specialist
                                 </Button>
                             </div>
@@ -191,10 +207,10 @@ export default async function SolutionPage({ params }: PageProps) {
                     <h2 className={styles.ctaTitle}>Ready to get started?</h2>
                     <p className={styles.ctaSubtitle}>Contact our specialists to discuss your specific requirements.</p>
                     <div className={styles.ctaButtons}>
-                        <Button href="/contact?inquiry=quote" variant="secondary" size="lg">
+                        <Button href="/contact?inquiry=quote" variant="primary" size="lg" style={{ background: '#DC2626', borderColor: '#DC2626' }}>
                             Get a Quote
                         </Button>
-                        <Button href="/contact?inquiry=samples" variant="outlineLight" size="lg">
+                        <Button href="/contact?inquiry=samples" variant="outline" size="lg" style={{ color: 'white', borderColor: 'white' }}>
                             Request Samples
                         </Button>
                     </div>

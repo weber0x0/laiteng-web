@@ -3,8 +3,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getPublishedBlogPosts } from '@/app/actions/blog';
 import { urlFor } from '@/sanity/lib/image';
+import { getShimmerDataUrl } from '@/lib/imageUtils';
 import styles from './page.module.css';
 import { Calendar, User, ArrowRight } from 'lucide-react';
+import JsonLd from '@/components/seo/JsonLd';
+import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
     title: 'Blog & News | Laiteng Medical',
@@ -41,8 +44,20 @@ export default async function BlogListPage() {
     const result = await getPublishedBlogPosts();
     const posts: BlogPost[] = result.success && result.data ? result.data : [];
 
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
+    const breadcrumbSchema = generateBreadcrumbSchema([
+        { name: 'Home', url: siteUrl },
+        { name: 'Blog', url: `${siteUrl}/blog` }
+    ]);
+    const webPageSchema = generateWebPageSchema({
+        title: 'Blog & News | Laiteng Medical',
+        description: 'Latest updates, industry insights, technical articles and product announcements.',
+        url: `${siteUrl}/blog`
+    });
+
     return (
         <main className={styles.main}>
+            <JsonLd data={[breadcrumbSchema, webPageSchema]} />
             {/* Hero Section */}
             <section className={styles.hero}>
                 <div className={styles.container}>
@@ -71,6 +86,8 @@ export default async function BlogListPage() {
                                                     src={urlFor(post.featuredImage).width(600).height(340).url()}
                                                     alt={post.featuredImage.alt || post.title}
                                                     fill
+                                                    placeholder="blur"
+                                                    blurDataURL={getShimmerDataUrl(600, 340)}
                                                     style={{ objectFit: 'cover' }}
                                                 />
                                             ) : (

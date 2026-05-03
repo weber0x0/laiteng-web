@@ -49,7 +49,7 @@ export async function getPages() {
             }
         `, {}, { next: { revalidate: 300 } }); // Cache admin list for 5 min
         return { success: true, data: pages };
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch pages:', error);
         return { success: false, error: 'Failed to fetch pages' };
     }
@@ -90,7 +90,7 @@ export async function getPageById(id: string) {
         }
 
         return { success: true, data: page };
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch page:', error);
         return { success: false, error: 'Failed to fetch page' };
     }
@@ -129,7 +129,7 @@ export async function getPageBySlug(slug: string) {
         }
 
         return { success: true, data: page };
-    } catch (error) {
+    } catch {
         console.error('Failed to fetch page by slug:', error);
         return { success: false, error: 'Failed to fetch page' };
     }
@@ -216,7 +216,7 @@ export async function deletePage(id: string) {
         }
 
         return { success: true };
-    } catch (error) {
+    } catch {
         console.error('Failed to delete page:', error);
         return { success: false, error: 'Failed to delete page' };
     }
@@ -237,7 +237,7 @@ export async function togglePagePublish(id: string, isPublished: boolean) {
         revalidatePath('/admin/pages');
 
         return { success: true, data: result };
-    } catch (error) {
+    } catch {
         console.error('Failed to toggle page publish status:', error);
         return { success: false, error: 'Failed to update page status' };
     }

@@ -1,9 +1,18 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Upload, Button, Image, Input, App } from 'antd';
+import { Upload, Button, Image, App } from 'antd';
 import { UploadOutlined, DeleteOutlined, LoadingOutlined } from '@ant-design/icons';
 import { uploadImage } from '@/app/actions/product';
+
+// Sanity image asset 类型
+interface ImageAsset {
+    _id: string;
+    url: string;
+}
+
+// Upload options 类型
+type UploadOptions = Parameters<NonNullable<Parameters<typeof Upload>[0]['customRequest']>>[0];
 
 interface ImageUploadProps {
     /** 图片 URL（用于显示预览） */
@@ -13,7 +22,7 @@ interface ImageUploadProps {
     /** 当图片变化时回调，返回 asset ID */
     onChange?: (assetId: string | null) => void;
     /** 当图片上传成功时回调，返回完整 asset 对象 */
-    onImageUpload?: (imageAsset: any) => void;
+    onImageUpload?: (imageAsset: ImageAsset) => void;
 }
 
 export default function ImageUpload({
@@ -34,16 +43,16 @@ export default function ImageUpload({
         if (value && value !== imageUrl) {
             setImageUrl(value);
         }
-    }, [value]);
+    }, [value, imageUrl]);
 
     // 同步外部 assetId 到内部状态
     useEffect(() => {
         if (initialAssetId && initialAssetId !== currentAssetId) {
             setCurrentAssetId(initialAssetId);
         }
-    }, [initialAssetId]);
+    }, [initialAssetId, currentAssetId]);
 
-    const customRequest = async (options: any) => {
+    const customRequest = async (options: UploadOptions) => {
         const { file, onSuccess, onError } = options;
 
         try {
@@ -51,7 +60,7 @@ export default function ImageUpload({
 
             // Upload to Sanity via Server Action
             const formData = new FormData();
-            formData.append('file', file);
+            formData.append('file', file as Blob);
 
             const result = await uploadImage(formData);
 
@@ -66,14 +75,14 @@ export default function ImageUpload({
                 if (onChange) onChange(asset._id);
                 if (onImageUpload) onImageUpload(asset);
 
-                onSuccess(asset);
+                onSuccess?.(asset);
                 message.success('图片上传成功');
             } else {
                 throw new Error(result.error || 'Upload failed');
             }
-        } catch (error) {
-            console.error('Upload failed:', error);
-            onError(error);
+        } catch (err) {
+            console.error('Upload failed:', err);
+            onError?.(err as Error);
             message.error('图片上传失败');
         } finally {
             setLoading(false);

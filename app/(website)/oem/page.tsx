@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import styles from './page.module.css';
 import Button from '@/components/ui/Button';
+import JsonLd from '@/components/seo/JsonLd';
+import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
     title: 'OEM & Private Label Manufacturing | Laiteng Medical',
@@ -78,8 +80,20 @@ const certifications = [
 ];
 
 export default function OEMPage() {
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://laitengmed.com';
+    const breadcrumbSchema = generateBreadcrumbSchema([
+        { name: 'Home', url: siteUrl },
+        { name: 'OEM Services', url: `${siteUrl}/oem` }
+    ]);
+    const webPageSchema = generateWebPageSchema({
+        title: 'OEM & Private Label Manufacturing | Laiteng Medical',
+        description: 'Partner with Laiteng for custom medical device manufacturing.',
+        url: `${siteUrl}/oem`
+    });
+
     return (
         <div className={styles.container}>
+            <JsonLd data={[breadcrumbSchema, webPageSchema]} />
             {/* Hero Section */}
             <section className={styles.hero}>
                 <div className={styles.heroContent}>
